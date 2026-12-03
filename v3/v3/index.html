@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لرنيم ❤ من عبد الرحمن</title>
+<meta name="description" content="موقع صغير… لحبّ كبير. من عبد الرحمن، بكل قلبه.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="لرنيم ❤ من عبد الرحمن">
+<meta property="og:description" content="موقع صغير… لحبّ كبير. من عبد الرحمن، بكل قلبه.">
+<meta property="og:image" content="https://files.catbox.moe/cj9d4f.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="لرنيم ❤ من عبد الرحمن">
+<meta name="twitter:image" content="https://files.catbox.moe/cj9d4f.jpg">
+<meta name="theme-color" content="#16060d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#16060d;--wine:#2a0a17;--rose:#ff4d79;--blush:#ffb3c7;--gold:#f6d9b8;--tx:#fbeaf0;--card:#240a14;--line:#ffffff1a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:Tajawal,sans-serif;line-height:1.95;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+body.lock{overflow:hidden;height:100vh}
+h1,h2,h3,.ar{font-family:'Aref Ruqaa',serif;font-weight:700}
+img{max-width:100%}
+canvas{display:block;max-width:100%}
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.85}
+#glow{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(circle at 50% 0%,#3a0d2244,transparent 60%),radial-gradient(circle at 20% 80%,#ff4d7914,transparent 55%)}
+.wrap{position:relative;z-index:2}
+.full{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(ellipse at center,#3a0d22,#0d0308 75%);transition:opacity 1.2s,visibility 1.2s}
+.full.off{opacity:0;visibility:hidden;pointer-events:none}
+#load .n{font-size:clamp(30px,9vw,58px);color:var(--gold);opacity:0;animation:in 1.5s forwards}
+#load .n:nth-child(2){animation-delay:.8s;color:var(--rose);font-size:clamp(20px,5vw,30px)}
+#load .n:nth-child(3){animation-delay:1.6s;font-size:clamp(16px,4vw,22px);color:var(--blush)}
+@keyframes in{to{opacity:1;letter-spacing:.04em}}
+.bar{width:62vw;max-width:300px;height:2px;background:#ffffff22;margin-top:30px;overflow:hidden;border-radius:2px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--rose),var(--gold));transition:width .25s}
+#pc{margin-top:10px;font-size:13px;color:var(--blush)}
+.hb{font-size:40px;animation:beat 1.2s infinite;margin-bottom:14px;display:inline-block}
+@keyframes beat{0%,100%{transform:scale(1)}25%{transform:scale(1.16)}40%{transform:scale(.98)}60%{transform:scale(1.1)}}
+#gate h2{font-size:clamp(22px,6vw,34px);margin-bottom:18px;color:var(--gold)}
+#gate input{background:#00000055;border:1px solid #ffffff2a;color:var(--tx);border-radius:14px;padding:12px 18px;font-size:18px;text-align:center;width:min(260px,70vw);font-family:inherit;outline:none}
+#gate input:focus{border-color:var(--rose);box-shadow:0 0 0 3px #ff4d7922}
+.btn{border:0;cursor:pointer;font-family:inherit;font-size:16px;font-weight:700;color:#2a0a17;background:linear-gradient(135deg,var(--gold),var(--blush));padding:11px 26px;border-radius:999px;margin-top:14px;transition:transform .15s,filter .2s}
+.btn:active{transform:scale(.96)}
+.btn:hover{filter:brightness(1.06)}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid #f6d9b855}
+#hint{margin-top:12px;color:var(--rose);font-size:14px;min-height:20px}
+.shake{animation:sh .4s}
+@keyframes sh{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+header.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:70px 20px 40px;position:relative}
+.hero .tiny{letter-spacing:.34em;font-size:12px;color:var(--blush);opacity:.8}
+.hero h1{font-size:clamp(38px,12vw,86px);line-height:1.25;margin:8px 0 4px;background:linear-gradient(120deg,var(--gold),var(--rose) 60%,var(--blush));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{color:var(--blush);font-size:clamp(14px,4vw,19px)}
+.env{margin-top:26px;width:min(330px,78vw);cursor:pointer;position:relative}
+.env svg{width:100%;height:auto;filter:drop-shadow(0 18px 34px #ff4d7933)}
+.env .hintline{margin-top:12px;color:var(--gold);font-size:15px;animation:float 2.6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.down{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);color:var(--blush);opacity:.7;font-size:22px;animation:float 2s infinite}
+section{padding:64px 20px;max-width:980px;margin:0 auto;position:relative}
+h2.t{font-size:clamp(26px,7vw,44px);color:var(--gold);text-align:center;margin-bottom:8px}
+.sub{text-align:center;color:var(--blush);font-size:15px;margin-bottom:26px;opacity:.9}
+.card{background:linear-gradient(160deg,#2a0a17,#1c0710);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 20px 50px #00000055}
+.letter p{margin-bottom:14px;font-size:17px}
+.letter .sig{margin-top:18px;text-align:left;color:var(--gold);font-family:'Aref Ruqaa',serif;font-size:20px}
+.envelope-card{display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap}
+.who{display:flex;align-items:center;gap:12px}
+.av{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--rose),var(--gold));display:grid;place-items:center;font-size:20px;color:#2a0a17}
+.who b{display:block;font-size:15px}
+.who small{color:var(--blush);font-size:12px;opacity:.85}
+.to{text-align:left}
+.to small{color:var(--blush);font-size:12px;display:block}
+.to b{font-family:'Aref Ruqaa',serif;font-size:26px;color:var(--gold)}
+.q{font-family:'Aref Ruqaa',serif;font-size:clamp(19px,5vw,26px);text-align:center;color:var(--gold);padding:26px 16px;line-height:1.8}
+.alb{position:relative;overflow:hidden;border-radius:22px;border:1px solid var(--line);background:#12040b}
+.alb .track{display:flex;transition:transform .55s cubic-bezier(.4,0,.2,1);will-change:transform}
+.alb .slide{min-width:100%}
+.alb svg{width:100%;height:auto;display:block}
+.alb .cap{padding:14px 18px;text-align:center;color:var(--gold);font-family:'Aref Ruqaa',serif;font-size:19px;background:#1b0711}
+.alb .nav{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#1b0711;border-top:1px solid var(--line)}
+.alb .nav button{background:#ffffff12;border:0;color:var(--tx);width:40px;height:40px;border-radius:50%;font-size:18px;cursor:pointer}
+.dots{display:flex;gap:7px;justify-content:center}
+.dots i{width:7px;height:7px;border-radius:50%;background:#ffffff33;transition:.3s}
+.dots i.on{background:var(--rose);width:20px;border-radius:4px}
+.char{display:grid;place-items:center;gap:8px}
+.char svg{width:min(320px,80vw);height:auto;filter:drop-shadow(0 16px 30px #ff4d7933)}
+.char .say{margin-top:6px;color:var(--blush);font-size:15px;text-align:center;min-height:26px}
+#ca{position:relative;height:340px;border-radius:20px;background:radial-gradient(circle at 50% 0%,#3a0d22,#12040b);overflow:hidden;border:1px solid var(--line)}
+.dh{position:absolute;top:-50px;cursor:pointer;user-select:none;animation:fall linear forwards;filter:drop-shadow(0 6px 12px #ff4d7966)}
+@keyframes fall{to{transform:translateY(420px) rotate(24deg)}}
+.hud{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;color:var(--gold);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.fc{perspective:900px;height:104px;cursor:pointer}
+.fc .in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .55s}
+.fc.fl .in{transform:rotateY(180deg)}
+.fc .f,.fc .bk2{position:absolute;inset:0;border-radius:16px;display:grid;place-items:center;padding:8px;text-align:center;backface-visibility:hidden;font-size:14px;line-height:1.5}
+.fc .f{background:linear-gradient(150deg,#3a0d22,#240a14);border:1px solid var(--line);font-size:26px}
+.fc .bk2{background:linear-gradient(150deg,#ff4d79,#c2325a);color:#fff;transform:rotateY(180deg);font-weight:500}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;max-width:420px;margin:0 auto}
+.mc{aspect-ratio:3/4;perspective:800px;cursor:pointer}
+.mc .in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .45s}
+.mc.op .in,.mc.ok .in{transform:rotateY(180deg)}
+.mc .a,.mc .b{position:absolute;inset:0;border-radius:14px;display:grid;place-items:center;backface-visibility:hidden;font-size:26px}
+.mc .a{background:linear-gradient(150deg,#3a0d22,#1c0710);border:1px solid var(--line)}
+.mc .b{background:#2a0a17;border:1px solid #ff4d7944;transform:rotateY(180deg)}
+.mc.ok .b{background:#1d2a17;border-color:#7fd97f55}
+.film{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#12040b;margin-bottom:16px}
+.film .screen{position:relative;aspect-ratio:16/10;background:#0a0206}
+.film canvas{width:100%;height:100%}
+.film .lines{position:absolute;inset:auto 0 0 0;padding:12px 16px;background:linear-gradient(transparent,#000000cc);min-height:64px;font-family:'Aref Ruqaa',serif;font-size:16px;color:var(--gold)}
+.film .bar2{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#1b0711}
+.film .bar2 b{font-size:14px;color:var(--blush);font-weight:500}
+.skywrap{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#07020a}
+#sky{width:100%;height:auto;display:block}
+.wishline{display:flex;gap:8px;margin-top:12px}
+.wishline input{flex:1;background:#00000055;border:1px solid #ffffff22;border-radius:14px;padding:11px 14px;color:var(--tx);font-family:inherit;outline:none}
+.qbtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.qbtns .btn{min-width:130px}
+.luck{height:210px;border-radius:22px;background:linear-gradient(140deg,#3a0d22,#1c0710);border:1px dashed #f6d9b866;display:grid;place-items:center;text-align:center;padding:24px;font-family:'Aref Ruqaa',serif;font-size:20px;color:var(--gold);cursor:pointer;user-select:none;transition:.3s}
+.luck.scr{background:linear-gradient(140deg,#ff4d79,#8a1c3d);color:#fff;border-style:solid}
+.cps{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.cp{border-radius:18px;padding:16px;text-align:center;background:linear-gradient(150deg,#2a0a17,#1a0610);border:1px solid var(--line);position:relative;overflow:hidden;cursor:pointer;transition:.25s}
+.cp.used{opacity:.45;filter:grayscale(.5)}
+.cp span{display:block;font-size:15px}
+.prom{display:grid;gap:12px}
+.prom .row{display:flex;gap:12px;align-items:flex-start;background:#ffffff08;border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:16px}
+.prom .row b{color:var(--rose)}
+.lets{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.let{border-radius:18px;border:1px solid var(--line);background:linear-gradient(150deg,#2a0a17,#180510);padding:18px;cursor:pointer}
+.let h4{font-family:'Aref Ruqaa',serif;color:var(--gold);font-size:18px}
+.let p{margin-top:8px;font-size:15px;max-height:0;overflow:hidden;opacity:0;transition:.45s}
+.let.open p{max-height:260px;opacity:1}
+.piano{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.key{width:52px;height:120px;border-radius:0 0 12px 12px;background:linear-gradient(#fff8f2,#e9d6c9);border:0;cursor:pointer;color:#7a2340;font-family:'Aref Ruqaa',serif;font-size:18px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;transition:transform .1s}
+.key:active,.key.hit{transform:translateY(4px);filter:brightness(.94)}
+.count{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:10px;text-align:center}
+.count .cell{background:#ffffff08;border:1px solid var(--line);border-radius:16px;padding:12px}
+.count b{display:block;font-size:clamp(22px,6vw,30px);color:var(--gold);font-family:'Aref Ruqaa',serif}
+.count small{color:var(--blush);font-size:12px}
+.puz{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:330px;margin:0 auto}
+.tile{aspect-ratio:1;border-radius:12px;border:1px solid var(--line);background:#240a14;color:var(--gold);font-size:24px;display:grid;place-items:center;cursor:pointer;font-family:'Aref Ruqaa',serif}
+.tile.done{background:linear-gradient(140deg,#ff4d79,#8a1c3d);color:#fff}
+.fin{text-align:center;padding-bottom:90px}
+.fin h2{font-size:clamp(30px,9vw,58px);color:var(--rose)}
+.kiss{font-size:64px;display:inline-block;cursor:pointer;transition:transform .2s}
+.kiss:active{transform:scale(1.3)}
+.spark{position:fixed;pointer-events:none;z-index:99;font-size:20px;animation:up 1.2s ease-out forwards}
+@keyframes up{to{transform:translate(var(--dx),-110px) scale(.4);opacity:0}}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.rv.v{opacity:1;transform:none}
+footer{text-align:center;color:#ffffff55;font-size:12px;padding:26px 20px 40px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+</style>
+</head>
+<body class="lock">
+<canvas id="stars"></canvas>
+<div id="glow"></div>
+
+<div class="full" id="load">
+  <div class="n">عبد الرحمن يقدّم</div>
+  <div class="n">رنيم</div>
+  <div class="n">حكاية حب في فيلم صغير</div>
+  <div class="bar"><i id="pb"></i></div>
+  <small id="pc">0%</small>
+</div>
+
+<div class="full off" id="gate">
+  <div class="hb">🔐</div>
+  <h2>اكتبي كلمة السر يا قمر</h2>
+  <input id="pw" type="password" placeholder="••••" autocomplete="off" inputmode="text">
+  <button class="btn" id="go">افتحي</button>
+  <div id="hint"></div>
+</div>
+
+<div class="wrap">
+<header class="hero">
+  <div class="tiny">عبد الرحمن يقدّم</div>
+  <h1>رنيم</h1>
+  <div class="sub">حكاية حب في فيلم صغير</div>
+  <div class="env" id="env">
+    <svg viewBox="0 0 320 210" role="img" aria-label="ظرف">
+      <defs>
+        <linearGradient id="eg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ff4d79"/><stop offset="1" stop-color="#f6d9b8"/>
+        </linearGradient>
+      </defs>
+      <rect x="18" y="40" width="284" height="150" rx="16" fill="#2a0a17" stroke="url(#eg)" stroke-width="2.5"/>
+      <path d="M18 52 L160 138 L302 52" fill="none" stroke="url(#eg)" stroke-width="2.5"/>
+      <path d="M18 178 L120 108 M302 178 L200 108" fill="none" stroke="#ff4d7966" stroke-width="1.6"/>
+      <g id="seal">
+        <circle cx="160" cy="126" r="21" fill="url(#eg)"/>
+        <text x="160" y="134" text-anchor="middle" font-size="20">❤</text>
+      </g>
+      <g opacity=".9">
+        <circle cx="70" cy="70" r="2" fill="#f6d9b8"/><circle cx="250" cy="66" r="1.6" fill="#ffb3c7"/>
+        <circle cx="92" cy="150" r="1.6" fill="#ffb3c7"/><circle cx="232" cy="152" r="2" fill="#f6d9b8"/>
+      </g>
+    </svg>
+    <div class="hintline">اضغطي على الظرف ✉️</div>
+  </div>
+  <div class="down">⌄</div>
+</header>
+
+<main>
+<section id="letter">
+  <h2 class="t rv">من كل قلبي لرنيم ❤</h2>
+  <div class="card letter rv">
+    <p>رنيم… حبيبتي، يا أحلى حاجة حصلتلي.</p>
+    <p>اتمنيت أكتب لك كلام يليق بيكي، بس اكتشفت إن مفيش كلام يكفي. إنتي الضحكة اللي بتصلّح يومي، والأمان اللي برجعله، والحلم اللي بدعي ربنا يكمّله.</p>
+    <p>كل مرة بشوفك فيها بحس إن الدنيا هديت وإن قلبي لقى بيته. وجودك جنبي بيخليني أحسن، وبيخليني أحب الحياة أكتر.</p>
+    <p>عملتلك الموقع ده بإيدي، وحطيت فيه كل حاجة بحبها فيكي… ولسه حاجات كتير أوي ماقدرتش أحطها، لأنها أكبر من أي موقع.</p>
+    <p>بحبك يا رنيم، النهارده وبكرة وكل يوم. ❤</p>
+    <div class="sig">عبد الرحمن</div>
+  </div>
+  <div style="text-align:center"><button class="btn ghost" id="more">كمّلي، لسه فيه كتير ✨</button></div>
+</section>
+
+<section id="cardsec">
+  <div class="card rv">
+    <div class="envelope-card">
+      <div class="who"><div class="av">💌</div><div><b>عبد الرحمن 💗</b><small>الآن</small></div></div>
+      <div class="to"><small>إلى الأحلى</small><b>رنيم</b></div>
+    </div>
+    <p style="margin-top:18px;text-align:center;font-family:'Aref Ruqaa',serif;font-size:20px;color:var(--gold)">موقع صغير… لحبّ كبير.</p>
+    <p style="text-align:center;color:var(--blush);font-size:15px">من عبد الرحمن، بكل قلبه.</p>
+    <div style="text-align:center;color:#ffffff55;margin-top:6px">⌄</div>
+  </div>
+  <p class="q rv">في كل مكان أروحه… قلبي بيدوّر عليكي.</p>
+</section>
+
+<section id="charsec">
+  <h2 class="t rv">رنيم</h2>
+  <p class="sub rv">مرسومة بالقلم… مش بصورة حد 🌸</p>
+  <div class="char rv">
+    <svg viewBox="0 0 240 300" role="img" aria-label="شخصية مرسومة">
+      <defs>
+        <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1420"/><stop offset="1" stop-color="#150910"/></linearGradient>
+        <linearGradient id="dress" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4d79"/><stop offset="1" stop-color="#8a1c3d"/></linearGradient>
+        <radialGradient id="cheek"><stop offset="0" stop-color="#ff8aa8" stop-opacity=".75"/><stop offset="1" stop-color="#ff8aa8" stop-opacity="0"/></radialGradient>
+      </defs>
+      <ellipse cx="120" cy="286" rx="74" ry="10" fill="#000" opacity=".35"/>
+      <g id="girl">
+        <path d="M120 66 C78 66 62 100 64 140 C66 186 74 214 74 236 L166 236 C166 214 174 186 176 140 C178 100 162 66 120 66Z" fill="url(#hair)"/>
+        <path d="M74 236 C74 200 96 186 120 186 C144 186 166 200 166 236Z" fill="url(#dress)"/>
+        <ellipse cx="120" cy="150" rx="38" ry="44" fill="#ffe2d4"/>
+        <path d="M84 140 C86 100 100 84 120 84 C140 84 154 100 156 140 C150 120 138 108 120 108 C102 108 90 120 84 140Z" fill="url(#hair)"/>
+        <g id="eyes">
+          <ellipse cx="105" cy="150" rx="5.6" ry="6.6" fill="#2b1420"/>
+          <ellipse cx="135" cy="150" rx="5.6" ry="6.6" fill="#2b1420"/>
+          <circle cx="107" cy="147" r="1.7" fill="#fff"/><circle cx="137" cy="147" r="1.7" fill="#fff"/>
+        </g>
+        <ellipse cx="98" cy="164" rx="10" ry="6" fill="url(#cheek)"/>
+        <ellipse cx="142" cy="164" rx="10" ry="6" fill="url(#cheek)"/>
+        <path id="mouth" d="M112 170 Q120 178 128 170" fill="none" stroke="#c2325a" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M120 186 L120 210" stroke="#ffd9e2" stroke-width="1.2" opacity=".5"/>
+        <circle cx="120" cy="186" r="4" fill="#ffd9e2" opacity=".9"/>
+        <path id="hand" d="M166 236 C186 226 196 210 192 196" fill="none" stroke="#ffe2d4" stroke-width="9" stroke-linecap="round"/>
+        <circle cx="192" cy="194" r="7" fill="#ffe2d4"/>
+      </g>
+      <g id="hearts">
+        <text x="196" y="150" font-size="16" opacity=".9">💗</text>
+        <text x="40" y="120" font-size="13" opacity=".75">✨</text>
+        <text x="54" y="196" font-size="15" opacity=".85">🌸</text>
+      </g>
+    </svg>
+    <div class="say" id="say">إنتي أحلى حاجة في حياتي يا رنيم</div>
+  </div>
+</section>
+
+<section id="album">
+  <h2 class="t rv">ألبوم ذكرياتنا</h2>
+  <p class="sub rv">اسحبي يمين وشمال ولفّي في المشاهد 📸</p>
+  <div class="alb rv">
+    <div class="track" id="track">
+      <div class="slide"><svg viewBox="0 0 640 400">
+        <defs><linearGradient id="s1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a0d22"/><stop offset=".55" stop-color="#ff4d79"/><stop offset="1" stop-color="#f6d9b8"/></linearGradient></defs>
+        <rect width="640" height="400" fill="url(#s1)"/>
+        <circle cx="480" cy="130" r="46" fill="#fff3d6" opacity=".9"/>
+        <path d="M0 300 Q160 268 320 300 T640 292 L640 400 L0 400Z" fill="#2a0a17" opacity=".9"/>
+        <path d="M0 320 Q160 292 320 320 T640 312" fill="none" stroke="#f6d9b866" stroke-width="3"/>
+        <path d="M300 320 L360 320 L346 352 L314 352Z" fill="#150910"/>
+        <path d="M330 320 L330 236 L392 300Z" fill="#fbeaf0" opacity=".92"/>
+        <path d="M330 320 L330 260 L292 300Z" fill="#fbeaf0" opacity=".7"/>
+        <g fill="#150910" opacity=".8"><circle cx="150" cy="318" r="7"/><circle cx="166" cy="314" r="5"/></g>
+        <g stroke="#f6d9b8" stroke-width="2" opacity=".7"><path d="M80 250 q14 -10 28 0"/><path d="M120 236 q12 -9 24 0"/></g>
+      </svg><div class="cap">قمر</div></div>
+      <div class="slide"><svg viewBox="0 0 640 400">
+        <rect width="640" height="400" fill="#0b0a14"/>
+        <rect x="60" y="40" width="520" height="320" rx="18" fill="#132033" stroke="#2b3b55" stroke-width="8"/>
+        <g stroke="#8fb8e8" stroke-width="2" opacity=".55">
+          <path d="M120 60 L100 200"/><path d="M200 60 L180 260"/><path d="M300 60 L286 320"/><path d="M420 60 L404 240"/><path d="M520 60 L504 300"/>
+        </g>
+        <g fill="#cfe4ff" opacity=".85"><circle cx="140" cy="120" r="4"/><circle cx="240" cy="180" r="3"/><circle cx="360" cy="150" r="4"/><circle cx="470" cy="220" r="3"/></g>
+        <path d="M300 250 q-30 -26 -30 -46 a20 20 0 0 1 36 -12 a20 20 0 0 1 36 12 q0 20 -30 46Z" fill="#ff4d79" opacity=".85"/>
+        <text x="320" y="356" text-anchor="middle" font-size="16" fill="#ffb3c7" opacity=".8">مطر وشباك</text>
+      </svg><div class="cap">يا جمالك</div></div>
+      <div class="slide"><svg viewBox="0 0 640 400">
+        <rect width="640" height="400" fill="#0a0410"/>
+        <g fill="#fff"><circle cx="90" cy="70" r="2"/><circle cx="180" cy="40" r="1.6"/><circle cx="260" cy="90" r="2.2"/><circle cx="360" cy="50" r="1.8"/><circle cx="470" cy="86" r="2"/><circle cx="560" cy="44" r="1.6"/><circle cx="520" cy="140" r="1.4"/><circle cx="130" cy="150" r="1.4"/></g>
+        <circle cx="520" cy="90" r="34" fill="#f6d9b8" opacity=".95"/>
+        <circle cx="506" cy="80" r="34" fill="#0a0410"/>
+        <rect x="0" y="280" width="640" height="120" fill="#1c0710"/>
+        <rect x="80" y="240" width="220" height="46" rx="8" fill="#2a0a17"/>
+        <g fill="#ff4d79"><circle cx="140" cy="236" r="6"/><circle cx="180" cy="232" r="6"/><circle cx="230" cy="236" r="6"/></g>
+        <g stroke="#f6d9b866" stroke-width="2"><path d="M120 286 q20 -18 40 0"/><path d="M200 290 q20 -18 40 0"/></g>
+      </svg><div class="cap">ضحكتك</div></div>
+      <div class="slide"><svg viewBox="0 0 640 400">
+        <rect width="640" height="400" fill="#160b12"/>
+        <rect x="0" y="250" width="640" height="150" fill="#3a1a24"/>
+        <ellipse cx="320" cy="252" rx="180" ry="26" fill="#5a2634"/>
+        <g><ellipse cx="270" cy="236" rx="34" ry="12" fill="#f6d9b8"/><path d="M236 236 q34 -20 68 0" fill="none" stroke="#f6d9b8" stroke-width="3"/><ellipse cx="270" cy="232" rx="26" ry="8" fill="#6b3b1e"/></g>
+        <g><ellipse cx="380" cy="236" rx="34" ry="12" fill="#ffb3c7"/><path d="M346 236 q34 -20 68 0" fill="none" stroke="#ffb3c7" stroke-width="3"/><ellipse cx="380" cy="232" rx="26" ry="8" fill="#d98aa0"/></g>
+        <g stroke="#ffffff33" stroke-width="2"><path d="M300 200 q14 -20 0 -40"/><path d="M340 196 q14 -22 0 -44"/></g>
+        <text x="320" y="330" text-anchor="middle" font-size="15" fill="#ffb3c7" opacity=".85">قهوتين على طاولة واحدة</text>
+      </svg><div class="cap">حبيبتي</div></div>
+      <div class="slide"><svg viewBox="0 0 640 400">
+        <rect width="640" height="400" fill="#120617"/>
+        <g opacity=".95">
+          <g fill="#ff4d79"><circle cx="150" cy="300" r="16"/><circle cx="122" cy="300" r="14"/><circle cx="178" cy="300" r="14"/><circle cx="150" cy="286" r="12"/></g>
+          <path d="M150 316 L150 380" stroke="#3f7a3f" stroke-width="4"/>
+          <g fill="#ffb3c7"><circle cx="250" cy="250" r="12"/><circle cx="230" cy="250" r="10"/><circle cx="270" cy="250" r="10"/></g>
+          <path d="M250 262 L250 380" stroke="#3f7a3f" stroke-width="4"/>
+          <g fill="#f6d9b8"><circle cx="330" cy="300" r="14"/><circle cx="308" cy="300" r="12"/><circle cx="352" cy="300" r="12"/></g>
+          <path d="M330 314 L330 380" stroke="#3f7a3f" stroke-width="4"/>
+          <g fill="#ff4d79"><circle cx="430" cy="260" r="15"/><circle cx="408" cy="260" r="12"/><circle cx="452" cy="260" r="12"/></g>
+          <path d="M430 274 L430 380" stroke="#3f7a3f" stroke-width="4"/>
+        </g>
+        <rect x="0" y="380" width="640" height="20" fill="#0a0308"/>
+        <g fill="#fff" opacity=".7"><circle cx="520" cy="70" r="2"/><circle cx="580" cy="110" r="1.6"/><circle cx="90" cy="80" r="1.6"/></g>
+      </svg><div class="cap">عيوني</div></div>
+      <div class="slide"><svg viewBox="0 0 640 400">
+        <defs><linearGradient id="s6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#241033"/><stop offset=".6" stop-color="#7a3550"/><stop offset="1" stop-color="#f6c9a8"/></linearGradient></defs>
+        <rect width="640" height="400" fill="url(#s6)"/>
+        <circle cx="180" cy="300" r="60" fill="#ffe9c9" opacity=".95"/>
+        <g stroke="#2a0a17" stroke-width="3" fill="none" opacity=".85"><path d="M300 150 q16 -14 32 0 q16 -14 32 0"/><path d="M420 110 q14 -12 28 0 q14 -12 28 0"/><path d="M250 110 q12 -10 24 0 q12 -10 24 0"/></g>
+        <path d="M0 340 Q160 300 320 340 T640 330 L640 400 L0 400Z" fill="#2a0a17" opacity=".92"/>
+        <g fill="#150910"><rect x="470" y="330" width="8" height="46"/><path d="M474 330 q26 -34 54 -6 q-26 10 -54 6Z"/></g>
+      </svg><div class="cap">أحلى رنيم</div></div>
+    </div>
+    <div class="nav">
+      <button id="prev" aria-label="السابق">›</button>
+      <div class="dots" id="dots"></div>
+      <button id="next" aria-label="التالي">‹</button>
+    </div>
+  </div>
+</section>
+
+<section id="g1">
+  <h2 class="t rv">لعبة 1: اصطادي قلبي 💖</h2>
+  <p class="sub rv">اضغطي على القلوب قبل ما تقع. اجمعي 15 قلب.</p>
+  <div class="hud"><span>القلوب: <b id="sc">0</b> / 15</span><span id="cm" style="color:var(--rose)"></span></div>
+  <div id="ca" class="rv"></div>
+  <div style="text-align:center"><button class="btn" id="cs">ابدئي</button></div>
+</section>
+
+<section id="reasons">
+  <h2 class="t rv">24 سبب بحبك عشانهم</h2>
+  <p class="sub rv">اضغطي على كل كارت يتقلب. وفيه كتير لسه.</p>
+  <div class="grid rv" id="fcs"></div>
+</section>
+
+<section id="cinema">
+  <h2 class="t rv">سينما رنيم 🎬</h2>
+  <p class="sub rv">أفلام قصيرة مرسومة ليكي. اضغطي تشغيل.</p>
+  <div id="films" class="rv"></div>
+</section>
+
+<section id="g2">
+  <h2 class="t rv">لعبة 2: دوّري على التوأم 🧸</h2>
+  <p class="sub rv">اقلبي الكروت ودوّري على كل زوجين.</p>
+  <div class="hud" style="justify-content:center"><span>المحاولات: <b id="mv">0</b></span></div>
+  <div class="mem" id="mem"></div>
+</section>
+
+<section id="skysec">
+  <h2 class="t rv">سماء الأمنيات 🌠</h2>
+  <p class="sub rv">اضغطي على نجمة وشوفي إيه اللي مستخبي فيها.</p>
+  <div class="skywrap rv"><canvas id="sky" width="640" height="420"></canvas></div>
+  <div class="wishline rv"><input id="wi" placeholder="اكتبي أمنية… وهتطلع نجمة" maxlength="40"><button class="btn" id="wb" style="margin-top:0">أطلقي</button></div>
+</section>
+
+<section id="const">
+  <h2 class="t rv">اسمك في السماء ✨</h2>
+  <p class="sub rv">استني النجوم تتجمّع…</p>
+  <div class="rv" style="border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#05020a">
+    <canvas id="cst" width="700" height="440" style="width:100%"></canvas>
+  </div>
+</section>
+
+<section id="extras">
+  <h2 class="t rv">حاجات صغيرة بينا 🎈</h2>
+  <p class="sub rv">فرقعي البالونات، ولّعي الشموع، وقيسي حبك بالمقياس 😄</p>
+  <div class="card rv" style="margin-bottom:16px">
+    <p class="sub" style="margin-bottom:10px">فرقعي البالونات 🎈</p>
+    <div id="ba" style="position:relative;height:220px;border-radius:16px;background:radial-gradient(circle at 50% 0%,#3a0d22,#12040b);overflow:hidden"></div>
+  </div>
+  <div class="card rv" style="margin-bottom:16px">
+    <p class="sub" style="margin-bottom:10px">ولّعي الشموع واتمني أمنية 🕯️</p>
+    <div class="cds" id="cds" style="display:flex;gap:14px;justify-content:center;font-size:34px"></div>
+    <div class="wm" id="wm1" style="text-align:center;color:var(--gold);margin-top:12px;font-family:'Aref Ruqaa',serif;min-height:28px"></div>
+  </div>
+  <div class="card rv">
+    <p class="sub" style="margin-bottom:10px">قد إيه بتحبيني؟</p>
+    <input type="range" id="lvr" min="0" max="100" value="0" style="width:100%;accent-color:#ff4d79">
+    <div style="height:10px;border-radius:6px;background:#ffffff14;overflow:hidden;margin-top:10px"><i id="lvm" style="display:block;height:100%;width:0;background:linear-gradient(90deg,#ff4d79,#f6d9b8);transition:width .2s"></i></div>
+    <div class="wm" id="wm2" style="text-align:center;color:var(--gold);margin-top:10px;font-family:'Aref Ruqaa',serif;min-height:28px"></div>
+  </div>
+</section>
+
+<section id="g3">
+  <h2 class="t rv">لعبة 3: سؤال مهم 💍</h2>
+  <div class="card rv" style="text-align:center">
+    <p style="font-family:'Aref Ruqaa',serif;font-size:clamp(20px,5vw,28px);color:var(--gold)">بتحبي عبد الرحمن؟</p>
+    <div class="qbtns"><button class="btn" id="yes">أكيد 💖</button><button class="btn ghost" id="no">لا</button></div>
+    <p id="ans" style="margin-top:14px;color:var(--blush);min-height:24px"></p>
+  </div>
+</section>
+
+<section id="g4">
+  <h2 class="t rv">لعبة 4: كارت الحظ 🎁</h2>
+  <p class="sub rv">إحكّي الكارت بصباعك.</p>
+  <div class="luck rv" id="luck">إنتي كنزي اللي مفيش زيه ❤</div>
+</section>
+
+<section id="cps">
+  <h2 class="t rv">كوبونات حب 🎟️</h2>
+  <p class="sub rv">كل كوبون صالح لمدى الحياة. اضغطي عشان تستخدميه.</p>
+  <div class="cps rv" id="cpbox"></div>
+</section>
+
+<section id="promises">
+  <h2 class="t rv">وعودي ليكي</h2>
+  <div class="prom rv">
+    <div class="row"><b>١</b><span>أفضل جنبك في كل حاجة، في الفرح وفي الزعل.</span></div>
+    <div class="row"><b>٢</b><span>أسمعك قبل ما أحكم، وأحاول أفهمك قبل ما أزعل.</span></div>
+    <div class="row"><b>٣</b><span>أقولك بحبك كل يوم، وأثبتها بأفعالي مش بكلامي بس.</span></div>
+    <div class="row"><b>٤</b><span>أحافظ على اللي بينا، وأخليه أحلى كل يوم.</span></div>
+  </div>
+  <p class="q rv">لو اتولدت ألف مرة، هختارك ألف مرة.</p>
+</section>
+
+<section id="letters">
+  <h2 class="t rv">رسايل صغيرة 💌</h2>
+  <p class="sub rv">افتحي اللي يجي في بالك.</p>
+  <div class="lets rv" id="letbox"></div>
+</section>
+
+<section id="piano">
+  <h2 class="t rv">بيانو القلوب 🎹</h2>
+  <p class="sub rv">دوسي على المفاتيح واسمعي النغمة.</p>
+  <div class="piano rv" id="piano"></div>
+  <p class="sub rv" id="pianomsg" style="margin-top:14px;min-height:24px"></p>
+</section>
+
+<section id="count">
+  <h2 class="t rv">عداد الحب</h2>
+  <p class="sub rv">كل ثانية بحبك فيها بتتعدّ.</p>
+  <div class="count rv">
+    <div class="cell"><b id="cd">0</b><small>يوم</small></div>
+    <div class="cell"><b id="ch">0</b><small>ساعة</small></div>
+    <div class="cell"><b id="cmn">0</b><small>دقيقة</small></div>
+    <div class="cell"><b id="csec">0</b><small>ثانية</small></div>
+  </div>
+</section>
+
+<section id="puz">
+  <h2 class="t rv">بازل القلب 🧩</h2>
+  <p class="sub rv">دوسي على البلاطة تلفّ… رتّبي القلب كامل.</p>
+  <div class="puz" id="puzbox"></div>
+  <p class="sub rv" id="puzmsg" style="margin-top:14px;min-height:24px"></p>
+</section>
+
+<section class="fin" id="fin">
+  <h2 class="rv">وفي الآخر…</h2>
+  <p class="sub rv">عايزة بوسة؟ 😘</p>
+  <div class="kiss rv" id="kiss">💋</div>
+  <h3 class="rv" style="color:var(--gold);margin-top:10px;font-size:clamp(22px,6vw,34px)">بحبك يا رنيم ❤</h3>
+  <p id="kissmsg" style="color:var(--rose);font-family:'Aref Ruqaa',serif;font-size:22px;min-height:30px"></p>
+</section>
+</main>
+
+<footer>موقع صغير… لحبّ كبير. من عبد الرحمن، بكل قلبه.</footer>
+</div>
+<script>
+(function(){
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;};
+const rnd=(a,b)=>a+Math.random()*(b-a);
+let AC=null;
+function ctx(){try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();}catch(e){}}
+function tone(f,d,type,v){if(!AC)return;const o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.value=v||.08;o.connect(g);g.connect(AC.destination);const t=AC.currentTime;g.gain.setValueAtTime(g.gain.value,t);g.gain.exponentialRampToValueAtTime(.001,t+(d||.25));o.start(t);o.stop(t+(d||.25));}
+function spark(x,y,n,emo){for(let i=0;i<(n||6);i++){const s=E('div','spark',emo||'💗');s.style.left=x+'px';s.style.top=y+'px';s.style.setProperty('--dx',rnd(-70,70)+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),1200);}}
+
+/* ---------- data ---------- */
+const R=['ضحكتك','عيونك','حنيتك','صوتك','طيبة قلبك','طريقتك لما بتتكسفي','إنك بتفهميني من نظرة','ريحتك','إنك أمان','دلعك','جمال روحك قبل شكلك','إنك بتخليني أحسن','لما بتقولي اسمي','احتضانك','عنادك الحلو','حلاوة كلامك','شطارتك','إنك بتسمعيني','إنك حقيقية','حلمك','إنك فرحتي','وشك الصبح','إنك بتوحشيني','إنك رنيم'];
+const CH=[['البداية','ومن هنا اتغيّرت الحكاية',['قبل ما أعرفك كنت ماشي','وبعدك عرفت الطريق','كل خطوة كانت بتقرّبني ليكي','والنهارده أنا في مكاني الصح']],
+['العيون','بحر مفيش منه رجوع',['عيونك بيت','وأنا غريب جاي من بعيد','دخلتها مرة واحدة','وقلت: هنا هقعد العمر كله']],
+['الضحكة','أحلى صوت في الكون',['لما بتضحكي','الدنيا بتلبس فرحة','وقلبي بيسأل نفسه','إزاي واحدة تنوّر بالشكل ده؟']],
+['الصوت','نغمة اسمي على لسانك',['اسمي على لسانك حاجة تانية','أحلى من أي موسيقى','قوليه تاني وتالت','وأنا هفضل أسمع للأبد']],
+['الأمان','حضن اسمه رنيم',['في الزحمة إنتي هدوئي','وفي التعب إنتي راحتي','ولما الدنيا تضيق','أفتكر إنك جنبي فتوسع']],
+['الوحشة','حتى وإنتي قدامي',['أنا بوحشني وجودك','حتى لما بتكوني معايا','عشان ماليش في الدنيا','أحلى من لحظة مع رنيم']],
+['الحلم','بيت صغير وقلب كبير',['حلمي بسيط وكبير','بيت فيه ضحكتك','وصبح فيه وشك','ونكبر سوا ونحقق الباقي']],
+['للأبد','وماخلصتش الحكاية',['مهما عدّى من زمن','هتفضلي أول وآخر حب','بحبك النهارده أكتر','وبكرة أكتر وأكتر ❤']]];
+const WD=['حب','حنان','أمان','ضحكة','فرحة','نور','عمر','قلب','حلم','دلع'];
+const P=['حضن كبير 🤗','خروجة حلوة 🌹','شوكولاتة 🍫','بوسة 😘','وردة حمرا 🌹','أغنية ليكي 🎵','كلمة بحبك 💖','ليلة سمر ✨'];
+const F=['إنتي حظي الحلو في الدنيا 🍀','هتفضلي في قلبي لآخر العمر ❤','بكرة هنكون أحلى سوا ✨','في حد بيفكر فيكي دلوقتي 😍'];
+const NM=[['💌','عبد الرحمن بيحبك أكتر من إمبارح'],['😍','إنتي أحلى حاجة في حياتي يا رنيم'],['🥰','وحشتيني حتى وإنتي قدامي'],['💖','ضحكتك بتصلّح يومي كله'],['🌹','يا أجمل ورد في الدنيا'],['✨','إنتي النور اللي في قلبي'],['😘','بوسة كبيرة جاية لك'],['🫶','وجودك جنبي أحلى هدية'],['🕊️','حبك بيطيّر قلبي'],['💘','قلبي بيقول اسمك كل ثانية'],['🌙','إنتي القمر وأنا بس بتفرّج'],['❤️‍🔥','بحبك بحبك بحبك يا رنيم']];
+const OW=[['افتحيها لما تزعلي 🥺','أنا آسف لو كنت السبب، وأنا بحبك أكتر من أي زعل. أنا هنا، وهنصلّح كل حاجة.'],['افتحيها لما توحشيني 💭','أنا كمان وحشتني، حتى لو بنتكلم. فكّري في آخر ضحكة ضحكناها وابتسمي.'],['افتحيها لما تتعبي 🌧️','إنتي قوية وأقوى مما تتخيلي. خدي نفس، وافتكري إن في حد فخور بيكي أوي.'],['افتحيها لما تنسي 💖','إنتي أحلى حاجة حصلتلي. لو نسيتي أي حاجة، متنسيش دي.']];
+const SAY=['إنتي أحلى حاجة في حياتي يا رنيم','ضحكتك بتصلّح يومي كله 💗','وحشتيني حتى وإنتي قدامي','بحبك أكتر من إمبارح','إنتي أماني في الدنيا دي','قلبي بيقول اسمك كل ثانية'];
+
+/* ---------- loader + gate ---------- */
+let p=0;
+const tick=setInterval(()=>{
+  p=Math.min(100,p+Math.max(2,rnd(4,11)));
+  $('#pb').style.width=p+'%'; $('#pc').textContent=Math.round(p)+'%';
+  if(p>=100){clearInterval(tick);setTimeout(()=>{$('#load').classList.add('off');$('#gate').classList.remove('off');},600);}
+},160);
+function tryPw(){
+  ctx();
+  if(($('#pw').value||'').trim().toLowerCase()==='love'){
+    $('#gate').classList.add('off');
+    document.body.classList.remove('lock');
+    tone(660,.2);setTimeout(()=>tone(880,.28),160);
+    spark(innerWidth/2,innerHeight/2,18,'💗');
+  }else{
+    $('#hint').textContent='جرّبي تاني يا قمر 💗';
+    const i=$('#pw');i.classList.add('shake');setTimeout(()=>i.classList.remove('shake'),420);
+  }
+}
+$('#go').addEventListener('click',tryPw);
+$('#pw').addEventListener('keydown',e=>{if(e.key==='Enter')tryPw();});
+
+/* ---------- reveal ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v');io.unobserve(e.target);}}),{threshold:.18});
+$$('.rv').forEach(e=>io.observe(e));
+
+/* ---------- envelope ---------- */
+$('#env').addEventListener('click',()=>{ctx();tone(520,.2);spark(innerWidth/2,innerHeight/2,12,'✉️');$('#letter').scrollIntoView({behavior:'smooth'});});
+$('#more').addEventListener('click',()=>{$('#cardsec').scrollIntoView({behavior:'smooth'});});
+
+/* ---------- character ---------- */
+(function(){
+  const eyes=$('#eyes'), hand=$('#hand'), girl=$('#girl'), say=$('#say');
+  let t=0;
+  setInterval(()=>{eyes.style.transform='scaleY(.1)';eyes.style.transformOrigin='120px 150px';setTimeout(()=>eyes.style.transform='none',140);},3400);
+  setInterval(()=>{say.textContent=SAY[Math.floor(Math.random()*SAY.length)];},4200);
+  (function wave(){requestAnimationFrame(wave);t+=.02;hand.setAttribute('transform','rotate('+(Math.sin(t)*7)+' 166 236)');girl.setAttribute('transform','translate(0 '+(Math.sin(t*.8)*2.2)+')');})();
+  say.addEventListener('click',()=>{ctx();tone(700,.2);say.textContent=SAY[Math.floor(Math.random()*SAY.length)];spark(innerWidth/2,innerHeight/2,8,'✨');});
+})();
+
+/* ---------- album ---------- */
+(function(){
+  const tr=$('#track'), n=tr.children.length, dots=$('#dots');let i=0;
+  for(let k=0;k<n;k++){dots.appendChild(E('i',k?'':'on'));}
+  function go(k){i=(k+n)%n;tr.style.transform='translateX('+(i*100)+'%)';[...dots.children].forEach((d,x)=>d.classList.toggle('on',x===i));}
+  $('#next').onclick=()=>{ctx();tone(600,.12);go(i+1);};
+  $('#prev').onclick=()=>{ctx();tone(500,.12);go(i-1);};
+  let sx=null;
+  tr.addEventListener('pointerdown',e=>{sx=e.clientX;});
+  tr.addEventListener('pointerup',e=>{if(sx===null)return;const d=e.clientX-sx;if(Math.abs(d)>40){go(i+(d<0?1:-1));}sx=null;});
+})();
+
+/* ---------- game 1 ---------- */
+(function(){
+  let sc=0,gi=null;
+  $('#cs').onclick=()=>{
+    ctx();sc=0;$('#sc').textContent=0;$('#cm').textContent='';$('#cs').style.display='none';
+    const a=$('#ca');a.innerHTML='';
+    gi=setInterval(()=>{
+      const h=E('div','dh','💖');
+      h.style.left=rnd(4,88)+'%';h.style.animationDuration=rnd(2.8,4.6)+'s';h.style.fontSize=rnd(26,46)+'px';
+      h.addEventListener('pointerdown',ev=>{ev.stopPropagation();h.remove();sc++;$('#sc').textContent=sc;tone(480+sc*40,.18);spark(ev.clientX,ev.clientY,5);
+        if(sc>=15){clearInterval(gi);a.innerHTML='';$('#cm').textContent='كسبتي! 🏆 وبرضه قلبي كان ليكي من الأول ❤';$('#cs').style.display='';$('#cs').textContent='العبي تاني';}});
+      h.addEventListener('animationend',()=>h.remove());
+      a.appendChild(h);
+    },520);
+  };
+})();
+
+/* ---------- reasons ---------- */
+(function(){const box=$('#fcs');R.forEach((r,i)=>{const c=E('div','fc','<div class="in"><div class="f">💗</div><div class="bk2">'+r+'</div></div>');c.onclick=()=>{ctx();c.classList.toggle('fl');tone(560+i*12,.14);};box.appendChild(c);});})();
+
+/* ---------- cinema ---------- */
+(function(){
+  const box=$('#films');
+  CH.forEach((f,idx)=>{
+    const wrap=E('div','film');
+    wrap.innerHTML='<div class="screen"><canvas width="640" height="400"></canvas><div class="lines">'+f[1]+'</div></div>'+
+      '<div class="bar2"><button class="btn" style="margin-top:0;padding:7px 18px;font-size:14px">تشغيل ▶</button><b>'+f[0]+'</b></div>';
+    box.appendChild(wrap);
+    const cv=wrap.querySelector('canvas'), c=cv.getContext('2d'), linesEl=wrap.querySelector('.lines'), btn=wrap.querySelector('button');
+    let playing=false, t0=0, raf=0;
+    function scene(t){
+      const W=640,H=400;
+      if(idx%4===0){ // rooftop night
+        c.fillStyle='#0a0410';c.fillRect(0,0,W,H);
+        for(let k=0;k<70;k++){const x=(k*97)%W,y=(k*53)%H*.7;c.fillStyle='rgba(255,255,255,'+(0.3+0.7*Math.abs(Math.sin(t*.6+k)))+')';c.fillRect(x,y,2,2);}
+        c.fillStyle='#f6d9b8';c.beginPath();c.arc(520,90,34,0,7);c.fill();
+        c.fillStyle='#0a0410';c.beginPath();c.arc(506,80,34,0,7);c.fill();
+        c.fillStyle='#1c0710';c.fillRect(0,300,W,100);
+        c.fillStyle='#2a0a17';c.fillRect(80,266,220,40);
+        c.fillStyle='#ff4d79';for(let k=0;k<3;k++){c.beginPath();c.arc(140+k*46,262+Math.sin(t*2+k)*4,7,0,7);c.fill();}
+      } else if(idx%4===1){ // sea eyes
+        const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0d1a2a');g.addColorStop(1,'#123a4a');c.fillStyle=g;c.fillRect(0,0,W,H);
+        for(let k=0;k<6;k++){c.strokeStyle='rgba(143,184,232,'+(0.18+0.12*Math.sin(t*1.4+k))+')';c.lineWidth=2;c.beginPath();for(let x=0;x<=W;x+=16){c.lineTo(x,H*.45+k*22+Math.sin(x/40+t*2+k)*7);}c.stroke();}
+        c.fillStyle='rgba(255,255,255,.9)';c.beginPath();c.arc(320,180,3,0,7);c.fill();
+      } else if(idx%4===2){ // laughter lights
+        c.fillStyle='#160b12';c.fillRect(0,0,W,H);
+        for(let k=0;k<26;k++){const x=(k*131+t*26)%(W+80)-40,y=H*.35+Math.sin(t*1.2+k)*60;c.globalAlpha=.35+.5*Math.abs(Math.sin(t+k));c.fillStyle=k%2?'#ffb3c7':'#f6d9b8';c.beginPath();c.arc(x,y,4+2*Math.sin(t*2+k),0,7);c.fill();}
+        c.globalAlpha=1;
+      } else { // security hug
+        const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#241033');g.addColorStop(1,'#7a3550');c.fillStyle=g;c.fillRect(0,0,W,H);
+        c.fillStyle='#ffd9e2';c.beginPath();c.arc(320,210,54+Math.sin(t*1.6)*4,0,7);c.fill();
+        c.fillStyle='#c2325a';c.beginPath();c.arc(320,210,26+Math.sin(t*1.6)*2,0,7);c.fill();
+        c.strokeStyle='rgba(255,255,255,.35)';c.lineWidth=3;c.beginPath();c.arc(320,210,80+Math.sin(t)*6,0,7);c.stroke();
+      }
+    }
+    function loop(ts){
+      if(!playing)return;
+      if(!t0)t0=ts;
+      const el=(ts-t0)/1000;
+      scene(el);
+      const li=Math.min(f[2].length-1,Math.floor(el/3.2));
+      linesEl.textContent=f[2][li];
+      if(el>f[2].length*3.2){playing=false;linesEl.textContent='❤';return;}
+      raf=requestAnimationFrame(loop);
+    }
+    btn.onclick=()=>{
+      ctx();
+      if(playing){playing=false;cancelAnimationFrame(raf);btn.textContent='تشغيل ▶';return;}
+      playing=true;t0=0;btn.textContent='إيقاف ⏸';linesEl.textContent=f[2][0];tone(520,.18);
+      raf=requestAnimationFrame(loop);
+    };
+    const ob=new IntersectionObserver(es=>{if(!es[0].isIntersecting)scene(0.6);});ob.observe(cv);
+    scene(0.6);
+  });
+})();
+
+/* ---------- memory ---------- */
+(function(){
+  const em=['💖','🌹','🧸','🍫','🌙','🦋','💍','🕊️'].flatMap(x=>[x,x]).sort(()=>Math.random()-.5);
+  const box=$('#mem');let open=null,lock=false,tries=0,done=0;
+  em.forEach(sym=>{
+    const c=E('div','mc','<div class="in"><div class="a">❔</div><div class="b">'+sym+'</div></div>');
+    c.onclick=()=>{
+      if(lock||c.classList.contains('ok')||c.classList.contains('op'))return;
+      ctx();tone(600,.12);c.classList.add('op');
+      if(!open){open=c;return;}
+      tries++;$('#mv').textContent=tries;
+      if(open.querySelector('.b').textContent===sym){
+        open.classList.add('ok');c.classList.add('ok');open=null;done++;
+        if(done===em.length/2){tone(880,.3);spark(innerWidth/2,innerHeight/2,20,'💗');}
+      }else{
+        lock=true;const a=open;open=null;
+        setTimeout(()=>{a.classList.remove('op');c.classList.remove('op');lock=false;},700);
+      }
+    };
+    box.appendChild(c);
+  });
+})();
+
+/* ---------- sky ---------- */
+(function(){
+  const cv=$('#sky'),c=cv.getContext('2d'),W=cv.width,H=cv.height;
+  let stars=[],shooting=[],wishMsg='',wishT=0;
+  function init(){stars=[];for(let i=0;i<90;i++)stars.push({x:rnd(0,W),y:rnd(0,H*.85),r:rnd(.7,2.1),p:rnd(0,7),w:NM[i%NM.length]});}
+  init();
+  cv.addEventListener('pointerdown',e=>{
+    const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*(W/r.width),y=(e.clientY-r.top)*(H/r.height);
+    let best=null,bd=1e9;
+    stars.forEach(s=>{const d=(s.x-x)**2+(s.y-y)**2;if(d<bd){bd=d;best=s;}});
+    if(best&&bd<3600){ctx();tone(760,.2);shooting.push({x:best.x,y:best.y,t:0});wishMsg=best.w[0]+' '+best.w[1];wishT=performance.now();}
+  });
+  $('#wb').onclick=()=>{
+    const v=($('#wi').value||'').trim();if(!v)return;ctx();tone(820,.25);
+    stars.push({x:rnd(40,W-40),y:rnd(30,H*.7),r:2,p:0,w:['⭐',v]});$('#wi').value='';
+    wishMsg='⭐ '+v;wishT=performance.now();shooting.push({x:stars[stars.length-1].x,y:stars[stars.length-1].y,t:0});
+  };
+  (function loop(){
+    requestAnimationFrame(loop);
+    c.clearRect(0,0,W,H);
+    const t=performance.now()/1000;
+    const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#07020a');g.addColorStop(1,'#160b1e');c.fillStyle=g;c.fillRect(0,0,W,H);
+    stars.forEach(s=>{
+      const a=.35+.65*Math.abs(Math.sin(t*.8+s.p));
+      c.fillStyle='rgba(255,255,255,'+a+')';c.beginPath();c.arc(s.x,s.y,s.r,0,7);c.fill();
+      if(s.r>1.6){c.strokeStyle='rgba(255,179,199,'+(a*.5)+')';c.lineWidth=1;c.beginPath();c.moveTo(s.x-s.r*3,s.y);c.lineTo(s.x+s.r*3,s.y);c.moveTo(s.x,s.y-s.r*3);c.lineTo(s.x,s.y+s.r*3);c.stroke();}
+    });
+    shooting=shooting.filter(s=>s.t<1.4);
+    shooting.forEach(s=>{
+      s.t+=.03;
+      c.strokeStyle='rgba(255,230,190,'+(1-s.t/1.4)+')';c.lineWidth=2;
+      c.beginPath();c.moveTo(s.x,s.y);c.lineTo(s.x-s.t*60,s.y-s.t*40);c.stroke();
+    });
+    if(wishMsg&&performance.now()-wishT<4200){
+      c.globalAlpha=Math.min(1,(4200-(performance.now()-wishT))/600);
+      c.fillStyle='#f6d9b8';c.font='600 22px "Aref Ruqaa",serif';c.textAlign='center';
+      c.fillText(wishMsg,W/2,H-26);c.globalAlpha=1;
+    }
+  })();
+})();
+
+/* ---------- constellation ---------- */
+(function(){
+  const cv=$('#cst'),c=cv.getContext('2d'),W=cv.width,H=cv.height;
+  const off=document.createElement('canvas');off.width=W;off.height=H;
+  const oc=off.getContext('2d');oc.fillStyle='#fff';oc.font='700 190px "Aref Ruqaa",serif';oc.textAlign='center';oc.textBaseline='middle';oc.fillText('رنيم',W/2,H/2);
+  let pts=[],built=false;
+  function build(){
+    const d=oc.getImageData(0,0,W,H).data;
+    for(let y=0;y<H;y+=12)for(let x=0;x<W;x+=12)if(d[(y*W+x)*4+3]>120)pts.push({tx:x,ty:y,x:rnd(0,W),y:rnd(0,H),p:rnd(0,9)});
+    built=true;
+  }
+  build();
+  let vis=false,t0=null;
+  new IntersectionObserver(es=>{vis=es[0].isIntersecting;}).observe(cv);
+  (function loop(){
+    requestAnimationFrame(loop);
+    if(!vis)return;
+    if(!t0)t0=performance.now();
+    const k=Math.min(1,(performance.now()-t0)/3200);
+    c.clearRect(0,0,W,H);
+    c.fillStyle='#05020a';c.fillRect(0,0,W,H);
+    pts.forEach(p=>{
+      p.x+=(p.tx-p.x)*.05*k;p.y+=(p.ty-p.y)*.05*k;
+      c.fillStyle='rgba(255,236,214,'+(0.5+0.5*Math.sin(p.p+performance.now()/700))+')';
+      c.beginPath();c.arc(p.x,p.y,1.5,0,7);c.fill();
+    });
+  })();
+})();
+
+/* ---------- balloons ---------- */
+(function(){
+  const a=$('#ba');let n=0;
+  setInterval(()=>{
+    if(!document.body.contains(a))return;
+    if(a.children.length>9)return;
+    const b=E('div','','🎈');b.style.position='absolute';b.style.left=rnd(4,88)+'%';b.style.bottom='-40px';b.style.fontSize=rnd(26,40)+'px';b.style.cursor='pointer';
+    b.style.transition='transform '+rnd(3,5)+'s linear';
+    requestAnimationFrame(()=>{b.style.transform='translateY(-260px)';});
+    b.onpointerdown=ev=>{ev.stopPropagation();ctx();b.remove();const p=E('div','',WD[n++%WD.length]);p.style.position='absolute';p.style.left=b.style.left;p.style.bottom='30%';p.style.color='#f6d9b8';p.style.fontFamily="'Aref Ruqaa',serif";a.appendChild(p);setTimeout(()=>p.remove(),1200);tone(600+n*30,.15);spark(ev.clientX,ev.clientY,4,'✨');};
+    setTimeout(()=>b.remove(),5200);
+    a.appendChild(b);
+  },900);
+})();
+
+/* ---------- candles + meter ---------- */
+(function(){
+  let k=0;const box=$('#cds');
+  for(let i=0;i<5;i++){
+    const c=E('button','','🕯️');c.style.background='none';c.style.border='0';c.style.fontSize='34px';c.style.cursor='pointer';c.style.filter='grayscale(1)';
+    c.onclick=()=>{ctx();if(c.dataset.lit)return;c.dataset.lit='1';c.style.filter='none';c.textContent='🔥';k++;tone(480+k*110,.35);
+      if(k===5){$('#wm1').textContent='اتمني أمنية في سرك… وأنا أمنيتي إنها تتحقق ❤';spark(innerWidth/2,innerHeight/2,24,'✨');}};
+    box.appendChild(c);
+  }
+  const r=$('#lvr'),m=$('#lvm'),w=$('#wm2');
+  r.oninput=()=>{ctx();m.style.width=r.value+'%';
+    w.textContent=r.value<30?'لسه شوية 😏':r.value<70?'حلو أوي! كمّلي…':r.value<100?'قربتي… 😍':'المقياس خلص! بتحبيني أكتر من اللي يتقاس ∞❤';
+    if(+r.value===100)spark(innerWidth/2,innerHeight/2,16,'💖');};
+})();
+
+/* ---------- question ---------- */
+(function(){
+  $('#yes').onclick=()=>{ctx();tone(720,.25);setTimeout(()=>tone(960,.3),150);$('#ans').textContent='كنت عارف ❤ وأنا كمان بحبك يا رنيم';spark(innerWidth/2,innerHeight/2,20,'💖');};
+  const no=$('#no');
+  no.addEventListener('pointerenter',()=>{no.style.transform='translate('+rnd(-60,60)+'px,'+rnd(-30,30)+'px)';});
+  no.onclick=()=>{ctx();tone(300,.2);$('#ans').textContent='مفيش «لا» في القاموس هنا 😄';no.style.transform='translate('+rnd(-80,80)+'px,'+rnd(-40,40)+'px)';};
+})();
+
+/* ---------- luck ---------- */
+(function(){
+  const l=$('#luck');let last=-1;
+  l.onclick=()=>{
+    ctx();tone(640,.2);l.classList.add('scr');
+    let i;do{i=Math.floor(Math.random()*F.length);}while(i===last&&F.length>1);
+    last=i;l.textContent=F[i];spark(innerWidth/2,innerHeight/2,12,'✨');
+    setTimeout(()=>l.classList.remove('scr'),1600);
+  };
+})();
+
+/* ---------- coupons ---------- */
+(function(){const b=$('#cpbox');P.forEach(p=>{const c=E('div','cp','<span>'+p+'</span>');c.onclick=()=>{ctx();tone(700,.16);c.classList.toggle('used');};b.appendChild(c);});})();
+
+/* ---------- letters ---------- */
+(function(){const b=$('#letbox');OW.forEach(o=>{const d=E('div','let','<h4>'+o[0]+'</h4><p>'+o[1]+'</p>');d.onclick=()=>{ctx();tone(620,.16);d.classList.toggle('open');};b.appendChild(d);});})();
+
+/* ---------- piano ---------- */
+(function(){
+  const notes=[523,587,659,698,784,880,988];
+  const box=$('#piano');const seq=[];
+  notes.forEach((f,i)=>{
+    const k=E('button','key',['دو','ري','مي','فا','صول','لا','سي'][i]);
+    k.onclick=()=>{ctx();tone(f,.35,'triangle',.1);k.classList.add('hit');setTimeout(()=>k.classList.remove('hit'),140);
+      seq.push(i);if(seq.length>7)seq.shift();
+      if(seq.join()==='0,1,2,3,4,5,6'){$('#pianomsg').textContent='عزفتي لحن قلبي كله 🎶❤';spark(innerWidth/2,innerHeight/2,18,'🎵');}};
+    box.appendChild(k);
+  });
+})();
+
+/* ---------- counter ---------- */
+(function(){
+  let start=0;
+  try{start=+localStorage.getItem('rnm_start')||0;}catch(e){}
+  if(!start){start=Date.now();try{localStorage.setItem('rnm_start',String(start));}catch(e){}}
+  function upd(){
+    const s=Math.floor((Date.now()-start)/1000);
+    $('#cd').textContent=Math.floor(s/86400);
+    $('#ch').textContent=Math.floor(s%86400/3600);
+    $('#cmn').textContent=Math.floor(s%3600/60);
+    $('#csec').textContent=s%60;
+  }
+  upd();setInterval(upd,1000);
+})();
+
+/* ---------- puzzle ---------- */
+(function(){
+  const box=$('#puzbox');
+  const order=[0,1,2,3,4,5,6,7,8];
+  const rot=order.map(()=>Math.floor(Math.random()*4));
+  const chars=['❤','❤','❤','❤','💗','❤','❤','❤','❤'];
+  order.forEach(i=>{
+    const t=E('button','tile',chars[i]);
+    t.dataset.r=rot[i];
+    t.style.transform='rotate('+(rot[i]*90)+'deg)';
+    t.onclick=()=>{
+      ctx();tone(560,.12);
+      let r=(+t.dataset.r+1)%4;t.dataset.r=r;t.style.transform='rotate('+(r*90)+'deg)';
+      const all=[...box.children].every(x=>+x.dataset.r===0);
+      if(all){[...box.children].forEach(x=>x.classList.add('done'));$('#puzmsg').textContent='القلب اتظبط… زي ما ظبطتي قلبي ❤';spark(innerWidth/2,innerHeight/2,22,'💖');}
+    };
+    box.appendChild(t);
+  });
+})();
+
+/* ---------- finale ---------- */
+(function(){
+  const k=$('#kiss');
+  k.onclick=()=>{ctx();tone(700,.2);setTimeout(()=>tone(900,.3),140);
+    $('#kissmsg').textContent='مواااح 😘';spark(innerWidth/2,innerHeight/2,26,'💋');
+    k.style.transform='scale(1.35)';setTimeout(()=>k.style.transform='',260);};
+})();
+
+/* ---------- star background ---------- */
+(function(){
+  const cv=$('#stars'),c=cv.getContext('2d');
+  function size(){cv.width=innerWidth;cv.height=innerHeight;}
+  size();addEventListener('resize',size);
+  const ps=[];for(let i=0;i<70;i++)ps.push({x:Math.random(),y:Math.random(),r:rnd(.6,1.8),p:rnd(0,7),s:rnd(.00006,.0002)});
+  (function loop(){
+    requestAnimationFrame(loop);
+    c.clearRect(0,0,cv.width,cv.height);
+    ps.forEach(o=>{
+      o.y+=o.s*60;if(o.y>1)o.y=0;
+      c.fillStyle='rgba(255,220,235,'+(0.25+0.55*Math.abs(Math.sin(performance.now()/900+o.p)))+')';
+      c.beginPath();c.arc(o.x*cv.width,o.y*cv.height,o.r,0,7);c.fill();
+    });
+  })();
+})();
+})();
+</script>
+</body>
+</html>
