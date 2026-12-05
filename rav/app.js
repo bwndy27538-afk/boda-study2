@@ -173,11 +173,11 @@
   var demoOpen = false;
 
   var PACKS = {
-    1: { name: 'همسة', price: '50' },
-    2: { name: 'وعد', price: '100' },
-    3: { name: 'حكاية', price: '150' },
-    4: { name: 'سينما', price: '200' },
-    5: { name: 'أسطورة', price: '250' }
+    1: { name: 'همسة', price: '50', frame: 'hamsa.html' },
+    2: { name: 'وعد', price: '100', frame: 'exp100.html' },
+    3: { name: 'حكاية', price: '150', frame: 'exp150.html' },
+    4: { name: 'سينما', price: '200', frame: 'exp200.html' },
+    5: { name: 'أسطورة', price: '250', frame: 'exp250.html' }
   };
 
   var IMG = {
@@ -220,10 +220,7 @@
 
   function scenesFor(t) {
     if (t === 1) return ['hamsa'];
-    if (t === 2) return ['intro', 'figure', 'letter', 'gallery', 'counter', 'finale'];
-    if (t === 3) return ['intro', 'figure', 'letter', 'gallery', 'memory', 'counter', 'finale'];
-    if (t === 4) return ['intro', 'figure', 'film', 'letter', 'gallery', 'stars', 'counter', 'finale'];
-    return ['pers', 'intro', 'figure', 'film', 'letter', 'gallery', 'stars', 'memory', 'counter', 'finale'];
+    return ['intro', 'frame'];
   }
 
   function openDemo(tier) {
@@ -284,6 +281,7 @@
   function play(name) {
     switch (name) {
       case 'hamsa': return;
+      case 'frame': return sceneFrame();
       case 'pers': return scenePersonalize();
       case 'intro': return sceneIntro();
       case 'figure': return sceneFigure();
@@ -312,6 +310,22 @@
     back.className = 'hud-btn hamsa-back';
     back.textContent = '✕ رجوع للباقات';
     back.addEventListener('click', function () { closeDemo(); var p = document.getElementById('packages'); if (p) p.scrollIntoView({ behavior: 'smooth' }); });
+    el.appendChild(back);
+  }
+
+  /* ---------- the package experience itself ---------- */
+  function sceneFrame() {
+    var t = S.tier, src = PACKS[t].frame;
+    var el = mount('<iframe class="hamsa-frame" src="' + src + '" title="تجربة ' + PACKS[t].name + '" allow="autoplay; fullscreen"></iframe>', { cls: 'hamsa-scene' });
+    el.style.padding = '0';
+    S.idx = S.list.length; paintDots();
+    var back = document.createElement('button');
+    back.className = 'hud-btn hamsa-back';
+    back.textContent = '✕ رجوع للباقات';
+    back.addEventListener('click', function () {
+      closeDemo();
+      var p = document.getElementById('packages'); if (p) p.scrollIntoView({ behavior: 'smooth' });
+    });
     el.appendChild(back);
   }
 
@@ -382,26 +396,62 @@
     later(step, 160);
   }
 
+  function petalRing(R, n, off, fill, op) {
+    var out = '<g fill="' + fill + '" opacity="' + op + '" stroke="rgba(255,255,255,.18)" stroke-width=".7">';
+    for (var i = 0; i < n; i++) {
+      var a = off + i * (360 / n);
+      out += '<path transform="rotate(' + a + ' 100 100)" d="M100 100 Q ' +
+        (100 - R * .56).toFixed(1) + ' ' + (100 - R * .48).toFixed(1) + ' 100 ' + (100 - R).toFixed(1) + ' Q ' +
+        (100 + R * .56).toFixed(1) + ' ' + (100 - R * .48).toFixed(1) + ' 100 100 Z"/>';
+    }
+    return out + '</g>';
+  }
+  function reelHoles() {
+    var out = '<g fill="#120409" opacity=".92">';
+    for (var i = 0; i < 6; i++) {
+      var a = (i * 60 - 90) * Math.PI / 180;
+      out += '<circle cx="' + (100 + 46 * Math.cos(a)).toFixed(1) + '" cy="' + (100 + 46 * Math.sin(a)).toFixed(1) + '" r="16"/>';
+    }
+    return out + '</g>';
+  }
+
   /* ---------- 3D figure ---------- */
   function sceneFigure() {
     var t = S.tier, look = TIER_LOOK[t];
     var art = {
-      2: '<svg viewBox="0 0 200 200"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe6c9"/><stop offset="1" stop-color="#c98b8b"/></linearGradient></defs>' +
-        '<g fill="url(#g2)"><circle cx="100" cy="100" r="26"/>' +
-        '<ellipse cx="100" cy="52" rx="20" ry="30"/><ellipse cx="100" cy="148" rx="20" ry="30"/>' +
-        '<ellipse cx="52" cy="100" rx="30" ry="20"/><ellipse cx="148" cy="100" rx="30" ry="20"/>' +
-        '<ellipse cx="66" cy="66" rx="22" ry="16" transform="rotate(-45 66 66)"/><ellipse cx="134" cy="134" rx="22" ry="16" transform="rotate(-45 134 134)"/>' +
-        '<ellipse cx="134" cy="66" rx="22" ry="16" transform="rotate(45 134 66)"/><ellipse cx="66" cy="134" rx="22" ry="16" transform="rotate(45 66 134)"/></g></svg>',
-      3: '<svg viewBox="0 0 200 200"><defs><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe0ea"/><stop offset="1" stop-color="#e06b8b"/></linearGradient></defs>' +
-        '<path fill="url(#g3)" d="M100 168c-6-6-64-42-64-82a36 36 0 0 1 64-23 36 36 0 0 1 64 23c0 40-58 76-64 82z"/></svg>',
-      4: '<svg viewBox="0 0 200 200"><defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd9a8"/><stop offset="1" stop-color="#b03a5b"/></linearGradient></defs>' +
-        '<circle cx="100" cy="100" r="78" fill="none" stroke="url(#g4)" stroke-width="10"/>' +
-        '<circle cx="100" cy="100" r="26" fill="none" stroke="url(#g4)" stroke-width="8"/>' +
-        '<g fill="url(#g4)"><circle cx="100" cy="44" r="12"/><circle cx="156" cy="100" r="12"/><circle cx="100" cy="156" r="12"/><circle cx="44" cy="100" r="12"/></g></svg>',
-      5: '<svg viewBox="0 0 200 200"><defs><linearGradient id="g5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3cf"/><stop offset=".5" stop-color="#d9a441"/><stop offset="1" stop-color="#8a6220"/></linearGradient></defs>' +
-        '<path fill="url(#g5)" d="M40 130l10-52 30 26 20-52 20 52 30-26 10 52z"/>' +
-        '<rect x="40" y="136" width="120" height="16" rx="6" fill="url(#g5)"/>' +
-        '<circle cx="100" cy="112" r="6" fill="#fff6dd"/></svg>'
+      2: '<svg viewBox="0 0 200 200"><defs>' +
+        '<radialGradient id="r2" cx="50%" cy="44%" r="64%"><stop offset="0" stop-color="#fff7f9"/><stop offset=".42" stop-color="#f3a9be"/><stop offset="1" stop-color="#8e2b48"/></radialGradient>' +
+        '<linearGradient id="r2b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffdbe4"/><stop offset="1" stop-color="#a63a58"/></linearGradient>' +
+        '</defs>' +
+        petalRing(80, 6, 0, 'url(#r2b)', .92) +
+        petalRing(63, 6, 30, 'url(#r2)', .96) +
+        petalRing(46, 5, 12, 'url(#r2)', 1) +
+        petalRing(30, 4, 45, '#fbe4eb', 1) +
+        '<circle cx="100" cy="100" r="8.5" fill="#fff8fa"/><circle cx="100" cy="100" r="4" fill="#e79bb2"/>' +
+        '</svg>',
+      3: '<svg viewBox="0 0 200 200"><defs>' +
+        '<linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd3df"/><stop offset=".55" stop-color="#e0557c"/><stop offset="1" stop-color="#8c1f3f"/></linearGradient>' +
+        '</defs>' +
+        '<path fill="url(#g3)" d="M100 172 C72 150 32 122 32 88 C32 63 50 47 70 47 C84 47 95 55 100 68 C105 55 116 47 130 47 C150 47 168 63 168 88 C168 122 128 150 100 172 Z"/>' +
+        '<path fill="rgba(255,255,255,.26)" d="M60 62 C50 71 48 84 53 94 C44 83 47 66 60 62 Z"/>' +
+        '<path fill="rgba(255,255,255,.14)" d="M74 54 C64 62 62 74 66 84 C58 74 61 57 74 54 Z"/>' +
+        '</svg>',
+      4: '<svg viewBox="0 0 200 200"><defs>' +
+        '<linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe9c4"/><stop offset=".6" stop-color="#d98b4a"/><stop offset="1" stop-color="#a02a4a"/></linearGradient>' +
+        '</defs>' +
+        '<circle cx="100" cy="100" r="80" fill="rgba(24,8,14,.42)" stroke="url(#g4)" stroke-width="9"/>' +
+        '<circle cx="100" cy="100" r="62" fill="none" stroke="url(#g4)" stroke-width="2" opacity=".6"/>' +
+        reelHoles() +
+        '<circle cx="100" cy="100" r="14" fill="url(#g4)"/><circle cx="100" cy="100" r="5" fill="#2a0d18"/>' +
+        '</svg>',
+      5: '<svg viewBox="0 0 200 200"><defs>' +
+        '<linearGradient id="g5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d8"/><stop offset=".5" stop-color="#e6b851"/><stop offset="1" stop-color="#8a6220"/></linearGradient>' +
+        '</defs>' +
+        '<path fill="url(#g5)" d="M32 142 L23 72 L66 104 L100 50 L134 104 L177 72 L168 142 Z"/>' +
+        '<rect x="30" y="148" width="140" height="20" rx="8" fill="url(#g5)"/>' +
+        '<circle cx="100" cy="86" r="7" fill="#fff8e2"/><circle cx="64" cy="112" r="5" fill="#fff8e2"/><circle cx="136" cy="112" r="5" fill="#fff8e2"/>' +
+        '<circle cx="24" cy="68" r="6" fill="#fff8e2"/><circle cx="176" cy="68" r="6" fill="#fff8e2"/><circle cx="100" cy="46" r="6" fill="#fff8e2"/>' +
+        '</svg>'
     }[t];
     var label = { 2: 'وردة من نور', 3: 'قلب بيضرب', 4: 'شريط سينما', 5: 'تاج الحكاية' }[t];
 
