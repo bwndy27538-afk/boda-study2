@@ -526,3 +526,30 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
   html{scroll-behavior:auto}
 }
+
+/* ---------- mobile refinements ---------- */
+@media (max-width:760px){
+  .nav{gap:8px;padding:12px 14px}
+  .nav__links{display:none}
+  .nav__name{font-size:16px}
+  .nav__mark{width:30px;height:30px}
+  .nav__actions{margin-inline-start:auto;gap:7px}
+  .nav .btn{padding:9px 14px;font-size:12.5px}
+  .sound-btn{padding:7px 10px;font-size:11px}
+  .hero{padding-top:104px}
+  .hero__title{font-size:clamp(26px,8.4vw,38px);line-height:1.42}
+  .hero__title em::after{display:none}
+  .hero__sub{font-size:14.5px;line-height:1.9}
+  .hero__cta{gap:10px}
+  .hero__cta .btn{flex:1 1 46%;padding:13px 12px;font-size:14px}
+  .count__cell b{font-size:clamp(20px,7vw,30px)}
+  .count__grid{gap:5px}
+  .pack__price b{font-size:28px}
+  .demo__hud{font-size:11px;padding:9px 10px}
+  .hud-btn{padding:5px 10px;font-size:11px}
+  .hud__tier{font-size:12.5px}
+  .gate__box{padding:24px 18px}
+  .letter__body{font-size:14px;line-height:2}
+  .game__area{height:min(52vh,340px)}
+  .film__cap p{font-size:18px}
+}
