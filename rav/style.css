@@ -590,3 +590,99 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .hero{padding-bottom:96px}
   .hero__scroll{bottom:12px;font-size:10px}
 }
+
+/* ==========================================================
+   v6 — cinematic layer, showcase, new demo scenes
+   ========================================================== */
+.progress{position:fixed;top:0;right:0;left:0;height:2px;z-index:60;transform:scaleX(0);transform-origin:right;
+  background:linear-gradient(90deg,var(--gold-d),var(--gold-l));box-shadow:0 0 14px rgba(217,180,106,.5)}
+
+/* sticky showcase */
+.show{position:relative;height:330vh;background:linear-gradient(180deg,var(--bg),#0b0509 45%,var(--bg))}
+.show__inner{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:1fr 1fr;align-items:center;
+  gap:clamp(18px,4vw,60px);padding:0 var(--pad);max-width:var(--maxw);margin:0 auto}
+.show__stage{position:relative;width:100%;max-width:460px;aspect-ratio:4/5;max-height:74vh;margin:0 auto;
+  border:1px solid var(--line);overflow:hidden;background:#0a0409;box-shadow:var(--shadow)}
+.show__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;
+  transform:scale(1.09);transition:opacity .9s ease,transform 1.6s cubic-bezier(.2,.7,.2,1);filter:brightness(.82) saturate(1.05)}
+.show__img.is-on{opacity:1;transform:scale(1)}
+.show__frame{position:absolute;inset:12px;border:1px solid rgba(217,180,106,.35);pointer-events:none}
+.show__badge{position:absolute;bottom:16px;right:0;left:0;text-align:center;font-family:var(--f-display);
+  color:#ffeec9;font-size:15px;text-shadow:0 4px 22px #000}
+.show__badge i{color:#e2658a;font-style:normal}
+.show__beats{position:relative;min-height:280px}
+.beat{position:absolute;inset:0;opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s;pointer-events:none}
+.beat.is-on{opacity:1;transform:none}
+.beat span{font-family:var(--f-latin);color:var(--gold-d);letter-spacing:.34em;font-size:12px;direction:ltr;display:block}
+.beat h3{font-family:var(--f-display);font-weight:800;font-size:clamp(21px,2.9vw,33px);margin:10px 0 12px;
+  background:linear-gradient(180deg,#fff9ec,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.beat p{color:var(--muted);font-size:15px;margin:0;max-width:36ch;line-height:1.9}
+@media (max-width:860px){
+  .show{height:270vh}
+  .show__inner{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;gap:14px}
+  .show__stage{aspect-ratio:16/11;max-height:42vh}
+  .show__beats{min-height:190px}
+}
+
+/* music button states */
+.music-off #soundToggle{box-shadow:0 0 0 1px rgba(217,180,106,.45)}
+.music-blocked #soundToggle{animation:pulseBtn 1.7s ease-in-out infinite}
+@keyframes pulseBtn{0%,100%{box-shadow:0 0 0 0 rgba(217,180,106,.55)}50%{box-shadow:0 0 0 7px rgba(217,180,106,0)}}
+
+/* ---------- tier 1: original page in frame ---------- */
+.hamsa-scene{padding:0!important;background:#000}
+.hamsa-frame{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:2;background:#0d0308}
+.hamsa-back{position:absolute;top:12px;right:12px;z-index:9}
+
+/* ---------- intro: flipping images ---------- */
+.intro-scene{padding:0!important;background:#000}
+.flip-stage{position:absolute;inset:0;overflow:hidden}
+.flip-card{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;
+  transform:perspective(1400px) rotateY(72deg) scale(1.08);filter:brightness(.6) saturate(1.05);
+  transition:transform .62s cubic-bezier(.2,.7,.2,1),opacity .45s}
+.flip-card.is-on{opacity:1;transform:perspective(1400px) rotateY(0deg) scale(1)}
+.flip-bars::before,.flip-bars::after{content:"";position:absolute;right:0;left:0;height:9vh;background:#000;z-index:4}
+.flip-bars::before{top:0}
+.flip-bars::after{bottom:0}
+.flip-grain{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.09;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/></filter><rect width='120' height='120' filter='url(%23g)'/></svg>")}
+.flip-title{position:absolute;right:0;left:0;bottom:16%;z-index:6;text-align:center;opacity:0;transform:translateY(10px);transition:.9s}
+.intro-scene.is-done .flip-title{opacity:1;transform:none}
+.flip-kicker{display:block;font-family:var(--f-latin);letter-spacing:.4em;font-size:11px;color:var(--gold);margin-bottom:10px;direction:ltr}
+.flip-title b{font-family:var(--f-ornate);font-weight:400;font-size:clamp(34px,9vw,74px);
+  color:#fff2d6;text-shadow:0 20px 60px rgba(0,0,0,.85),0 0 40px rgba(217,180,106,.25)}
+
+/* ---------- 3D figure ---------- */
+.figure-scene{background:radial-gradient(90% 70% at 50% 30%,#2a0d18,#08040a 75%)}
+.fig-wrap{position:relative;display:grid;place-items:center;gap:16px;perspective:1000px;text-align:center}
+.fig-glow{position:absolute;top:6%;width:min(70vw,420px);aspect-ratio:1;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,var(--b,#c98b8b) 0%,transparent 62%);opacity:.22;filter:blur(14px)}
+.fig3d{position:relative;width:min(52vw,260px);aspect-ratio:1;transform-style:preserve-3d;
+  animation:figSpin 9s ease-in-out infinite alternate}
+.fig-layer{position:absolute;inset:0;display:grid;place-items:center}
+.fig-layer svg{width:100%;height:100%;filter:drop-shadow(0 24px 44px rgba(0,0,0,.6))}
+.fig-layer.l1{transform:translateZ(34px);opacity:1}
+.fig-layer.l2{transform:translateZ(11px);opacity:.7}
+.fig-layer.l3{transform:translateZ(-12px);opacity:.45}
+.fig-layer.l4{transform:translateZ(-34px);opacity:.25}
+@keyframes figSpin{from{transform:rotateY(-26deg) rotateX(7deg)}to{transform:rotateY(26deg) rotateX(-7deg)}}
+.fig-floor{width:min(46vw,230px);height:18px;border-radius:50%;background:radial-gradient(ellipse,rgba(217,180,106,.28),transparent 70%);filter:blur(6px)}
+.fig-label{font-family:var(--f-ornate);font-size:clamp(19px,3vw,26px);color:#ffeec9;margin:4px 0 0}
+.fig-cta{margin-top:6px}
+
+/* ---------- gallery ring ---------- */
+.ring-wrap{perspective:1000px;height:min(46vh,330px);display:grid;place-items:center;margin-top:6px}
+.ring{position:relative;width:132px;height:186px;transform-style:preserve-3d}
+.ring__item{position:absolute;inset:0;margin:0;border:1px solid rgba(217,180,106,.4);overflow:hidden;border-radius:4px;
+  transform:rotateY(calc(var(--i) * 60deg)) translateZ(196px);box-shadow:0 18px 40px rgba(0,0,0,.6);background:#0a0409}
+.ring__item img{width:100%;height:100%;object-fit:cover}
+@media (max-width:520px){.ring{width:104px;height:148px}.ring__item{transform:rotateY(calc(var(--i) * 60deg)) translateZ(150px)}}
+
+/* ---------- memory game ---------- */
+.mem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:400px;margin:16px auto 0}
+.mem-card{aspect-ratio:3/4;border:1px solid rgba(217,180,106,.28);border-radius:6px;display:grid;place-items:center;
+  background:linear-gradient(160deg,#2a0d18,#0a0409);transition:transform .3s,background .3s,box-shadow .3s;padding:0}
+.mem-card span{font-size:clamp(24px,7vw,34px);opacity:0;transform:scale(.7);transition:.25s}
+.mem-card.is-up span{opacity:1;transform:scale(1)}
+.mem-card.is-up{background:linear-gradient(160deg,#4a1226,#1a0710);box-shadow:0 0 0 1px var(--gold),0 12px 30px rgba(0,0,0,.55)}
+.mem-card:hover{transform:translateY(-2px)}
