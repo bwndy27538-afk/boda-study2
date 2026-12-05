@@ -940,8 +940,9 @@ $('#c_dl').onclick=function(){if(!db)return;var btn=this;btn.textContent='جار
    var bl=new Blob([pre,C.b,sc,'</body></html>'],{type:'text/html'});var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='love-page.html';document.body.appendChild(a);a.click();a.remove();btn.textContent='⬇ نزّل ملف واحد أبعته لها'}}};
 $('#lb').onclick=function(e){if(e.target===this){this.classList.remove('on');this.innerHTML=''}};
 $('#c_files').onchange=function(){var fs=[].slice.call(this.files);if(!db||!fs.length)return;
- var tx=db.transaction('m','readwrite'),st=tx.objectStore('m');fs.forEach(function(f){st.add(f)});
- tx.oncomplete=function(){render();cfg.classList.remove('on');$('#memories').scrollIntoView({behavior:'smooth'})}};
+ Promise.all(fs.map(function(f){return f.size<157286400?f.arrayBuffer().then(function(a){return new Blob([a],{type:f.type})}):Promise.resolve(f)})).then(function(bs){
+ var tx=db.transaction('m','readwrite'),st=tx.objectStore('m');bs.forEach(function(b){st.add(b)});
+ tx.oncomplete=function(){render();cfg.classList.remove('on');$('#memories').scrollIntoView({behavior:'smooth'})}})};
 $('#c_clear').onclick=function(){if(!db||!confirm('مسح كل الصور من الجهاز؟'))return;var tx=db.transaction('m','readwrite');tx.objectStore('m').clear();tx.oncomplete=render};
 })();
 </script>
