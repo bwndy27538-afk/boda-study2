@@ -553,3 +553,21 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .game__area{height:min(52vh,340px)}
   .film__cap p{font-size:18px}
 }
+
+/* ---------- v3: readable display type + numeric bidi ---------- */
+:root{--f-display:"Almarai","Tajawal",system-ui,sans-serif;--f-ornate:"Aref Ruqaa",serif}
+.hero__title,.section__title,.names__title,.contact-card h2,.demo-teaser h2,.finale h3,
+.work-card h3,.step h4,.pers h3,.count__since,.faq summary,.game__score{
+  font-family:var(--f-display);font-weight:800;letter-spacing:0}
+.hero__title{line-height:1.34}
+.section__title{line-height:1.45}
+.names__title{line-height:1.3}
+.film__cap p{font-family:var(--f-display);font-weight:700}
+.pack__name,.letter__to,.letter__from,.gate h3,.hud__tier,.phone__names,.contact-card h2 em{
+  font-family:var(--f-ornate);font-weight:400}
+.pack__no,.pack__price b,.pack__price small,.count__cell b,.mini-counter b,
+.hud__tier,.phone__names,.footer__small,.contact-meta b,.count__label,.names__date{
+  unicode-bidi:isolate}
+.pack__no,.pack__price b{direction:ltr;display:inline-block}
+.pack__price{gap:9px;align-items:baseline}
+.pack__price b{font-size:32px}

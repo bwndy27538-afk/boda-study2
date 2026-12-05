@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var START = new Date('2026-07-27T00:00:00+03:00'); // ٢٧ / ٧ / ٢٠٢٦ (توقيت مصر)
+  var START = new Date('2026-07-27T00:00:00+03:00'); // 27 / 7 / 2026 (توقيت مصر)
   var WA_NUM = '201147736503';
   var WA_TEXT = 'أهلاً rav deep design 👋\nعايز أعمل موقع حب.\nالمناسبة: \nالأسماء: \nوعايز أعرف السعر والميعاد.';
 
@@ -111,11 +111,11 @@
   var demoOpen = false;
 
   var PACKS = {
-    1: { name: 'همسة', price: '٥٠' },
-    2: { name: 'وعد', price: '١٠٠' },
-    3: { name: 'حكاية', price: '١٥٠' },
-    4: { name: 'سينما', price: '٢٠٠' },
-    5: { name: 'أسطورة', price: '٢٥٠' }
+    1: { name: 'همسة', price: '50' },
+    2: { name: 'وعد', price: '100' },
+    3: { name: 'حكاية', price: '150' },
+    4: { name: 'سينما', price: '200' },
+    5: { name: 'أسطورة', price: '250' }
   };
 
   var IMG = {
