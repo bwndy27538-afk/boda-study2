@@ -31,7 +31,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <link rel="preload" as="image" href="https://images.unsplash.com/photo-1542460533-50ac46fb13d7?w=1600&q=75&auto=format&fit=crop">
 
 <script type="application/ld+json">
@@ -51,6 +51,7 @@
 <body>
 <div class="grain"></div>
 <div class="vignette"></div>
+<div class="progress" id="scrollBar" aria-hidden="true"></div>
 
 <!-- ================= NAV ================= -->
 <header class="nav" id="nav">
@@ -134,6 +135,26 @@
         <h3>هدايا بمناسبة</h3>
         <p>عيد ميلاد، عيد حب، خطوبة، أو ذكرى أول يوم. بنحوّل المناسبة لهدية رقمية تفضل محفوظة معاكم سنين.</p>
       </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SHOWCASE (sticky scroll) ================= -->
+<section class="show" id="showcase" aria-label="إزاي التجربة بتبدأ">
+  <div class="show__inner">
+    <div class="show__stage">
+      <img class="show__img is-on" src="https://images.unsplash.com/photo-1615966650071-855b15f29ad1?w=900&q=72&auto=format&fit=crop" alt="لحظة رومانسية على البحر">
+      <img class="show__img" src="https://images.unsplash.com/photo-1591969851586-adbbd4accf81?w=900&q=72&auto=format&fit=crop" alt="لحظة رومانسية وقت الغروب">
+      <img class="show__img" src="https://images.unsplash.com/photo-1496602910407-bacda74a0fe4?w=900&q=72&auto=format&fit=crop" alt="غروب رومانسي">
+      <img class="show__img" src="https://images.unsplash.com/photo-1611070674042-3957c8a7f700?w=900&q=72&auto=format&fit=crop" alt="لحظة هادية في الطبيعة">
+      <div class="show__frame"></div>
+      <div class="show__badge">Boda <i>❤</i> Raneem</div>
+    </div>
+    <div class="show__beats">
+      <div class="beat is-on"><span>01</span><h3>يفتح بالباسورد</h3><p>اللي معاه الباسورد بس هو اللي يشوف الحكاية. أي حد تاني يلاقي شاشة قفل.</p></div>
+      <div class="beat"><span>02</span><h3>الأغنية تبدأ لوحدها</h3><p>أول ما تدخل، الأغنية اللي انت اختارتها بتشتغل، والمشاهد بتبدأ تتحرك.</p></div>
+      <div class="beat"><span>03</span><h3>الصور بتبقى جوه الحكاية</h3><p>صوركم بتظهر في معرض سينمائي بيتحرك، وكل صورة ليها مكان في المشهد.</p></div>
+      <div class="beat"><span>04</span><h3>وعداد ما بيقفش</h3><p>من يوم ما عرفتوا بعض، والعداد بيعد بالسنيين والساعات والدقايق والثواني.</p></div>
     </div>
   </div>
 </section>
@@ -229,7 +250,7 @@
         </ul>
         <button class="btn btn--gold" data-open-demo="0">افتح التجربة الكاملة</button>
       </div>
-      <div class="phone" aria-hidden="true">
+      <div class="phone" data-parallax="0.04" aria-hidden="true">
         <div class="phone__screen">
           <img src="https://images.unsplash.com/photo-1615966650071-855b15f29ad1?w=700&q=70&auto=format&fit=crop" alt="" loading="lazy">
           <div class="phone__inner">
@@ -374,6 +395,6 @@
 <audio id="song" src="song.mp3" loop preload="none"></audio>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=4"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>
