@@ -580,3 +580,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hero__cta .btn{padding:13px 26px}
 .hero__hint{margin-top:18px}
 @media (max-width:760px){.hero__title{font-size:clamp(24px,7.4vw,32px)}}
+
+/* ---------- v5: scroll hint spacing ---------- */
+.hero{padding-bottom:104px}
+.hero__hint{margin-top:16px}
+.hero__scroll{bottom:16px}
+.hero__scroll::after{height:26px;margin-top:8px}
+@media (max-width:760px){
+  .hero{padding-bottom:96px}
+  .hero__scroll{bottom:12px;font-size:10px}
+}
