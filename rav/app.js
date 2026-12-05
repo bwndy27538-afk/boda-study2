@@ -234,7 +234,7 @@
     tierLabel.textContent = PACKS[t].name + ' · ' + PACKS[t].price + ' جنيه';
     stage.innerHTML = '';
     buildDots();
-    if (t === 1) hamsaScene(); else gateScene();
+    play(S.list[0]);
   }
 
   function closeDemo() {
