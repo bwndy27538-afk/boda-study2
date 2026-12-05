@@ -571,3 +571,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .pack__no,.pack__price b{direction:ltr;display:inline-block}
 .pack__price{gap:9px;align-items:baseline}
 .pack__price b{font-size:32px}
+
+/* ---------- v4: hero fit ---------- */
+.hero{padding:110px var(--pad) 78px}
+.hero__title{font-size:clamp(26px,5vw,52px);line-height:1.4;margin-bottom:18px}
+.hero__logo{width:clamp(66px,7.5vw,92px);margin-bottom:16px}
+.hero__sub{font-size:clamp(14.5px,1.25vw,17.5px);margin-bottom:24px}
+.hero__cta .btn{padding:13px 26px}
+.hero__hint{margin-top:18px}
+@media (max-width:760px){.hero__title{font-size:clamp(24px,7.4vw,32px)}}
