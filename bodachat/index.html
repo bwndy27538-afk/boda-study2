@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07050b">
+<title>Boda Chat — دردشة صوتية وروح بتتقابل</title>
+<meta name="description" content="Boda Chat: تجربة دردشة صوتية واجتماعية عربية بتصميم سينمائي. قابل ناس، العب لعبة الروح، وادخل غرف صوتية.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Boda Chat">
+<meta property="og:description" content="دردشة صوتية وروح بتتقابل — تجربة عربية بتصميم سينمائي.">
+<meta property="og:image" content="https://bwndy27538-afk.github.io/boda-study2/bodachat/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://bwndy27538-afk.github.io/boda-study2/bodachat/">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Boda Chat">
+<meta name="twitter:description" content="دردشة صوتية وروح بتتقابل.">
+<meta name="twitter:image" content="https://bwndy27538-afk.github.io/boda-study2/bodachat/og-image.png">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="favicon-64.png" sizes="64x64">
+<link rel="apple-touch-icon" href="apple-touch.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css?v=3">
+</head>
+<body>
+<div id="app" aria-live="polite"></div>
+<div id="toast" class="toast" role="status"></div>
+<script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+<script src="config.js?v=1"></script>
+<script src="core.js?v=1"></script>
+<script src="screens-a.js?v=1"></script>
+<script src="screens-b.js?v=2"></script>
+<script src="screens-c.js?v=1"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js', { scope: './' }).catch(function () {});
+  });
+}
+window.__bip = null;
+window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); window.__bip = e; });
+</script>
+</body>
+</html>
