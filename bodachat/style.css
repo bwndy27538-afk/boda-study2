@@ -211,3 +211,47 @@ input{font-family:inherit}
   z-index:90;transition:.3s;pointer-events:none;white-space:nowrap}
 .toast.on{opacity:1;transform:translate(50%,0)}
 .demo-note{text-align:center;color:#6d5c80;font-size:10.5px;padding:14px 24px 6px;line-height:1.7}
+
+/* ---------- wordmark (also the hidden setup handle) ---------- */
+.wordmark{
+  text-align:center;font-family:'Aref Ruqaa',serif;font-size:15px;letter-spacing:.32em;
+  text-transform:none;padding:calc(env(safe-area-inset-top) + 10px) 0 2px;
+  background:linear-gradient(92deg,#f7d99a,#e8b45a 40%,#f7d99a);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  -webkit-tap-highlight-color:transparent;user-select:none;cursor:default;
+}
+/* ---------- report flag on other people's messages ---------- */
+.msg.them{position:relative;padding-left:26px}
+.msg .rep{
+  position:absolute;left:2px;top:50%;transform:translateY(-50%);
+  width:20px;height:20px;border-radius:50%;border:0;cursor:pointer;
+  background:rgba(255,255,255,.07);color:#9d8fa8;font-size:10px;line-height:1;
+  display:grid;place-items:center;padding:0;
+}
+.msg .rep:active{background:rgba(255,92,138,.3);color:#fff}
+/* ---------- device token box ---------- */
+.tokbox{
+  display:flex;gap:10px;align-items:center;justify-content:space-between;
+  background:linear-gradient(135deg,rgba(247,217,154,.14),rgba(255,92,138,.08));
+  border:1px solid rgba(247,217,154,.32);border-radius:16px;padding:12px 14px;
+}
+.tokbox code{
+  font-family:ui-monospace,SFMono-Regular,monospace;font-size:13.5px;letter-spacing:.5px;
+  color:#ffe9bd;word-break:break-all;line-height:1.35;
+}
+.tokbox code.sel{background:rgba(247,217,154,.22);border-radius:8px}
+/* ---------- banned screen ---------- */
+.banwrap{
+  position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:26px;
+  background:radial-gradient(120% 80% at 50% 0%,#2a0b16 0%,#0b0710 60%);
+}
+.banbox{
+  max-width:340px;text-align:center;background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,92,138,.34);border-radius:22px;padding:26px 20px;
+}
+.banbox .banic{font-size:40px;line-height:1;margin-bottom:8px}
+.banbox h3{font-family:'Aref Ruqaa',serif;font-size:22px;margin:0 0 8px;color:#ffd9e2}
+.banbox p{font-size:13.5px;color:#c9bccf;margin:6px 0;line-height:1.7}
+.banbox p.mut{color:#8f819a;font-size:12.5px}
+.banbox code{display:inline-block;margin-top:6px;padding:8px 10px;border-radius:10px;
+  background:rgba(0,0,0,.4);color:#ffe9bd;font-size:12.5px;word-break:break-all}
