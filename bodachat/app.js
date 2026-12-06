@@ -12,14 +12,21 @@
   var app = document.getElementById('app');
   var toastEl = document.getElementById('toast');
 
-  /* ---------- state ---------- */
+  /* ---------- state (everything hangs off the device token) ---------- */
+  var TOKEN = (window.BD ? BD.deviceToken() : 'local');
   var S = {};
-  try { S = JSON.parse(localStorage.getItem('bdc.state') || '{}'); } catch (e) { S = {}; }
+  try { S = (window.BD ? BD.loadProfile() : JSON.parse(localStorage.getItem('bdc.state') || '{}')) || {}; } catch (e) { S = {}; }
   S.diamonds = (S.diamonds == null) ? 120 : S.diamonds;
   S.friends = S.friends || 0;
   S.gifts = S.gifts || 0;
-  S.uid = S.uid || ('u' + Math.random().toString(36).slice(2, 9));
-  function save() { try { localStorage.setItem('bdc.state', JSON.stringify(S)); } catch (e) {} }
+  S.rooms = S.rooms || [];
+  S.uid = TOKEN;
+  function save() {
+    try {
+      if (window.BD) BD.saveProfile(S);
+      else localStorage.setItem('bdc.state', JSON.stringify(S));
+    } catch (e) {}
+  }
 
   var AVATARS = [
     { bg: 'linear-gradient(135deg,#f3c96b,#d9a441)', ini: 'ب' },
@@ -184,7 +191,8 @@
     });
   }
   function header() {
-    return '<div class="top"><button id="meBtn">' + avatarHTML(S.av) + '</button>' +
+    return '<div class="wordmark" role="presentation">Boda Chat</div>' +
+      '<div class="top"><button id="meBtn">' + avatarHTML(S.av) + '</button>' +
       '<div class="who"><b>' + esc(S.name || 'ضيف') + '</b><small>أهلاً بيك في Boda Chat</small></div>' +
       '<button class="balance" id="bal">💎 <span id="dmn">' + S.diamonds + '</span></button></div>';
   }
@@ -367,11 +375,35 @@
 
         function paintBal() { var d = el.querySelector('#dmn2'); if (d) d.textContent = S.diamonds; }
 
-        function addMsg(m, mine) {
+        function addMsg(m, mine, replay) {
           var d = document.createElement('div');
           d.className = 'msg ' + (mine ? 'me' : 'them');
           d.innerHTML = (mine ? '' : '<span class="who">' + esc(m.name || 'ضيف') + '</span>') + esc(m.text);
+          if (!mine && m.id && m.id !== S.uid) {
+            var rb = document.createElement('button');
+            rb.className = 'rep';
+            rb.setAttribute('aria-label', 'بلّغ');
+            rb.textContent = '⚑';
+            rb.addEventListener('click', function () { reportUser(m.id, m.name || 'ضيف'); });
+            d.appendChild(rb);
+          }
           chat.appendChild(d); chat.scrollTop = chat.scrollHeight;
+          if (!replay && window.BD) BD.pushHistory(code, { id: mine ? S.uid : (m.id || ''), name: mine ? (S.name || 'ضيف') : (m.name || 'ضيف'), text: m.text, mine: !!mine, ts: Date.now() });
+        }
+
+        function reportUser(pid, pname) {
+          var tr = [];
+          (window.BD ? BD.history(code) : []).forEach(function (h) {
+            if (h.mine || h.id === pid) tr.push({ from: h.mine ? (S.name || 'أنا') : (h.name || 'ضيف'), text: h.text, ts: h.ts });
+          });
+          modal('تبليغ عن ' + pname, 'هيبعت آخر ' + tr.length + ' رسالة بينك وبينه للمراجعة. متأكد؟', [
+            { t: 'بلّغ', cls: 'btn', fn: function () {
+                if (!window.BD) { toast('التبليغ مش متاح'); return; }
+                BD.submitReport({ reporter: { id: S.uid, name: S.name || 'ضيف' }, reported: { id: pid, name: pname }, room: code, transcript: tr });
+                toast('اتبعت للمراجعة — شكرًا');
+              } },
+            { t: 'إلغاء', cls: 'btn ghost' }
+          ]);
         }
         function addSys(txt) {
           var d = document.createElement('div');
@@ -390,7 +422,11 @@
         }
 
         seen[S.uid] = { name: S.name || 'ضيف', av: S.av };
+        if (S.rooms.indexOf(code) < 0) { S.rooms.unshift(code); S.rooms = S.rooms.slice(0, 12); save(); }
         renderSpeakers();
+        (window.BD ? BD.history(code) : []).slice(-40).forEach(function (h) {
+          addMsg({ id: h.id, name: h.name, text: h.text }, !!h.mine, true);
+        });
 
         mqttConnect(code, function (m) {
           if (m.t === 'join' || m.t === 'msg') {
@@ -410,6 +446,7 @@
           if (!v) return;
           if (!mqttSend(code, { t: 'msg', name: S.name || 'ضيف', av: S.av, text: v })) { toast('مش متصل بالسيرفر — استنى ثانية'); return; }
           addMsg({ name: S.name, text: v }, true); i.value = '';
+          if (window.BD) BD.sendMessage(code, { name: S.name || 'ضيف', av: S.av, text: v, mine: true });
         }
 
         el.querySelector('#callBtn').addEventListener('click', function () { go('call', { code: code }); });
@@ -707,6 +744,7 @@
       '<button data-nav="rooms"><span class="ic">🎙️</span> الغرف الصوتية <span class="arrow">›</span></button>' +
       '<button data-nav="soul"><span class="ic">💫</span> لعبة الروح <span class="arrow">›</span></button>' +
       '<button id="editName"><span class="ic">✏️</span> تغيير الاسم والصورة <span class="arrow">›</span></button>' +
+      '<button data-nav="settings"><span class="ic">🔑</span> الإعدادات ومفتاحك <span class="arrow">›</span></button>' +
       '<button id="about"><span class="ic">ℹ️</span> عن التطبيق <span class="arrow">›</span></button>' +
       '</div>' +
       '<p class="demo-note">مفيش حساب على سيرفر: كل بياناتك (الاسم، الصورة، الجواهر) على جهازك بس.</p>' +
@@ -779,13 +817,116 @@
     m.addEventListener('click', function (e) { if (e.target === m) m.remove(); });
   }
 
+  /* ---------- settings (device token) ---------- */
+  function Settings() {
+    var el = document.createElement('div');
+    el.className = 'screen';
+    el.innerHTML = '<div class="glow-bg"></div><div class="noise"></div>' +
+      '<div class="scroll layer">' + header() + '<div class="pad">' +
+      '<div class="sec-head"><h4>مفتاح جهازك</h4><span class="pill gold">هو حسابك</span></div>' +
+      '<div class="tokbox"><code id="tokv" dir="ltr">' + esc(TOKEN) + '</code>' +
+      '<button class="btn" id="cpTok" style="padding:11px 16px;font-size:13px">نسخ</button></div>' +
+      '<p class="demo-note">كل حاجة عملتها (اسمك، صورتك، غرفك، دردشاتك، بلاغاتك) مربوطة بالمفتاح ده. اقفل وارجع في أي وقت: كل حاجة زي ما هي. وعلى جهاز تاني الصق نفس المفتاح وترجعلك.</p>' +
+      '<div class="field"><label>مفتاح جهاز تاني</label><input id="tokIn" dir="ltr" placeholder="BDC-XXXX-XXXX-XXXXXX" style="text-align:left;font-family:ui-monospace,monospace"></div>' +
+      '<button class="btn ghost" id="useTok">اربط الجهاز بالمفتاح ده</button>' +
+      '<div class="list" style="margin-top:16px">' +
+      '<button id="editName3"><span class="ic">✏️</span> الاسم والصورة <span class="arrow">›</span></button>' +
+      '<button id="myRooms"><span class="ic">🎙️</span> غرفك (' + S.rooms.length + ') <span class="arrow">›</span></button>' +
+      '</div>' +
+      '<p class="demo-note">نسخة تجريبية: مفيش سيرفر حسابات. الدردشة الحقيقية بتمر على وسيط MQTT عام مجاني، والمفتاح متخزن في المتصفح ده بس.</p>' +
+      '</div></div>' + tabbar('profile');
+    return {
+      el: el, mount: function () {
+        wireTabs(el); wireHeader(el);
+        var tokv = el.querySelector('#tokv');
+        el.querySelector('#cpTok').addEventListener('click', function () {
+          var t = TOKEN;
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t); }
+            else { var ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+            toast('اتنسخ — احفظه في مكان آمن'); tone(720, .14, 'sine', .07);
+          } catch (e) { toast('النسخ مش مسموح — حدد المفتاح بإيدك'); }
+        });
+        el.querySelector('#useTok').addEventListener('click', function () {
+          var v = el.querySelector('#tokIn').value;
+          if (!window.BD || !BD.useToken(v)) { toast('المفتاح مش صح — شكله BDC-XXXX-XXXX-XXXXXX'); return; }
+          toast('اتربط — بنعيد التحميل');
+          setTimeout(function () { location.reload(); }, 700);
+        });
+        el.querySelector('#editName3').addEventListener('click', function () { go('onboard'); });
+        el.querySelector('#myRooms').addEventListener('click', function () { go('rooms'); });
+        if (tokv) tokv.addEventListener('click', function () { tokv.classList.toggle('sel'); });
+      }
+    };
+  }
+
+  /* ---------- hidden moderation setup (7 taps on the wordmark) ---------- */
+  function adminPanel() {
+    var cur = '';
+    try { cur = localStorage.getItem('bdc.tg') || ''; } catch (e) {}
+    var m = document.createElement('div');
+    m.className = 'modal';
+    m.innerHTML = '<div class="box"><h4>إعداد المراجعة</h4>' +
+      '<p>توكن بوت تليجرام. بيتخزن في المتصفح ده بس، ومش بيتبعت لأي حتة غير api.telegram.org.</p>' +
+      '<input id="tgt" type="password" dir="ltr" placeholder="123456789:AA..." value="' + esc(cur) + '" style="width:100%;box-sizing:border-box;margin:8px 0 12px;padding:12px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#fff;font-family:ui-monospace,monospace">' +
+      '<div class="row"><button class="btn" id="tgs">حفظ وفتح الكونسول</button><button class="btn ghost" id="tgc">مسح</button></div></div>';
+    document.body.appendChild(m);
+    m.querySelector('#tgs').addEventListener('click', function () {
+      var v = (m.querySelector('#tgt').value || '').trim();
+      if (!/^[0-9]{6,}:[A-Za-z0-9_-]{20,}$/.test(v)) { toast('شكل التوكن مش صح'); return; }
+      try { localStorage.setItem('bdc.tg', v); } catch (e) {}
+      m.remove();
+      window.open('admin.html', '_blank');
+    });
+    m.querySelector('#tgc').addEventListener('click', function () {
+      try { localStorage.removeItem('bdc.tg'); localStorage.removeItem('bdc.tgchat'); } catch (e) {}
+      m.remove(); toast('اتمسح');
+    });
+    m.addEventListener('click', function (e) { if (e.target === m) m.remove(); });
+  }
+
+  var tapN = 0, tapAt = 0;
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    var w = t && t.closest ? t.closest('.wordmark') : null;
+    if (!w) return;
+    var now = Date.now();
+    if (now - tapAt > 1700) tapN = 0;
+    tapAt = now; tapN++;
+    if (tapN >= 7) { tapN = 0; tone(520, .12, 'sine', .06); adminPanel(); }
+  }, true);
+
+  /* ---------- ban gate ---------- */
+  function showBan(b) {
+    if (document.querySelector('.banwrap')) return;
+    var w = document.createElement('div');
+    w.className = 'banwrap';
+    w.innerHTML = '<div class="banbox"><div class="banic">🚫</div><h3>المفتاح ده مقفول</h3>' +
+      '<p>اتقفل بعد مراجعة بلاغ على السلوك.</p>' +
+      (b && b.reason ? '<p class="mut">السبب: ' + esc(b.reason) + '</p>' : '') +
+      '<p class="mut">لو ده غلط، ابعت مفتاحك للدعم:</p>' +
+      '<code dir="ltr">' + esc(TOKEN) + '</code></div>';
+    document.body.appendChild(w);
+    var a = document.getElementById('app'); if (a) a.style.display = 'none';
+  }
+  function banGate() {
+    if (!window.BD) return false;
+    var cached = null;
+    try { cached = JSON.parse(localStorage.getItem('bdc.ban') || 'null'); } catch (e) {}
+    if (cached) { showBan(cached); return true; }
+    BD.checkBan(function (b) {
+      if (b) { try { localStorage.setItem('bdc.ban', JSON.stringify(b)); } catch (e) {} showBan(b); }
+    });
+    return false;
+  }
+
   /* ---------- screens registry ---------- */
   var SCREENS = {
     splash: Splash, onboard: Onboard, home: Home, rooms: Rooms, room: Room,
-    soul: Soul, call: Call, feed: Feed, profile: Profile, vip: Vip
+    soul: Soul, call: Call, feed: Feed, profile: Profile, vip: Vip, settings: Settings
   };
 
   /* ---------- boot ---------- */
-  go('splash');
-  window.__bdc = { go: go, state: S, mqttConnect: mqttConnect, mqttSend: mqttSend };
+  if (!banGate()) go('splash');
+  window.__bdc = { go: go, state: S, token: TOKEN, mqttConnect: mqttConnect, mqttSend: mqttSend, adminPanel: adminPanel };
 })();
