@@ -44,7 +44,7 @@ button{font-family:inherit;border:0;background:none;color:inherit;cursor:pointer
   18%{opacity:.85}70%{opacity:.5}100%{opacity:0;transform:translate3d(14px,-140px,0) scale(1.05)}}
 
 .intro-head{text-align:center}
-.kicker{display:inline-block;font-size:11px;letter-spacing:5px;color:#d8b073;opacity:.85;
+.kicker{display:inline-block;font-size:11.5px;letter-spacing:0;color:#d8b073;opacity:.85;
   text-transform:uppercase;margin-bottom:14px}
 .kicker::before,.kicker::after{content:'·';margin:0 8px;opacity:.6}
 h1{margin:0;font-size:clamp(27px,8vw,38px);font-weight:600;letter-spacing:.5px;line-height:1.25;
@@ -84,7 +84,7 @@ h1{margin:0;font-size:clamp(27px,8vw,38px);font-weight:600;letter-spacing:.5px;l
 #hud{position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);left:0;right:0;z-index:20;
   display:flex;justify-content:space-between;padding:0 16px;opacity:0;transition:opacity .8s ease;pointer-events:none}
 #hud.on{opacity:1;pointer-events:auto}
-.chip{font-size:11px;letter-spacing:1.2px;padding:7px 13px;border-radius:999px;color:#f0dfcb;
+.chip{font-size:11.5px;letter-spacing:0;padding:7px 13px;border-radius:999px;color:#f0dfcb;
   background:rgba(24,14,18,.42);border:1px solid rgba(216,176,115,.22);backdrop-filter:blur(6px)}
 .chip:active{transform:scale(.95)}
 
@@ -120,7 +120,7 @@ h1{margin:0;font-size:clamp(27px,8vw,38px);font-weight:600;letter-spacing:.5px;l
 #vig::after{content:'';position:absolute;inset:0;opacity:.05;mix-blend-mode:overlay;
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/></filter><rect width='140' height='140' filter='url(%23n)'/></svg>")}
 
-.end-kicker{display:block;font-size:10.5px;letter-spacing:4px;color:#a8735f;opacity:.75;margin-bottom:14px}
+.end-kicker{display:block;font-size:11px;letter-spacing:0;color:#a8735f;opacity:.75;margin-bottom:14px}
 .wa{display:block;margin-top:18px;font-size:11.5px;color:#8a5a4f;opacity:.85;
   text-decoration:none;border-bottom:1px solid rgba(140,90,70,.35);padding-bottom:2px}
 </style>
@@ -493,7 +493,7 @@ window.__QRM__=[[1,1,1,1,1,1,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,1,0,1,0,1,0,0
     var frameMat = new T.MeshStandardMaterial({ color: 0xc9a45f, roughness: 0.42, metalness: 0.6 });
     var matMat = new T.MeshStandardMaterial({ color: 0xfdf6e8, roughness: 0.9 });
     var plaqueMat = new T.MeshStandardMaterial({ color: 0xbf9f68, roughness: 0.35, metalness: 0.7 });
-    var FW = 1.5, FH = 1.85, TH = 0.085;
+    var FW = 1.62, FH = 1.98, TH = 0.09;
     var zs = [-3.5, -8.5, -13.5, -18.5, -23.5, -28.5];
     PHOTOS.forEach(function (p, i) {
       var side = i % 2 === 0 ? -1 : 1;
@@ -503,19 +503,21 @@ window.__QRM__=[[1,1,1,1,1,1,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,1,0,1,0,1,0,0
       var bot = top.clone(); bot.position.y = -FH / 2 - TH / 2 + 0.01; g.add(bot);
       var lef = new T.Mesh(new T.BoxGeometry(TH, FH + TH, 0.1), frameMat); lef.position.x = -FW / 2 - TH / 2 + 0.01; g.add(lef);
       var rig = lef.clone(); rig.position.x = FW / 2 + TH / 2 - 0.01; g.add(rig);
-      var mat2 = new T.Mesh(new T.PlaneGeometry(FW - 0.16, FH - 0.16), matMat);
+      var mat2 = new T.Mesh(new T.PlaneGeometry(FW - 0.12, FH - 0.12), matMat);
       mat2.position.z = 0.028; g.add(mat2);
       var tex = new T.Texture(p.img);
       tex.colorSpace = T.SRGBColorSpace;
       tex.needsUpdate = true;
       tex.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
-      var photo = new T.Mesh(new T.PlaneGeometry(FW - 0.42, FH - 0.42),
+      var photo = new T.Mesh(new T.PlaneGeometry(FW - 0.3, FH - 0.3),
         new T.MeshBasicMaterial({ map: tex, toneMapped: false }));
       photo.position.z = 0.034; g.add(photo);
       var glow = new T.Sprite(new T.SpriteMaterial({ map: glowTex, blending: T.AdditiveBlending, depthWrite: false, opacity: 0.42 }));
       glow.scale.set(3.6, 4.0, 1); glow.position.z = 0.16; g.add(glow);
-      var lightBar = new T.Mesh(new T.BoxGeometry(0.5, 0.05, 0.07), frameMat);
-      lightBar.position.set(0, FH / 2 + 0.28, 0.16); g.add(lightBar);
+      var lightBar = new T.Mesh(new T.BoxGeometry(0.54, 0.05, 0.07), frameMat);
+      lightBar.position.set(0, FH / 2 + 0.3, 0.18); g.add(lightBar);
+      var barGlow = new T.Sprite(new T.SpriteMaterial({ map: glowTex, blending: T.AdditiveBlending, depthWrite: false, opacity: 0.45 }));
+      barGlow.scale.set(1.7, 1.7, 1); barGlow.position.set(0, FH / 2 + 0.26, 0.2); g.add(barGlow);
       var plaque = new T.Mesh(new T.BoxGeometry(0.42, 0.1, 0.02), plaqueMat);
       plaque.position.set(0, -FH / 2 - 0.22, 0.03); g.add(plaque);
 
@@ -821,4 +823,4 @@ window.__QRM__=[[1,1,1,1,1,1,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,1,0,1,0,1,0,0
 })();
 </script>
 </body>
-</html>
+        </html>
