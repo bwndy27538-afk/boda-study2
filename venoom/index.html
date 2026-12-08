@@ -1264,7 +1264,7 @@ function camFrame(o, time){
 
 /* ---------- vault ---------- */
 var CODE = "4815", entry = "", attempts = 0;
-var disp = $("#vaultDisp"), vmsg = $("#vaultMsg"), vbox = $("#vaultBox"), pad = $("#keypad");
+var disp = $("#vaultDisp"), vmsg = $("#vaultMsg"), vbox = $("#vaultBox"), keypadEl = $("#keypad");
 function renderDisp(){
   var out = [];
   for(var i=0;i<4;i++) out.push(i < entry.length ? "●" : "○");
@@ -1296,7 +1296,7 @@ function renderDisp(){
     }
     if(entry.length < 4){ entry += lbl; renderDisp(); }
   });
-  pad.appendChild(b);
+  keypadEl.appendChild(b);
 });
 renderDisp();
 
