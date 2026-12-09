@@ -329,7 +329,7 @@ body:not(.lock) #mute{display:block}
 .ci{min-width:72px;padding:14px 10px;border-radius:18px;background:linear-gradient(180deg,#a855f724,#ffffff08);border:1px solid #a855f755;box-shadow:0 10px 30px #0009,inset 0 1px 0 #ffffff14}
 .ci b{display:block;font-family:'Aref Ruqaa',serif;font-size:clamp(24px,7vw,34px);color:#e9d5ff;line-height:1.2;text-shadow:0 0 18px #a855f7aa;font-variant-numeric:tabular-nums}
 .ci span{font-size:11px;letter-spacing:.16em;color:#c4b5fd;opacity:.9}
-.heart-tap{position:absolute;left:50%;bottom:calc(8vh + 118px);z-index:6;transform:translateX(-50%) translateY(12px);background:linear-gradient(135deg,#7c3aed,#4c1d95);color:#fff;border:0;border-radius:44px;padding:14px 34px;font:inherit;font-size:17px;cursor:pointer;box-shadow:0 12px 40px #7c3aed88,0 0 0 1px #c4b5fd55;opacity:0;pointer-events:none;transition:opacity .9s,transform .9s}
+.heart-tap{position:absolute;left:50%;bottom:calc(8vh + 186px);z-index:6;transform:translateX(-50%) translateY(12px);background:linear-gradient(135deg,#7c3aed,#4c1d95);color:#fff;border:0;border-radius:44px;padding:14px 34px;font:inherit;font-size:17px;cursor:pointer;box-shadow:0 12px 40px #7c3aed88,0 0 0 1px #c4b5fd55;opacity:0;pointer-events:none;transition:opacity .9s,transform .9s}
 .heart-tap.on{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0);animation:hb 2.2s infinite}
 .hmsg{position:absolute;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;padding:9vh 6vw;background:#040109ee;opacity:0;pointer-events:none;transition:opacity 1s}
 .hmsg.on{opacity:1;pointer-events:auto}
@@ -811,7 +811,7 @@ const cg=document.createElement('div');cg.className='cursorglow';document.body.a
 var cineAt=0;
 function cineDots(){var ds=document.querySelectorAll('#cineDots i');for(var k=0;k<ds.length;k++)ds[k].classList.toggle('on',k<cineAt)}
 function cineNextSet(label,ready){var b=document.getElementById('cineNext');if(label)b.textContent=label;b.classList.toggle('on',!!ready)}
-var POOL_B=[PHOTOS[4],PHOTOS[5],PHOTOS[6],PHOTOS[7]];
+var POOL_B=[PHOTOS[5],PHOTOS[6],PHOTOS[7],PHOTOS[8]];
 var s2Built=false,s2Timer=null;
 function startSecond(){
   var s=document.getElementById('s2');s.classList.add('on');
@@ -895,14 +895,12 @@ function finishCinema(){
 var heartBooted=false,heartTapped=false;
 function heartGeo(){
   var sh=new THREE.Shape();
-  sh.moveTo(.5,.5);
-  sh.bezierCurveTo(.5,.5,.4,0,0,0);
-  sh.bezierCurveTo(-.6,0,-.6,.7,-.6,.7);
-  sh.bezierCurveTo(-.6,1.1,-.3,1.54,.5,1.9);
-  sh.bezierCurveTo(1.2,1.54,1.6,1.1,1.6,.7);
-  sh.bezierCurveTo(1.6,.7,1.6,0,1,0);
-  sh.bezierCurveTo(.7,0,.5,.5,.5,.5);
-  var g=new THREE.ExtrudeGeometry(sh,{depth:.36,bevelEnabled:true,bevelThickness:.16,bevelSize:.14,bevelSegments:8,curveSegments:26});
+  sh.moveTo(0,-1);
+  sh.bezierCurveTo(-.62,-.34,-1.2,.24,-.9,.76);
+  sh.bezierCurveTo(-.62,1.24,-.12,1.06,0,.58);
+  sh.bezierCurveTo(.12,1.06,.62,1.24,.9,.76);
+  sh.bezierCurveTo(1.2,.24,.62,-.34,0,-1);
+  var g=new THREE.ExtrudeGeometry(sh,{depth:.34,bevelEnabled:true,bevelThickness:.14,bevelSize:.12,bevelSegments:8,curveSegments:26});
   g.center();return g;
 }
 function doveScene(){
@@ -912,13 +910,13 @@ function doveScene(){
   var W=host.clientWidth||innerWidth,H=host.clientHeight||innerHeight;
   var r=new THREE.WebGLRenderer({antialias:true,alpha:true});
   r.setSize(W,H);r.setPixelRatio(Math.min(devicePixelRatio,2));host.appendChild(r.domElement);
-  var s=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,W/H,.1,120);cam.position.set(0,0,9);
+  var s=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,W/H,.1,120);cam.position.set(0,0,10.4);
   s.add(new THREE.HemisphereLight(0xd8c7ff,0x1b0a33,1.25));
   var key=new THREE.DirectionalLight(0xffffff,1.7);key.position.set(4,6,8);s.add(key);
   var rim=new THREE.DirectionalLight(0xa855f7,2.8);rim.position.set(-6,2,-4);s.add(rim);
   var warm=new THREE.PointLight(0x8b5cf6,2.2,40);warm.position.set(0,2,6);s.add(warm);
   var hm=new THREE.MeshPhysicalMaterial({color:0x7c3aed,metalness:.35,roughness:.2,clearcoat:1,clearcoatRoughness:.15,emissive:0x3b0764,emissiveIntensity:.6});
-  var heart=new THREE.Mesh(heartGeo(),hm);heart.scale.setScalar(1.35);s.add(heart);
+  var heart=new THREE.Mesh(heartGeo(),hm);heart.scale.setScalar(1.02);s.add(heart);
   var halo=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex('rgba(168,85,247,.9)'),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));
   halo.scale.set(9,9,1);halo.position.z=-2.2;s.add(halo);
   var N=220,pg=new THREE.BufferGeometry(),pp=new Float32Array(N*3),pv=[];
@@ -931,10 +929,10 @@ function doveScene(){
     var rise=Math.min(1,t/2.4),k=1-Math.pow(1-rise,3);
     heart.position.y=-3.4*(1-k);
     var beat=1+Math.sin(t*3.1)*.035+Math.sin(t*6.2)*.018;
-    heart.scale.setScalar(1.35*beat*(.72+.28*k));
+    heart.scale.setScalar(1.02*beat*(.72+.28*k));
     heart.rotation.y=Math.sin(t*.55)*.34;
     heart.rotation.x=-.05+Math.sin(t*.8)*.05;
-    cam.position.set(Math.sin(t*.25)*.5,.15+Math.sin(t*.4)*.1,9-Math.min(t,6)*.2);
+    cam.position.set(Math.sin(t*.25)*.5,.15+Math.sin(t*.4)*.1,10.4-Math.min(t,6)*.22);
     cam.lookAt(0,0,0);
     for(var j=0;j<N;j++){pp[j*3+1]+=pv[j].v*dt*.6;if(pp[j*3+1]>5.5)pp[j*3+1]=-5.5}
     pg.attributes.position.needsUpdate=true;
@@ -955,7 +953,7 @@ function doveScene(){
 }
 
 /* ===================== v5 : page background + love counter ===================== */
-document.getElementById('hposter').src=PHOTOS[8];
+document.getElementById('hposter').src=PHOTOS[4];
 (function(){
   var t0=new Date(2026,6,17,0,0,0).getTime();
   var f=function(n){return n<10?'0'+n:''+n};
