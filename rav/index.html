@@ -32,6 +32,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=7">
+<style>
+  /* app download button */
+  .btn--apk svg{width:18px;height:18px;flex:0 0 auto}
+  .nav__apk{display:none}
+  @media (min-width:761px){.nav .btn--apk{display:inline-flex}}
+  .contact-card .btn--apk{margin-top:12px}
+</style>
 <link rel="preload" as="image" href="https://images.unsplash.com/photo-1542460533-50ac46fb13d7?w=1600&q=75&auto=format&fit=crop">
 
 <script type="application/ld+json">
@@ -67,6 +74,7 @@
     <a href="#contact">كلّمنا</a>
   </nav>
   <div class="nav__actions">
+    <a class="btn btn--line btn--apk nav__apk" href="rav-deep-design.apk" download="rav-deep-design.apk"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3a1 1 0 0 1 1 1v8.6l2.3-2.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4L11 12.6V4a1 1 0 0 1 1-1zM4 17a1 1 0 0 1 1 1v1h14v-1a1 1 0 1 1 2 0v2a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1z"/></svg>نزّل التطبيق</a>
     <button class="sound-btn" id="soundToggle" aria-pressed="false" aria-label="تشغيل الموسيقى الهادية">
       <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
       <span id="soundLabel">موسيقى</span>
@@ -89,6 +97,7 @@
     <div class="hero__cta">
       <button class="btn btn--gold" data-open-demo="0">جرّب التجربة دلوقتي</button>
       <a class="btn btn--line" href="#packages">شوف الباقات</a>
+      <a class="btn btn--line btn--apk" href="rav-deep-design.apk" download="rav-deep-design.apk"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3a1 1 0 0 1 1 1v8.6l2.3-2.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4L11 12.6V4a1 1 0 0 1 1-1zM4 17a1 1 0 0 1 1 1v1h14v-1a1 1 0 1 1 2 0v2a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1z"/></svg>نزّل التطبيق</a>
     </div>
     <p class="hero__hint">التجربة بباسورد <b>love</b> · خمس باقات · تبدأ من 50 جنيه</p>
   </div>
@@ -349,6 +358,10 @@
         <summary>ينفع أشوف التجربة قبل ما أدفع؟</summary>
         <div class="ans"><p>أيوه، التجربة اللي فوق هي الشغل نفسه. افتحها وجرّب الخمس باقات كلها بباسورد <b>love</b>، وبعدها قرّر.</p></div>
       </details>
+      <details class="reveal">
+        <summary>ينفع أفتح الموقع كتطبيق على الموبايل؟</summary>
+        <div class="ans"><p>أيوه. اضغط «نزّل التطبيق» وهينزل ملف APK للأندرويد، تفتحه وتثبّته مرة واحدة، وبعدها الموقع يبقى أيقونة على شاشتك تفتح على طول. على الآيفون استخدم زرار المشاركة و«إضافة إلى الشاشة الرئيسية».</p></div>
+      </details>
     </div>
   </div>
 </section>
@@ -364,6 +377,7 @@
         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.4 8.4 0 0 1-2.5-1.5 9.3 9.3 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6l-.9-2.2c-.2-.5-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4A3.6 3.6 0 0 0 5.4 8c0 1.6 1.1 3.1 1.3 3.3a12.8 12.8 0 0 0 4.9 4.3 16 16 0 0 0 1.7.6 4 4 0 0 0 1.8.1 3 3 0 0 0 2-1.4 2.4 2.4 0 0 0 .2-1.4c-.1-.2-.3-.2-.6-.4zM12 21.6a9.6 9.6 0 0 1-4.9-1.3l-.3-.2-3.6 1 1-3.5-.2-.4A9.6 9.6 0 1 1 12 21.6zM12 1a11 11 0 0 0-9.5 16.5L1 23l5.7-1.5A11 11 0 1 0 12 1z"/></svg>
         كلّمنا على واتساب
       </a>
+      <a class="btn btn--line btn--apk" href="rav-deep-design.apk" download="rav-deep-design.apk"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3a1 1 0 0 1 1 1v8.6l2.3-2.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4L11 12.6V4a1 1 0 0 1 1-1zM4 17a1 1 0 0 1 1 1v1h14v-1a1 1 0 1 1 2 0v2a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1z"/></svg>نزّل التطبيق على أندرويد</a>
       <div class="contact-meta">
         <span>رقم البراند <b>+20 114 773 6503</b></span>
         <span>مناسب لكل المناسبات</span>
