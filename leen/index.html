@@ -45,7 +45,11 @@ h1,h2,.ar{font-family:'Aref Ruqaa',serif;font-weight:700}
 .env.open .seal{opacity:0}
 .env .lt{position:absolute;left:6%;right:6%;top:8%;bottom:8%;background:#fff8ee;z-index:2;border-radius:4px;transition:transform 1.8s ease 1.6s}
 .env.open .lt{transform:translateY(-70%)}
-#tap{position:absolute;bottom:12vh;color:var(--blush);font-size:15px;opacity:0;transition:opacity 1s}
+#tap{position:relative;margin-top:38px;color:#e9d5ff;font-size:17px;opacity:0;transition:opacity 1s;letter-spacing:.02em;text-shadow:0 6px 18px #000}
+#envw .env4{transform:rotateX(13deg) scale(.05);opacity:0;transition:transform 2.6s cubic-bezier(.2,.8,.2,1),opacity 1.2s}
+#envw.on .env4{transform:rotateX(0) scale(1);opacity:1}
+#envw.rdy .env4{animation:envPulse 3.2s ease-in-out infinite}
+@keyframes envPulse{50%{transform:rotateX(0) scale(1.035)}}
 #envw.rdy #tap{opacity:1;animation:hb 1.6s infinite}
 #letter{z-index:48;opacity:0;pointer-events:none;justify-content:flex-start;padding:7vh 6vw;overflow:auto;background:#040109f2;transition:opacity 1.2s}
 #letter.on{opacity:1;pointer-events:auto}
@@ -348,7 +352,7 @@ body:not(.lock) #mute{display:block}
 @keyframes hb{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
 .heart3d.open{animation:none;transform:scale(1.18)}
 #tap{color:#e9d5ff;font-size:15px;text-align:center;margin-top:6px}
-#envw{background:radial-gradient(circle at 50% 38%,#4c0d24 0%,#2a0714 45%,#100208 100%);z-index:80}
+#envw{background:radial-gradient(circle at 50% 38%,#3d1178 0%,#1e0640 46%,#08020f 100%);z-index:80}
 #envw .env-h{color:#fecdd3;font-family:inherit;font-size:20px;text-align:center;margin:0 0 4px;font-weight:700}
 #envw .env-s{color:#f9a8d4;font-size:13px;text-align:center;margin:0 0 14px;opacity:.85}
 #envw .heart3d{box-shadow:0 30px 70px #f43f5e55,0 0 0 3px #fda4af33 inset}
@@ -390,53 +394,6 @@ body:not(.lock) .apk-fab.show{display:inline-flex}
   <div class="pre-count" id="preCount">01 / 08</div>
 </div>
 
-<!-- v4 cinematic sequence after the password -->
-<div class="full" id="cine">
-  <div class="cine-scene" id="cs1">
-    <div class="cine-bg" id="cs1bg"></div><div class="cine-veil"></div>
-    <div class="cine-inner">
-      <div class="cine-kick">المشهد الأول</div>
-      <h2 class="cine-h">قبل ما تفتحي أي حاجة…</h2>
-      <div class="cine-rule"></div>
-      <p class="cine-p">أربع مشاهد صغيرة، وحكاية كلها. مفيش حاجة هتتحرك لوحدها… إيدك هي اللي هتكمّل.</p>
-    </div>
-  </div>
-  <div class="cine-scene" id="cs2">
-    <div id="doveStage"></div>
-    <div class="cine-cap">المشهد الثاني · القلب والرسالة</div>
-    <button id="heartTap" class="heart-tap">اضغطي على القلب ❤</button>
-    <div id="hmsg" class="hmsg"><div class="paper">
-      <h2>رسالة صغيرة ❤</h2>
-      <p>في حاجة صغيرة مستنياكي… كمّلي عشان تلاقيها.</p>
-      <div style="text-align:center"><button class="btn" id="hgo">متابعة ✨</button></div>
-    </div></div>
-  </div>
-  <div class="cine-scene" id="cs3">
-    <div class="cine-inner">
-      <div class="cine-kick">المشهد الثالث</div>
-      <h2 class="cine-h" style="font-size:clamp(23px,6.4vw,36px)">الظرف وصل… بس مش هيفتح لوحده</h2>
-    </div>
-    <div class="env4" id="env3" role="button" tabindex="0" aria-label="افتحي الظرف">
-      <div class="env4-sh"></div>
-      <div class="env4-body">
-        <div class="env4-back"></div>
-        <div class="env4-card"><b>♥</b></div>
-        <div class="env4-pocket">
-          <div class="env4-l"></div>
-          <div class="env4-r"></div>
-          <div class="env4-b"></div>
-        </div>
-        <div class="env4-flap"><div class="env4-flapin"></div></div>
-        <div class="env4-wax"><span>♥</span></div>
-        <div class="env4-grain"></div>
-      </div>
-    </div><div class="c3p" id="c3p">اضغطي على الظرف ✉️</div>
-  </div>
-  <div class="cine-scene" id="cs4"><div id="cinePaper"></div></div>
-  <div class="cine-foot">
-    <div class="cine-dots" id="cineDots"><i></i><i></i><i></i><i></i></div>
-    <button class="cine-next" id="cineNext">ابدأي المشهد ←</button>
-  </div>
 </div>
 
 <!-- second photo set, after the password -->
@@ -455,7 +412,7 @@ body:not(.lock) .apk-fab.show{display:inline-flex}
 <div class="full off" id="gate"><div class="hb">🔐</div><h2>اكتبي كلمة السر يا قمر</h2><input id="pw" type="password" placeholder="••••" autocomplete="off"><button class="btn" id="go">افتحي</button><div id="hint"></div><div style="margin-top:12px;font-size:12px;opacity:.6">لو مش عارفة، اسألي عبد الرحمن 😉</div></div>
 
 <div class="full" id="dove"></div>
-<div class="full off" id="envw"><h2 class="env-h">فيه رسالة مستنياكي 💌</h2><p class="env-s">افتحيها من الظرف</p><div class="env" id="env"><div class="bk"></div><div class="lt"></div><div class="fr"></div><div class="fl"></div><div class="seal">❤️</div></div><div id="tap">اضغطي على الظرف ✉️</div></div>
+<div class="full off" id="envw"><div class="env4" id="env" role="button" tabindex="0" aria-label="افتحي الظرف"><div class="env4-sh"></div><div class="env4-body"><div class="env4-back"></div><div class="env4-card"><b>♥</b></div><div class="env4-pocket"><div class="env4-l"></div><div class="env4-r"></div><div class="env4-b"></div></div><div class="env4-flap"><div class="env4-flapin"></div></div><div class="env4-wax"><span>♥</span></div><div class="env4-grain"></div></div></div><div id="tap">دوس عليا علشان أفتح ✉️</div></div>
 
 <div class="full off" id="letter"><div class="paper">
 <h2>لين ❤</h2>
@@ -837,14 +794,10 @@ const cg=document.createElement('div');cg.className='cursorglow';document.body.a
     beginLoader();
   }
   document.getElementById('preSkip').onclick=finish;
-  document.getElementById('cs1bg').style.backgroundImage='url("'+POOL[3]+'")';
   step();
 })();
 
 /* ===================== v4 : cinematic sequence after the password ===================== */
-var cineAt=0;
-function cineDots(){var ds=document.querySelectorAll('#cineDots i');for(var k=0;k<ds.length;k++)ds[k].classList.toggle('on',k<cineAt)}
-function cineNextSet(label,ready){var b=document.getElementById('cineNext');if(label)b.textContent=label;b.classList.toggle('on',!!ready)}
 var POOL_B=[PHOTOS[4],PHOTOS[5],PHOTOS[6],PHOTOS[7]];
 var s2Built=false,s2Timer=null;
 function startSecond(){
@@ -859,133 +812,17 @@ function startSecond(){
   function step(){cards.forEach(function(c,k){c.classList.toggle('is-on',k===i%cards.length)});i++;s2Timer=setTimeout(step,4600)}
   step();
 }
-function startCinema(){document.getElementById('cine').classList.add('on');cineShow(2)}
-function cineShow(n){
-  cineAt=n;cineDots();
-  var scenes=document.querySelectorAll('#cine .cine-scene');
-  for(var k=0;k<scenes.length;k++)scenes[k].classList.remove('on','in');
-  var sc=document.getElementById('cs'+n);
-  sc.classList.add('on');
-  requestAnimationFrame(function(){requestAnimationFrame(function(){sc.classList.add('in')})});
-  cineNextSet(null,false);
-  if(n===1)cineNextSet('ابدأي المشهد ←',true);
-  if(n===2)doveScene();
-  if(n===3)envArm();
-  if(n===4)paperScene();
-}
 document.getElementById('s2go').onclick=function(){
   ctx();
   var m=document.getElementById('mute');if(m)m.classList.add('playing');
   var s=document.getElementById('s2');
   s.classList.remove('on');
   setTimeout(function(){s.style.display='none'},1000);
-  setTimeout(function(){startCinema()},420);
+  setTimeout(function(){startDove()},1100);
 };
 
-var envArmed=false;
-function envArm(){
-  if(envArmed)return;envArmed=true;
-  var e=document.getElementById('env3');
-  function open(){
-    if(e.classList.contains('open'))return;
-    e.classList.add('open');
-    var sc=e.closest('.cine-scene');if(sc)sc.classList.add('opened');
-    ctx();music();
-    var m=document.getElementById('mute');if(m)m.classList.add('playing');
-    if(AC){tone(680,AC.currentTime,.7,'sine',.12);tone(1020,AC.currentTime+.14,.6,'sine',.07)}
-    document.getElementById('c3p').textContent='الرسالة طلعت… ❤';
-    setTimeout(function(){cineShow(4)},3200);
-  }
-  e.onclick=open;
-  e.onkeydown=function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();open()}};
-}
-var paperBuilt=false;
-function paperScene(){
-  cineNextSet(null,false);
-  if(paperBuilt)return;paperBuilt=true;
-  var host=document.getElementById('cinePaper');
-  var p=document.querySelector('#letter .paper').cloneNode(true);
-  var btn=p.querySelector('#enter');
-  if(btn){btn.removeAttribute('id');btn.textContent='متابعة ←';btn.onclick=finishCinema}
-  host.appendChild(p);
-  cineNextSet('متابعة ←',true);
-  document.getElementById('cineNext').onclick=finishCinema;
-  // Keep this letter open until the visitor explicitly continues.
-
-}
-function finishCinema(){
-  ctx();
-  var c=document.getElementById('cine');
-  c.classList.remove('on');
-  setTimeout(function(){
-    c.style.display='none';
-    document.body.classList.remove('lock');
-    document.getElementById('main').classList.add('on');
-    startNotes();
-  },950);
-}
 
 
-/* ===================== v5 : heart scene (replaces the dove) ===================== */
-var heartBooted=false,heartTapped=false;
-function heartGeo(){
-  var sh=new THREE.Shape();
-  sh.moveTo(0,-1);
-  sh.bezierCurveTo(-.62,-.34,-1.2,.24,-.9,.76);
-  sh.bezierCurveTo(-.62,1.24,-.12,1.06,0,.58);
-  sh.bezierCurveTo(.12,1.06,.62,1.24,.9,.76);
-  sh.bezierCurveTo(1.2,.24,.62,-.34,0,-1);
-  var g=new THREE.ExtrudeGeometry(sh,{depth:.34,bevelEnabled:true,bevelThickness:.14,bevelSize:.12,bevelSegments:8,curveSegments:26});
-  g.center();return g;
-}
-function doveScene(){
-  if(heartBooted){return}
-  heartBooted=true;
-  var host=document.getElementById('doveStage');
-  var W=host.clientWidth||innerWidth,H=host.clientHeight||innerHeight;
-  var r=new THREE.WebGLRenderer({antialias:true,alpha:true});
-  r.setSize(W,H);r.setPixelRatio(Math.min(devicePixelRatio,2));host.appendChild(r.domElement);
-  var s=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,W/H,.1,120);cam.position.set(0,0,10.4);
-  s.add(new THREE.HemisphereLight(0xd8c7ff,0x1b0a33,1.25));
-  var key=new THREE.DirectionalLight(0xffffff,1.7);key.position.set(4,6,8);s.add(key);
-  var rim=new THREE.DirectionalLight(0xa855f7,2.8);rim.position.set(-6,2,-4);s.add(rim);
-  var warm=new THREE.PointLight(0x8b5cf6,2.2,40);warm.position.set(0,2,6);s.add(warm);
-  var hm=new THREE.MeshPhysicalMaterial({color:0x7c3aed,metalness:.35,roughness:.2,clearcoat:1,clearcoatRoughness:.15,emissive:0x3b0764,emissiveIntensity:.6});
-  var heart=new THREE.Mesh(heartGeo(),hm);heart.scale.setScalar(1.02);s.add(heart);
-  var halo=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex('rgba(168,85,247,.9)'),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));
-  halo.scale.set(9,9,1);halo.position.z=-2.2;s.add(halo);
-  var N=220,pg=new THREE.BufferGeometry(),pp=new Float32Array(N*3),pv=[];
-  for(var i=0;i<N;i++){pp[i*3]=(Math.random()-.5)*15;pp[i*3+1]=(Math.random()-.5)*11;pp[i*3+2]=(Math.random()-.5)*8;pv.push({v:.14+Math.random()*.5})}
-  pg.setAttribute('position',new THREE.BufferAttribute(pp,3));
-  s.add(new THREE.Points(pg,new THREE.PointsMaterial({size:.11,map:glowTex('rgba(216,180,254,1)'),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,color:0xd8b4fe})));
-  var t=0,last=performance.now(),shown=false;
-  (function loop(){
-    var now=performance.now(),dt=Math.min((now-last)/1000,.08);last=now;t+=dt;
-    var rise=Math.min(1,t/2.4),k=1-Math.pow(1-rise,3);
-    heart.position.y=-3.4*(1-k);
-    var beat=1+Math.sin(t*3.1)*.035+Math.sin(t*6.2)*.018;
-    heart.scale.setScalar(1.02*beat*(.72+.28*k));
-    heart.rotation.y=Math.sin(t*.55)*.34;
-    heart.rotation.x=-.05+Math.sin(t*.8)*.05;
-    cam.position.set(Math.sin(t*.25)*.5,.15+Math.sin(t*.4)*.1,10.4-Math.min(t,6)*.22);
-    cam.lookAt(0,0,0);
-    for(var j=0;j<N;j++){pp[j*3+1]+=pv[j].v*dt*.6;if(pp[j*3+1]>5.5)pp[j*3+1]=-5.5}
-    pg.attributes.position.needsUpdate=true;
-    halo.material.opacity=.5+.3*Math.sin(t*1.6);
-    if(t>2.2&&!shown){shown=true;document.getElementById('heartTap').classList.add('on');if(AC){tone(420,AC.currentTime,.6,'sine',.1);tone(840,AC.currentTime+.15,.5,'sine',.06)}}
-    r.render(s,cam);requestAnimationFrame(loop);
-  })();
-  document.getElementById('heartTap').onclick=function(){
-    if(heartTapped)return;heartTapped=true;
-    this.classList.remove('on');ctx();
-    if(AC){tone(520,AC.currentTime,.5,'sine',.14);tone(780,AC.currentTime+.12,.6,'sine',.1);tone(1040,AC.currentTime+.24,.7,'sine',.07)}
-    for(var i=0;i<5;i++)setTimeout(function(){sp(innerWidth/2+(Math.random()-.5)*180,innerHeight*.45+(Math.random()-.5)*180,10,true)},i*90);
-    setTimeout(function(){document.getElementById('hmsg').classList.add('on')},420);
-  };
-  document.getElementById('hgo').onclick=function(){
-    document.getElementById('hmsg').classList.remove('on');cineShow(3);
-  };
-}
 
 /* ===================== v5 : page background + love counter ===================== */
 document.getElementById('hposter').src=PHOTOS[6];
