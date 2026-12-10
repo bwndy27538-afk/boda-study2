@@ -15,48 +15,122 @@ jobs:
       - name: Build rav deep design APK from source
         if: hashFiles('rav/rav-deep-design.apk') == ''
         run: |
-          #!/usr/bin/env bash
           set -euo pipefail
           ROOT="$(pwd)"
           SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
-          BT="$(ls -d "$SDK"/build-tools/* 2>/dev/null | sort -V | tail -1)"
-          PLAT="$(ls -d "$SDK"/platforms/android-* 2>/dev/null | sort -V | tail -1)"
+          echo "SDK dir: $SDK"
+          BT="$(ls -d "$SDK"/build-tools/* 2>/dev/null | sort -V | tail -1 || true)"
+          PLAT="$(ls -d "$SDK"/platforms/android-* 2>/dev/null | sort -V | tail -1 || true)"
           if [ -z "${BT:-}" ] || [ -z "${PLAT:-}" ]; then
+            echo "installing build-tools/platform"
             yes | "$SDK"/cmdline-tools/latest/bin/sdkmanager --sdk_root="$SDK" "build-tools;34.0.0" "platforms;android-34" >/dev/null
             BT="$(ls -d "$SDK"/build-tools/* | sort -V | tail -1)"
             PLAT="$(ls -d "$SDK"/platforms/android-* | sort -V | tail -1)"
           fi
+          echo "build-tools: $BT"
+          echo "platform: $PLAT"
           AJ="$PLAT/android.jar"
-          echo "build-tools: $BT"; echo "platform: $PLAT"
 
-          APP="$ROOT/.apkbuild"; rm -rf "$APP"
-          mkdir -p "$APP/src/com/ravdeepdesign/app" "$APP/res/values" "$APP/res/values-v31" \
-                   "$APP/res/drawable" "$APP/res/drawable-nodpi" "$APP/gen" "$APP/classes" "$APP/dex"
-          LOGO="$ROOT/rav/logo-badge.webp"
-          [ -f "$LOGO" ] || { echo "missing logo"; exit 1; }
+          APP="$ROOT/.apkbuild"
+          rm -rf "$APP"
+          mkdir -p "$APP/res/values" "$APP/res/values-v31" "$APP/res/drawable" \
+                   "$APP/src/com/ravdeepdesign/app" "$APP/gen" "$APP/classes" "$APP/dex"
 
-          CONV="convert"; command -v convert >/dev/null || CONV="magick"
-          for d in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
-            den="${d%%:*}"; sz="${d##*:}"; mkdir -p "$APP/res/mipmap-$den"
-            $CONV "$LOGO" -resize ${sz}x${sz} -strip "$APP/res/mipmap-$den/ic_launcher.png"
-            $CONV -size ${sz}x${sz} xc:none -fill white -draw "circle $(awk "BEGIN{print $sz/2-0.5}"),$(awk "BEGIN{print $sz/2-0.5}") $(awk "BEGIN{print $sz/2-0.5}"),0.5" /tmp/mask.png
-            $CONV "$LOGO" -resize ${sz}x${sz} /tmp/mask.png -alpha off -compose CopyOpacity -composite -strip "$APP/res/mipmap-$den/ic_launcher_round.png"
-          done
-          for d in mdpi:108 hdpi:162 xhdpi:216 xxhdpi:324 xxxhdpi:432; do
-            den="${d%%:*}"; sz="${d##*:}"; fg=$(awk "BEGIN{printf \"%d\", $sz*0.66}")
-            $CONV "$LOGO" -resize ${fg}x${fg} -background none -gravity center -extent ${sz}x${sz} -strip "$APP/res/mipmap-$den/ic_launcher_foreground.png"
-          done
-          mkdir -p "$APP/res/mipmap-anydpi-v26"
-          cat > "$APP/res/mipmap-anydpi-v26/ic_launcher.xml" <<'X'
-          <?xml version="1.0" encoding="utf-8"?>
-          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-            <background android:drawable="@color/rav_bg"/>
-            <foreground android:drawable="@mipmap/ic_launcher_foreground"/>
-          </adaptive-icon>
-          X
-          cp "$APP/res/mipmap-anydpi-v26/ic_launcher.xml" "$APP/res/mipmap-anydpi-v26/ic_launcher_round.xml"
-          $CONV "$LOGO" -resize 384x384 -strip "$APP/res/drawable-nodpi/splash_logo.png"
-          $CONV "$LOGO" -resize 288x288 -strip "$APP/res/drawable-nodpi/splash_icon.png"
+          cat > "$APP/mkicons.py" <<'PYICONS'
+          import zlib, struct, sys, os
+
+          def read_png(path):
+              data = open(path, 'rb').read()
+              assert data[:8] == b'\x89PNG\r\n\x1a\n', 'not a png'
+              pos = 8; idat = b''; w = h = bd = ct = None; plte = None
+              while pos < len(data):
+                  ln = struct.unpack('>I', data[pos:pos+4])[0]
+                  typ = data[pos+4:pos+8]; chunk = data[pos+8:pos+8+ln]; pos += 12 + ln
+                  if typ == b'IHDR':
+                      w, h, bd, ct = struct.unpack('>IIBB', chunk[:10])
+                  elif typ == b'IDAT':
+                      idat += chunk
+                  elif typ == b'PLTE':
+                      plte = chunk
+                  elif typ == b'IEND':
+                      break
+              assert bd == 8, bd
+              raw = zlib.decompress(idat)
+              ch = {0: 1, 2: 3, 3: 1, 4: 2, 6: 4}[ct]
+              stride = w * ch
+              out = bytearray(h * stride); prev = bytearray(stride); i = 0
+              for y in range(h):
+                  f = raw[i]; i += 1
+                  line = bytearray(raw[i:i+stride]); i += stride
+                  if f == 1:
+                      for x in range(ch, stride): line[x] = (line[x] + line[x-ch]) & 255
+                  elif f == 2:
+                      for x in range(stride): line[x] = (line[x] + prev[x]) & 255
+                  elif f == 3:
+                      for x in range(stride):
+                          a = line[x-ch] if x >= ch else 0
+                          line[x] = (line[x] + ((a + prev[x]) >> 1)) & 255
+                  elif f == 4:
+                      for x in range(stride):
+                          a = line[x-ch] if x >= ch else 0
+                          b = prev[x]; c = prev[x-ch] if x >= ch else 0
+                          p = a + b - c; pa = abs(p-a); pb = abs(p-b); pc = abs(p-c)
+                          pr = a if (pa <= pb and pa <= pc) else (b if pb <= pc else c)
+                          line[x] = (line[x] + pr) & 255
+                  out[y*stride:(y+1)*stride] = line; prev = line
+              px = []
+              for y in range(h):
+                  row = []
+                  for x in range(w):
+                      o = y*stride + x*ch
+                      if ct == 6:   row.append((out[o], out[o+1], out[o+2], out[o+3]))
+                      elif ct == 2: row.append((out[o], out[o+1], out[o+2], 255))
+                      elif ct == 3:
+                          k = out[o]*3; row.append((plte[k], plte[k+1], plte[k+2], 255))
+                      elif ct == 0: v = out[o]; row.append((v, v, v, 255))
+                      else:         v = out[o]; row.append((v, v, v, out[o+1]))
+                  px.append(row)
+              return w, h, px
+
+          def resize(px, w, h, nw, nh):
+              out = []
+              for y in range(nh):
+                  y0 = y*h//nh; y1 = max(y0+1, (y+1)*h//nh)
+                  row = []
+                  for x in range(nw):
+                      x0 = x*w//nw; x1 = max(x0+1, (x+1)*w//nw)
+                      r = g = b = a = n = 0
+                      for yy in range(y0, y1):
+                          for xx in range(x0, x1):
+                              p = px[yy][xx]; r += p[0]; g += p[1]; b += p[2]; a += p[3]; n += 1
+                      row.append((r//n, g//n, b//n, a//n))
+                  out.append(row)
+              return out
+
+          def write_png(path, px):
+              h = len(px); w = len(px[0])
+              raw = b''.join(b'\x00' + bytes(v for p in row for v in p) for row in px)
+              def chunk(t, d):
+                  return struct.pack('>I', len(d)) + t + d + struct.pack('>I', zlib.crc32(t+d) & 0xffffffff)
+              open(path, 'wb').write(b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', w, h, 8, 6, 0, 0, 0))
+                                     + chunk(b'IDAT', zlib.compress(raw, 9)) + chunk(b'IEND', b''))
+
+          src = sys.argv[1]; res = sys.argv[2]
+          w, h, px = read_png(src)
+          print('source %dx%d' % (w, h))
+          for den, sz in [('mdpi', 48), ('hdpi', 72), ('xhdpi', 96), ('xxhdpi', 144), ('xxxhdpi', 192)]:
+              d = os.path.join(res, 'mipmap-' + den); os.makedirs(d, exist_ok=True)
+              small = resize(px, w, h, sz, sz)
+              write_png(os.path.join(d, 'ic_launcher.png'), small)
+              write_png(os.path.join(d, 'ic_launcher_round.png'), small)
+          splash = resize(px, w, h, 192, 192)
+          os.makedirs(os.path.join(res, 'drawable-nodpi'), exist_ok=True)
+          write_png(os.path.join(res, 'drawable-nodpi', 'splash_logo.png'), splash)
+          write_png(os.path.join(res, 'drawable-nodpi', 'splash_icon.png'), splash)
+          print('icons written')
+          PYICONS
+
+          python3 "$APP/mkicons.py" "$ROOT/rav/apple-touch.png" "$APP/res"
 
           cat > "$APP/res/values/strings.xml" <<'X'
           <?xml version="1.0" encoding="utf-8"?>
@@ -129,7 +203,6 @@ jobs:
               </application>
           </manifest>
           X
-
           cat > "$APP/src/com/ravdeepdesign/app/MainActivity.java" <<'JAVA_SRC'
           package com.ravdeepdesign.app;
 
@@ -307,24 +380,21 @@ jobs:
               }
           }
           JAVA_SRC
+
           cd "$APP"
           "$BT/aapt2" compile --dir res -o res.zip
           "$BT/aapt2" link -o base.apk -I "$AJ" --manifest AndroidManifest.xml -R res.zip --java gen \
             --min-sdk-version 23 --target-sdk-version 34 --version-code 1 --version-name 1.0 --auto-add-overlay
-          if command -v javac >/dev/null; then
-            javac -source 8 -target 8 -nowarn -bootclasspath "$AJ" -classpath gen -d classes \
-              src/com/ravdeepdesign/app/MainActivity.java gen/com/ravdeepdesign/app/R.java
-          else
-            java -jar "${ECJ_JAR:?set ECJ_JAR}" -8 -proc:none -nowarn -bootclasspath "$AJ" -classpath gen -d classes \
-              src/com/ravdeepdesign/app/MainActivity.java gen/com/ravdeepdesign/app/R.java
-          fi
+          javac -source 8 -target 8 -nowarn -bootclasspath "$AJ" -classpath gen -d classes \
+            src/com/ravdeepdesign/app/MainActivity.java gen/com/ravdeepdesign/app/R.java
           "$BT/d8" --lib "$AJ" --min-api 23 --release --output dex classes/com/ravdeepdesign/app/*.class
           cp base.apk unsigned.apk
           (cd dex && zip -q -X ../unsigned.apk classes.dex)
           "$BT/zipalign" -f -p 4 unsigned.apk aligned.apk
-          KS="$APP/rav-release.keystore"; PASS="$(head -c 24 /dev/urandom | base64 | tr -dc 'A-Za-z0-9')"
+          KS="$APP/rav-release.keystore"
+          PASS="$(head -c 24 /dev/urandom | base64 | tr -dc 'A-Za-z0-9')"
           keytool -genkeypair -keystore "$KS" -alias rav -keyalg RSA -keysize 2048 -validity 12000 \
-            -storepass "$PASS" -keypass "$PASS" -dname "CN=rav deep design, OU=Mobile, O=rav deep design, L=Cairo, C=EG" 2>/dev/null
+            -storepass "$PASS" -keypass "$PASS" -dname "CN=rav deep design, OU=Mobile, O=rav deep design, L=Cairo, C=EG"
           "$BT/apksigner" sign --ks "$KS" --ks-key-alias rav --ks-pass "pass:$PASS" --key-pass "pass:$PASS" \
             --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true \
             --out "$ROOT/rav/rav-deep-design.apk" aligned.apk
