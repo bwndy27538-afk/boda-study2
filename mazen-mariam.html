@@ -875,9 +875,12 @@ function paperScene(){
   var host=document.getElementById('cinePaper');
   var p=document.querySelector('#letter .paper').cloneNode(true);
   var btn=p.querySelector('#enter');
-  if(btn){btn.removeAttribute('id');btn.onclick=finishCinema}
+  if(btn){btn.removeAttribute('id');btn.textContent='متابعة ←';btn.onclick=finishCinema}
   host.appendChild(p);
-  setTimeout(finishCinema,5200);
+  cineNextSet('متابعة ←',true);
+  document.getElementById('cineNext').onclick=finishCinema;
+  // Keep this letter open until the visitor explicitly continues.
+
 }
 function finishCinema(){
   ctx();
