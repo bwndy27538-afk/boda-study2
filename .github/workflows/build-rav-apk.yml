@@ -1,0 +1,341 @@
+name: build rav apk
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/build-rav-apk.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build rav deep design APK from source
+        if: hashFiles('rav/rav-deep-design.apk') == ''
+        run: |
+          #!/usr/bin/env bash
+          set -euo pipefail
+          ROOT="$(pwd)"
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          BT="$(ls -d "$SDK"/build-tools/* 2>/dev/null | sort -V | tail -1)"
+          PLAT="$(ls -d "$SDK"/platforms/android-* 2>/dev/null | sort -V | tail -1)"
+          if [ -z "${BT:-}" ] || [ -z "${PLAT:-}" ]; then
+            yes | "$SDK"/cmdline-tools/latest/bin/sdkmanager --sdk_root="$SDK" "build-tools;34.0.0" "platforms;android-34" >/dev/null
+            BT="$(ls -d "$SDK"/build-tools/* | sort -V | tail -1)"
+            PLAT="$(ls -d "$SDK"/platforms/android-* | sort -V | tail -1)"
+          fi
+          AJ="$PLAT/android.jar"
+          echo "build-tools: $BT"; echo "platform: $PLAT"
+
+          APP="$ROOT/.apkbuild"; rm -rf "$APP"
+          mkdir -p "$APP/src/com/ravdeepdesign/app" "$APP/res/values" "$APP/res/values-v31" \
+                   "$APP/res/drawable" "$APP/res/drawable-nodpi" "$APP/gen" "$APP/classes" "$APP/dex"
+          LOGO="$ROOT/rav/logo-badge.webp"
+          [ -f "$LOGO" ] || { echo "missing logo"; exit 1; }
+
+          CONV="convert"; command -v convert >/dev/null || CONV="magick"
+          for d in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
+            den="${d%%:*}"; sz="${d##*:}"; mkdir -p "$APP/res/mipmap-$den"
+            $CONV "$LOGO" -resize ${sz}x${sz} -strip "$APP/res/mipmap-$den/ic_launcher.png"
+            $CONV -size ${sz}x${sz} xc:none -fill white -draw "circle $(awk "BEGIN{print $sz/2-0.5}"),$(awk "BEGIN{print $sz/2-0.5}") $(awk "BEGIN{print $sz/2-0.5}"),0.5" /tmp/mask.png
+            $CONV "$LOGO" -resize ${sz}x${sz} /tmp/mask.png -alpha off -compose CopyOpacity -composite -strip "$APP/res/mipmap-$den/ic_launcher_round.png"
+          done
+          for d in mdpi:108 hdpi:162 xhdpi:216 xxhdpi:324 xxxhdpi:432; do
+            den="${d%%:*}"; sz="${d##*:}"; fg=$(awk "BEGIN{printf \"%d\", $sz*0.66}")
+            $CONV "$LOGO" -resize ${fg}x${fg} -background none -gravity center -extent ${sz}x${sz} -strip "$APP/res/mipmap-$den/ic_launcher_foreground.png"
+          done
+          mkdir -p "$APP/res/mipmap-anydpi-v26"
+          cat > "$APP/res/mipmap-anydpi-v26/ic_launcher.xml" <<'X'
+          <?xml version="1.0" encoding="utf-8"?>
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+            <background android:drawable="@color/rav_bg"/>
+            <foreground android:drawable="@mipmap/ic_launcher_foreground"/>
+          </adaptive-icon>
+          X
+          cp "$APP/res/mipmap-anydpi-v26/ic_launcher.xml" "$APP/res/mipmap-anydpi-v26/ic_launcher_round.xml"
+          $CONV "$LOGO" -resize 384x384 -strip "$APP/res/drawable-nodpi/splash_logo.png"
+          $CONV "$LOGO" -resize 288x288 -strip "$APP/res/drawable-nodpi/splash_icon.png"
+
+          cat > "$APP/res/values/strings.xml" <<'X'
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources><string name="app_name">rav deep design</string></resources>
+          X
+          cat > "$APP/res/values/colors.xml" <<'X'
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+            <color name="rav_bg">#07040A</color>
+            <color name="rav_wine">#2A0D18</color>
+            <color name="rav_gold">#D9B46A</color>
+          </resources>
+          X
+          cat > "$APP/res/values/styles.xml" <<'X'
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+            <style name="AppTheme" parent="@android:style/Theme.DeviceDefault.NoActionBar">
+              <item name="android:windowBackground">@drawable/splash</item>
+              <item name="android:statusBarColor">@color/rav_bg</item>
+              <item name="android:navigationBarColor">@color/rav_bg</item>
+              <item name="android:windowLightStatusBar">false</item>
+              <item name="android:windowLightNavigationBar">false</item>
+            </style>
+          </resources>
+          X
+          cat > "$APP/res/values-v31/styles.xml" <<'X'
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+            <style name="AppTheme" parent="@android:style/Theme.DeviceDefault.NoActionBar">
+              <item name="android:windowBackground">@drawable/splash</item>
+              <item name="android:statusBarColor">@color/rav_bg</item>
+              <item name="android:navigationBarColor">@color/rav_bg</item>
+              <item name="android:windowSplashScreenBackground">@color/rav_bg</item>
+              <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_icon</item>
+            </style>
+          </resources>
+          X
+          cat > "$APP/res/drawable/splash.xml" <<'X'
+          <?xml version="1.0" encoding="utf-8"?>
+          <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+            <item android:drawable="@color/rav_bg"/>
+            <item android:gravity="center" android:drawable="@drawable/splash_logo"/>
+          </layer-list>
+          X
+          cat > "$APP/AndroidManifest.xml" <<'X'
+          <?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+              package="com.ravdeepdesign.app">
+              <uses-sdk android:minSdkVersion="23" android:targetSdkVersion="34" />
+              <uses-permission android:name="android.permission.INTERNET" />
+              <application
+                  android:label="@string/app_name"
+                  android:icon="@mipmap/ic_launcher"
+                  android:roundIcon="@mipmap/ic_launcher_round"
+                  android:theme="@style/AppTheme"
+                  android:allowBackup="false"
+                  android:hardwareAccelerated="true"
+                  android:supportsRtl="true"
+                  android:usesCleartextTraffic="false">
+                  <activity
+                      android:name=".MainActivity"
+                      android:exported="true"
+                      android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize|uiMode"
+                      android:windowSoftInputMode="adjustResize">
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN" />
+                          <category android:name="android.intent.category.LAUNCHER" />
+                      </intent-filter>
+                  </activity>
+              </application>
+          </manifest>
+          X
+
+          cat > "$APP/src/com/ravdeepdesign/app/MainActivity.java" <<'JAVA_SRC'
+          package com.ravdeepdesign.app;
+
+          import android.app.Activity;
+          import android.content.ActivityNotFoundException;
+          import android.content.Intent;
+          import android.graphics.Bitmap;
+          import android.graphics.Color;
+          import android.net.Uri;
+          import android.os.Bundle;
+          import android.webkit.DownloadListener;
+          import android.webkit.WebChromeClient;
+          import android.webkit.WebResourceError;
+          import android.webkit.WebResourceRequest;
+          import android.webkit.WebSettings;
+          import android.webkit.WebView;
+          import android.webkit.WebViewClient;
+          import android.widget.FrameLayout;
+          import android.widget.Toast;
+
+          public class MainActivity extends Activity {
+
+              private static final String HOME = "https://bwndy27538-afk.github.io/boda-study2/rav/";
+              private static final String HOST = "bwndy27538-afk.github.io";
+              private static final String BG = "#07040A";
+
+              private WebView web;
+              private boolean errorShown = false;
+
+              @Override
+              protected void onCreate(Bundle saved) {
+                  super.onCreate(saved);
+
+                  FrameLayout root = new FrameLayout(this);
+                  root.setBackgroundColor(Color.parseColor(BG));
+
+                  web = new WebView(this);
+                  web.setBackgroundColor(Color.parseColor(BG));
+
+                  WebSettings s = web.getSettings();
+                  s.setJavaScriptEnabled(true);
+                  s.setDomStorageEnabled(true);
+                  s.setMediaPlaybackRequiresUserGesture(false);
+                  s.setUseWideViewPort(true);
+                  s.setLoadWithOverviewMode(true);
+                  s.setSupportZoom(false);
+                  s.setBuiltInZoomControls(false);
+                  s.setDisplayZoomControls(false);
+                  s.setAllowFileAccess(false);
+                  s.setAllowContentAccess(false);
+                  s.setGeolocationEnabled(false);
+                  s.setSaveFormData(false);
+                  s.setCacheMode(WebSettings.LOAD_DEFAULT);
+                  s.setUserAgentString(s.getUserAgentString() + " ravDeepDesignApp/1.0");
+
+                  web.setWebViewClient(new WebViewClient() {
+                      @Override
+                      public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                          return handleUri(request.getUrl());
+                      }
+
+                      @Override
+                      @SuppressWarnings("deprecation")
+                      public boolean shouldOverrideUrlLoading(WebView view, String url) {
+                          return handleUri(Uri.parse(url));
+                      }
+
+                      @Override
+                      public void onPageStarted(WebView view, String url, Bitmap favicon) {
+                          errorShown = false;
+                      }
+
+                      @Override
+                      public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
+                          if (request.isForMainFrame() && !errorShown) {
+                              errorShown = true;
+                              showOffline();
+                          }
+                      }
+
+                      @Override
+                      @SuppressWarnings("deprecation")
+                      public void onReceivedError(WebView view, int code, String description, String failingUrl) {
+                          if (!errorShown) {
+                              errorShown = true;
+                              showOffline();
+                          }
+                      }
+                  });
+
+                  web.setWebChromeClient(new WebChromeClient());
+
+                  web.setDownloadListener(new DownloadListener() {
+                      @Override
+                      public void onDownloadStart(String url, String userAgent, String contentDisposition,
+                                                  String mimeType, long contentLength) {
+                          openExternally(Uri.parse(url));
+                      }
+                  });
+
+                  root.addView(web, new FrameLayout.LayoutParams(
+                          FrameLayout.LayoutParams.MATCH_PARENT,
+                          FrameLayout.LayoutParams.MATCH_PARENT));
+                  setContentView(root);
+
+                  if (saved == null || web.restoreState(saved) == null) {
+                      web.loadUrl(HOME);
+                  }
+              }
+
+              private boolean handleUri(Uri uri) {
+                  if (uri == null) {
+                      return false;
+                  }
+                  String scheme = uri.getScheme() == null ? "" : uri.getScheme().toLowerCase();
+                  if (("http".equals(scheme) || "https".equals(scheme)) && HOST.equalsIgnoreCase(uri.getHost())) {
+                      return false;
+                  }
+                  if ("about".equals(scheme) || "data".equals(scheme) || "javascript".equals(scheme)) {
+                      return false;
+                  }
+                  openExternally(uri);
+                  return true;
+              }
+
+              private void openExternally(Uri uri) {
+                  try {
+                      Intent intent = new Intent(Intent.ACTION_VIEW, uri);
+                      intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                      startActivity(intent);
+                  } catch (ActivityNotFoundException e) {
+                      Toast.makeText(this, "مفيش تطبيق يفتح اللينك دا", Toast.LENGTH_SHORT).show();
+                  }
+              }
+
+              private void showOffline() {
+                  String html = "<!doctype html><html dir=\"rtl\" lang=\"ar\"><head><meta charset=\"utf-8\">"
+                          + "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"
+                          + "<style>html,body{margin:0;height:100%;background:" + BG + ";color:#f4ece1;"
+                          + "font-family:sans-serif;display:flex;align-items:center;justify-content:center;text-align:center}"
+                          + "div{padding:28px}h2{font-weight:700;margin:0 0 8px}p{color:#b5a49a;margin:0}"
+                          + "a{display:inline-block;margin-top:18px;padding:12px 26px;background:#d9b46a;"
+                          + "color:#1a0a10;border-radius:2px;font-weight:700;text-decoration:none}</style></head><body><div>"
+                          + "<h2>مفيش نت دلوقتي</h2><p>اتأكد من الاتصال وجرّب تاني.</p>"
+                          + "<a href=\"" + HOME + "\">حاول تاني</a></div></body></html>";
+                  web.loadDataWithBaseURL(HOME, html, "text/html", "utf-8", null);
+              }
+
+              @Override
+              @SuppressWarnings("deprecation")
+              public void onBackPressed() {
+                  if (web != null && web.canGoBack()) {
+                      web.goBack();
+                  } else {
+                      super.onBackPressed();
+                  }
+              }
+
+              @Override
+              protected void onSaveInstanceState(Bundle out) {
+                  super.onSaveInstanceState(out);
+                  if (web != null) {
+                      web.saveState(out);
+                  }
+              }
+
+              @Override
+              protected void onDestroy() {
+                  if (web != null) {
+                      web.loadUrl("about:blank");
+                      web.destroy();
+                      web = null;
+                  }
+                  super.onDestroy();
+              }
+          }
+          JAVA_SRC
+          cd "$APP"
+          "$BT/aapt2" compile --dir res -o res.zip
+          "$BT/aapt2" link -o base.apk -I "$AJ" --manifest AndroidManifest.xml -R res.zip --java gen \
+            --min-sdk-version 23 --target-sdk-version 34 --version-code 1 --version-name 1.0 --auto-add-overlay
+          if command -v javac >/dev/null; then
+            javac -source 8 -target 8 -nowarn -bootclasspath "$AJ" -classpath gen -d classes \
+              src/com/ravdeepdesign/app/MainActivity.java gen/com/ravdeepdesign/app/R.java
+          else
+            java -jar "${ECJ_JAR:?set ECJ_JAR}" -8 -proc:none -nowarn -bootclasspath "$AJ" -classpath gen -d classes \
+              src/com/ravdeepdesign/app/MainActivity.java gen/com/ravdeepdesign/app/R.java
+          fi
+          "$BT/d8" --lib "$AJ" --min-api 23 --release --output dex classes/com/ravdeepdesign/app/*.class
+          cp base.apk unsigned.apk
+          (cd dex && zip -q -X ../unsigned.apk classes.dex)
+          "$BT/zipalign" -f -p 4 unsigned.apk aligned.apk
+          KS="$APP/rav-release.keystore"; PASS="$(head -c 24 /dev/urandom | base64 | tr -dc 'A-Za-z0-9')"
+          keytool -genkeypair -keystore "$KS" -alias rav -keyalg RSA -keysize 2048 -validity 12000 \
+            -storepass "$PASS" -keypass "$PASS" -dname "CN=rav deep design, OU=Mobile, O=rav deep design, L=Cairo, C=EG" 2>/dev/null
+          "$BT/apksigner" sign --ks "$KS" --ks-key-alias rav --ks-pass "pass:$PASS" --key-pass "pass:$PASS" \
+            --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true \
+            --out "$ROOT/rav/rav-deep-design.apk" aligned.apk
+          "$BT/apksigner" verify --print-certs "$ROOT/rav/rav-deep-design.apk" | head -3
+          ls -la "$ROOT/rav/rav-deep-design.apk"
+
+      - name: Commit the APK
+        if: hashFiles('rav/rav-deep-design.apk') == ''
+        run: |
+          git config user.name "rav deep design"
+          git config user.email "rav-deep-design@users.noreply.github.com"
+          git add rav/rav-deep-design.apk
+          git commit -m "Add rav deep design Android app (APK)"
+          git push
