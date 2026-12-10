@@ -51,13 +51,22 @@ h1,h2,.ar{font-family:'Aref Ruqaa',serif;font-weight:700}
 #envw.rdy .env4{animation:envPulse 3.2s ease-in-out infinite}
 @keyframes envPulse{50%{transform:rotateX(0) scale(1.035)}}
 #envw.rdy #tap{opacity:1;animation:hb 1.6s infinite}
-#letter{z-index:48;opacity:0;pointer-events:none;justify-content:flex-start;padding:7vh 6vw;overflow:auto;background:#040109f2;transition:opacity 1.2s}
+#letter{z-index:48;opacity:0;pointer-events:none;justify-content:flex-start;padding:4.5vh 5vw;overflow:auto;background:#040109f2;transition:opacity 1.2s}
 #letter.on{opacity:1;pointer-events:auto}
 .paper{background:linear-gradient(#fff9ef,#fdeee0);color:#2a0f3d;border-radius:10px;padding:34px 26px;max-width:560px;width:100%;text-align:right;box-shadow:0 30px 80px #000a;transform:scale(.6);transition:transform 1.6s cubic-bezier(.2,.8,.2,1);margin:auto}
 #letter.on .paper{transform:scale(1)}
 .paper h2{font-size:34px;color:#7c3aed;margin-bottom:10px}
 .paper p{font-size:18px;margin:10px 0}
 .paper .sg{font-family:'Aref Ruqaa';font-size:26px;color:#7c3aed;margin-top:18px}
+.paper .ph{text-align:center;font-size:30px;margin-bottom:2px}
+.paper .ru{font-family:'Aref Ruqaa',serif;font-weight:400;font-size:24px;line-height:1.9;color:#6d28d9;text-align:center;margin:11px 0}
+.paper .ln{font-family:Tajawal,sans-serif;font-size:16.5px;line-height:1.9;color:#2a0f3d;margin:11px 0}
+.paper .hrow{display:flex;justify-content:center;align-items:center;gap:9px;margin:12px 0 10px}
+.paper .hrow svg{fill:none;stroke:#a855f7;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;opacity:.95}
+.paper .hrow .hb1{width:27px;height:27px;transform:rotate(-9deg)}
+.paper .hrow .hb2{width:20px;height:20px;transform:rotate(7deg);stroke:#c084fc}
+.paper .hrow .hb3{width:24px;height:24px;transform:rotate(11deg)}
+.paper .sgn{font-family:'Aref Ruqaa',serif;font-weight:400;font-size:24px;line-height:1.95;color:#7c3aed;text-align:left;margin-top:14px;padding-left:6px}
 #toast{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;transform:translate(-50%,-160%) scale(.92);z-index:60;background:#f5f5f8d9;backdrop-filter:blur(24px) saturate(1.8);-webkit-backdrop-filter:blur(24px) saturate(1.8);border-radius:24px;padding:11px 14px;width:min(94vw,400px);display:flex;gap:11px;align-items:center;box-shadow:0 12px 40px #0008;color:#111;transition:transform .55s cubic-bezier(.3,1.35,.5,1)}
 #toast.show{transform:translate(-50%,0) scale(1)}
 .ic{width:40px;height:40px;border-radius:10px;background:linear-gradient(#9333ea,#e0245e);display:grid;place-items:center;font-size:22px;flex:none}
@@ -327,11 +336,6 @@ body:not(.lock) #mute{display:block}
 .hero-txt h1{font-size:clamp(44px,13vw,96px)}
 .hero-txt p{margin:0 auto}
 .hero .scr{margin-top:18px}
-.cntsec{padding-top:9vh;padding-bottom:9vh}
-.cnt{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:4px;direction:rtl}
-.ci{min-width:72px;padding:14px 10px;border-radius:18px;background:linear-gradient(180deg,#a855f724,#ffffff08);border:1px solid #a855f755;box-shadow:0 10px 30px #0009,inset 0 1px 0 #ffffff14}
-.ci b{display:block;font-family:'Aref Ruqaa',serif;font-size:clamp(24px,7vw,34px);color:#e9d5ff;line-height:1.2;text-shadow:0 0 18px #a855f7aa;font-variant-numeric:tabular-nums}
-.ci span{font-size:11px;letter-spacing:.16em;color:#c4b5fd;opacity:.9}
 .heart-tap{position:absolute;left:50%;bottom:calc(8vh + 186px);z-index:6;transform:translateX(-50%) translateY(12px);background:linear-gradient(135deg,#7c3aed,#4c1d95);color:#fff;border:0;border-radius:44px;padding:14px 34px;font:inherit;font-size:17px;cursor:pointer;box-shadow:0 12px 40px #7c3aed88,0 0 0 1px #c4b5fd55;opacity:0;pointer-events:none;transition:opacity .9s,transform .9s}
 .heart-tap.on{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0);animation:hb 2.2s infinite}
 .hmsg{position:absolute;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;padding:9vh 6vw;background:#040109ee;opacity:0;pointer-events:none;transition:opacity 1s}
@@ -415,16 +419,23 @@ body:not(.lock) .apk-fab.show{display:inline-flex}
 <div class="full off" id="envw"><div class="env4" id="env" role="button" tabindex="0" aria-label="افتحي الظرف"><div class="env4-sh"></div><div class="env4-body"><div class="env4-back"></div><div class="env4-card"><b>♥</b></div><div class="env4-pocket"><div class="env4-l"></div><div class="env4-r"></div><div class="env4-b"></div></div><div class="env4-flap"><div class="env4-flapin"></div></div><div class="env4-wax"><span>♥</span></div><div class="env4-grain"></div></div></div><div id="tap">دوس عليا علشان أفتح ❤️</div></div>
 
 <div class="full off" id="letter"><div class="paper">
-<h2>لين ❤</h2>
-<p>الصفحة دي اتعملت مخصوص ليكي.</p>
-<p>فيه هنا حاجات صغيرة… وكلها ليكي.</p>
-<div style="text-align:center"><button class="btn" id="enter">كمّلي، لسه فيه كتير ✨</button></div>
+<h2 class="ph">لين ❤</h2>
+<p class="ln">خدي الظرف ده بالراحة… جواه كلام كنت عايز أقوله من زمان.</p>
+<div class="hrow"><svg class="hb1" viewBox="0 0 24 24"><path d="M12 21.2C8.2 18.3 3.2 14.4 3.2 9.9 3.2 7 5.3 4.9 8 4.9c1.6 0 3.1.8 4 2.1.9-1.3 2.4-2.1 4-2.1 2.7 0 4.8 2.1 4.8 5 0 4.5-5 8.4-8.8 11.3z"/></svg><svg class="hb2" viewBox="0 0 24 24"><path d="M12 21.2C8.2 18.3 3.2 14.4 3.2 9.9 3.2 7 5.3 4.9 8 4.9c1.6 0 3.1.8 4 2.1.9-1.3 2.4-2.1 4-2.1 2.7 0 4.8 2.1 4.8 5 0 4.5-5 8.4-8.8 11.3z"/></svg><svg class="hb3" viewBox="0 0 24 24"><path d="M12 21.2C8.2 18.3 3.2 14.4 3.2 9.9 3.2 7 5.3 4.9 8 4.9c1.6 0 3.1.8 4 2.1.9-1.3 2.4-2.1 4-2.1 2.7 0 4.8 2.1 4.8 5 0 4.5-5 8.4-8.8 11.3z"/></svg></div>
+<p class="ru">إنتي أحلى حاجة حصلتلي…</p>
+<p class="ru">وأنا مبسوط إنك في حياتي يا لين.</p>
+<p class="ln">كل حاجة في الصفحة دي عملتها وأنا بفكر فيكي، عشان ترجعي لها في أي وقت وتحسي إنك مش لوحدك.</p>
+<p class="ln">ضحكتك بتظبط يومي، وصوتك بيريّح قلبي، ولو الدنيا كلها زحمة أنا هدوّر عليكي وسطها.</p>
+<p class="ru">قلبي عندك… وهيفضل عندك.</p>
+<div class="hrow"><svg class="hb1" viewBox="0 0 24 24"><path d="M12 21.2C8.2 18.3 3.2 14.4 3.2 9.9 3.2 7 5.3 4.9 8 4.9c1.6 0 3.1.8 4 2.1.9-1.3 2.4-2.1 4-2.1 2.7 0 4.8 2.1 4.8 5 0 4.5-5 8.4-8.8 11.3z"/></svg><svg class="hb2" viewBox="0 0 24 24"><path d="M12 21.2C8.2 18.3 3.2 14.4 3.2 9.9 3.2 7 5.3 4.9 8 4.9c1.6 0 3.1.8 4 2.1.9-1.3 2.4-2.1 4-2.1 2.7 0 4.8 2.1 4.8 5 0 4.5-5 8.4-8.8 11.3z"/></svg><svg class="hb3" viewBox="0 0 24 24"><path d="M12 21.2C8.2 18.3 3.2 14.4 3.2 9.9 3.2 7 5.3 4.9 8 4.9c1.6 0 3.1.8 4 2.1.9-1.3 2.4-2.1 4-2.1 2.7 0 4.8 2.1 4.8 5 0 4.5-5 8.4-8.8 11.3z"/></svg></div>
+<div class="sgn">بحبك،<br>عبد الرحمن</div>
+<div style="text-align:center;margin-top:16px"><button class="btn" id="enter">كمّلي، لسه فيه كتير ✨</button></div>
 </div></div>
 
 <div id="toast" style="display:none"></div>
 
 <main id="main">
-<section class="hero"><div class="hbg" id="hbg"></div><img class="hposter" id="hposter" alt="عبد الرحمن ولين"><div class="hero-txt"><p class="k">إلى الأحلى</p><h1>لين</h1><p>موقع صغير… لحبّ كبير.<br>من عبد الرحمن، بكل قلبه.</p></div><div class="scr">⌄</div></section><section class="cntsec"><h2 class="t rv">من أول ما فتحتي الصفحة</h2><p class="sub">والعداد شغال… لأن كل ثانية معاكي بتفرق ❤</p><div class="cnt" id="cnt"><div class="ci"><b id="cd">0</b><span>يوم</span></div><div class="ci"><b id="chh">0</b><span>ساعة</span></div><div class="ci"><b id="cmm">0</b><span>دقيقة</span></div><div class="ci"><b id="css">0</b><span>ثانية</span></div></div></section>
+<section class="hero"><div class="hbg" id="hbg"></div><img class="hposter" id="hposter" alt="عبد الرحمن ولين"><div class="hero-txt"><p class="k">إلى الأحلى</p><h1>لين</h1><p>موقع صغير… لحبّ كبير.<br>من عبد الرحمن، بكل قلبه.</p></div><div class="scr">⌄</div></section>
 <section><div class="q rv">"في كل مكان أروحه… قلبي بيدوّر عليكي."</div></section>
 <section><h2 class="t rv">ألبوم ذكرياتنا</h2><p class="sub">اسحبي يمين وشمال ولفّي في المشاهد 📸</p><div class="pol" id="pol"></div></section>
 <div class="fs" data-i="1" data-t="كل مرة بشوفك… بوقع في حبك من جديد."></div>
@@ -824,21 +835,8 @@ document.getElementById('s2go').onclick=function(){
 
 
 
-/* ===================== v5 : page background + love counter ===================== */
+/* ===================== v5 : page background ===================== */
 document.getElementById('hposter').src=PHOTOS[6];
-(function(){
-  var t0=Date.now();
-  var f=function(n){return n<10?'0'+n:''+n};
-  function tick(){
-    var d=Date.now()-t0;if(d<0)d=0;
-    var sec=Math.floor(d/1000);
-    document.getElementById('cd').textContent=Math.floor(sec/86400);
-    document.getElementById('chh').textContent=f(Math.floor(sec%86400/3600));
-    document.getElementById('cmm').textContent=f(Math.floor(sec%3600/60));
-    document.getElementById('css').textContent=f(sec%60);
-  }
-  tick();setInterval(tick,1000);
-})();
 /* ===================== v6 : our own couple cinema ===================== */
 (function(){
   var host=document.getElementById('lcinStage');
