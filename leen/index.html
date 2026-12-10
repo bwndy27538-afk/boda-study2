@@ -412,7 +412,7 @@ body:not(.lock) .apk-fab.show{display:inline-flex}
 <div class="full off" id="gate"><div class="hb">🔐</div><h2>اكتبي كلمة السر يا قمر</h2><input id="pw" type="password" placeholder="••••" autocomplete="off"><button class="btn" id="go">افتحي</button><div id="hint"></div><div style="margin-top:12px;font-size:12px;opacity:.6">لو مش عارفة، اسألي عبد الرحمن 😉</div></div>
 
 <div class="full" id="dove"></div>
-<div class="full off" id="envw"><div class="env4" id="env" role="button" tabindex="0" aria-label="افتحي الظرف"><div class="env4-sh"></div><div class="env4-body"><div class="env4-back"></div><div class="env4-card"><b>♥</b></div><div class="env4-pocket"><div class="env4-l"></div><div class="env4-r"></div><div class="env4-b"></div></div><div class="env4-flap"><div class="env4-flapin"></div></div><div class="env4-wax"><span>♥</span></div><div class="env4-grain"></div></div></div><div id="tap">دوس عليا علشان أفتح ✉️</div></div>
+<div class="full off" id="envw"><div class="env4" id="env" role="button" tabindex="0" aria-label="افتحي الظرف"><div class="env4-sh"></div><div class="env4-body"><div class="env4-back"></div><div class="env4-card"><b>♥</b></div><div class="env4-pocket"><div class="env4-l"></div><div class="env4-r"></div><div class="env4-b"></div></div><div class="env4-flap"><div class="env4-flapin"></div></div><div class="env4-wax"><span>♥</span></div><div class="env4-grain"></div></div></div><div id="tap">دوس عليا علشان أفتح ❤️</div></div>
 
 <div class="full off" id="letter"><div class="paper">
 <h2>لين ❤</h2>
@@ -564,7 +564,7 @@ function startDove(){const cv=$('dove');cv.classList.add('on');
   else{const q=t-6;x=q*q*3.2;y=1.3+q*q*2.4;z=q*1.5;bank=.4}
   dove.position.set(x,y,z);
   const fly=t<3.2?1:(t<6?.85:1.2);ph+=.016*(t<3.2?26:(t<6?20:30));flapWings(dove,ph,t<3.2?.8:(t<6?.65:.8),0);
-  dove.rotation.set(bank*.4,t>6?-.9:-.65+Math.sin(t*1.3)*.08,Math.sin(ph)*.05+(t>6?.3:0)-(t<3.2?.15:0));dove.userData.tails.forEach((p,i)=>{p.rotation.x=Math.sin(ph*.5+i)*.03});
+  dove.rotation.set(bank*.4,t>6?-1.15:-1.05+Math.sin(t*1.3)*.08,Math.sin(ph)*.05+(t>6?.3:0)-(t<3.2?.15:0));dove.userData.tails.forEach((p,i)=>{p.rotation.x=Math.sin(ph*.5+i)*.03});
   cam.position.set(Math.sin(t*.25)*.7,3.2+Math.sin(t*.4)*.2,12-Math.min(t,6)*.35);cam.lookAt(0,1.0,0);
   for(let i=0;i<3;i++){const p=pv[pi%N];pi++;p.l=1;p.v.set((Math.random()-.5)*.02,-.005-Math.random()*.02,(Math.random()-.5)*.02);pp[(pi-1)%N*3]=x-1.6+(Math.random()-.5)*2.6;pp[(pi-1)%N*3+1]=y+(Math.random()-.5)*1.4;pp[(pi-1)%N*3+2]=z+(Math.random()-.5)*1.6}
   for(let i=0;i<N;i++){const p=pv[i];if(p.l>0){p.l-=.012;pp[i*3]+=p.v.x;pp[i*3+1]+=p.v.y;pp[i*3+2]+=p.v.z}else pp[i*3]=999}pg.attributes.position.needsUpdate=true;
