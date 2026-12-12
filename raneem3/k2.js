@@ -164,12 +164,12 @@ window.__init3D=function(){
     /* memory chest */
     world('boxCanvas',5.0,function(sc,root,cam,env){
       cam.position.set(0,1.5,4.2); cam.lookAt(0,-.14,0);
-      var wood=new T.MeshStandardMaterial({color:0x040a14,roughness:.72,metalness:.02,envMap:env,envMapIntensity:.14,emissive:0x000000,emissiveIntensity:0});
+      var wood=new T.MeshStandardMaterial({color:0x6d4a2e,roughness:.62,metalness:.04,envMap:env,envMapIntensity:.25,emissive:0x000000,emissiveIntensity:0});
       var brass=goldMat(env);
       var body=new T.Mesh(bevelled(2.0,.8,1.35,.06),wood);
       body.position.y=-.42; body.castShadow=true; body.receiveShadow=true; root.add(body);
       /* open rim: four walls above the body, leaving a real cavity */
-      var wallMat=new T.MeshStandardMaterial({color:0x060e18,roughness:.78,metalness:.02,envMap:env,envMapIntensity:.12});
+      var wallMat=new T.MeshStandardMaterial({color:0x5a3b23,roughness:.7,metalness:.02,envMap:env,envMapIntensity:.2});
       var walls=[[0,.08,.63,1.9,.2,.09],[0,.08,-.63,1.9,.2,.09],[-.955,.08,0,.09,.2,1.35],[.955,.08,0,.09,.2,1.35]];
       for(var wi=0;wi<walls.length;wi++){
         var wq=walls[wi];
@@ -177,7 +177,7 @@ window.__init3D=function(){
         wm.position.set(wq[0],wq[1],wq[2]); wm.castShadow=true; wm.receiveShadow=true; root.add(wm);
       }
       /* velvet tray with the keepsakes on it */
-      var trayMat=new T.MeshStandardMaterial({color:0x120a10,roughness:.95,metalness:0,envMap:env,envMapIntensity:.1});
+      var trayMat=new T.MeshStandardMaterial({color:0x8d3f36,roughness:.92,metalness:0,envMap:env,envMapIntensity:.12});
       var tray=new T.Mesh(bevelled(1.78,.16,1.13,.04),trayMat);
       tray.position.y=.05; tray.receiveShadow=true; root.add(tray);
       /* folded paper */
@@ -346,7 +346,7 @@ try{
         pos[i*3+2]=r*Math.sin(ph)*Math.sin(th)-4.5;
       }
       var pg=new T.BufferGeometry(); pg.setAttribute('position',new T.BufferAttribute(pos,3));
-      var field=new T.Points(pg,new T.PointsMaterial({color:0xd6ecf6,size:.055,transparent:true,opacity:.8,depthWrite:false}));
+      var field=new T.Points(pg,new T.PointsMaterial({color:0x8a6a44,size:.075,transparent:true,opacity:.55,depthWrite:false}));
       sc.add(field);
       var geo=new T.ExtrudeGeometry(starShape(1,.44,5),{depth:.32,bevelEnabled:true,bevelSize:.055,bevelThickness:.055,bevelSegments:2,curveSegments:2});
       geo.center();
@@ -399,9 +399,9 @@ try{
     var mapApi=world('mapCanvas',5.6,function(sc,root,cam,env){
       cam.position.set(0,2.2,5.6); cam.lookAt(0,-.06,0);
       var R=6.0, CY=-5.55;
-      var globe=new T.Mesh(new T.SphereGeometry(R,64,40),new T.MeshBasicMaterial({color:new T.Color(0x0c1f30).convertSRGBToLinear()}));
+      var globe=new T.Mesh(new T.SphereGeometry(R,64,40),new T.MeshBasicMaterial({color:new T.Color(0xf3e8d4).convertSRGBToLinear()}));
       globe.position.y=CY; sc.add(globe);
-      var grid=new T.Mesh(new T.SphereGeometry(R+.012,28,18),new T.MeshBasicMaterial({color:new T.Color(0x2f7f92).convertSRGBToLinear(),wireframe:true,transparent:true,opacity:.16}));
+      var grid=new T.Mesh(new T.SphereGeometry(R+.012,28,18),new T.MeshBasicMaterial({color:new T.Color(0xb08a55).convertSRGBToLinear(),wireframe:true,transparent:true,opacity:.42}));
       grid.position.y=CY; sc.add(grid);
       function onGlobe(x,z){
         var y=Math.sqrt(Math.max(.01,R*R-x*x-z*z));
@@ -413,17 +413,17 @@ try{
         m.position.copy(p); root.add(m);
         var h=halo(.62,.42); h.position.copy(p); root.add(h);
       }
-      marker(A,0x2ec4b6); marker(B,0xe8b64c);
+      marker(A,0xbf5a34); marker(B,0xb98a3c);
       function label(txt,col,pos){
         var c=document.createElement('canvas'); c.width=256; c.height=64;
         var x=c.getContext('2d'); x.font='bold 40px "Aref Ruqaa", serif'; x.textAlign='center'; x.textBaseline='middle';
-        x.shadowColor='rgba(0,0,0,.9)'; x.shadowBlur=8;
+        x.shadowColor='rgba(255,252,246,.95)'; x.shadowBlur=9;
         x.fillStyle=col; x.fillText(txt,128,34);
         var s=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),transparent:true,depthWrite:false,depthTest:false,toneMapped:false}));
         s.position.copy(pos); s.scale.set(.95,.24,1); s.renderOrder=5; root.add(s);
       }
-      label('مصر','#c6fff2',A.clone().add(new T.Vector3(.06,.34,.32)));
-      label('السعودية','#ffe4ae',B.clone().add(new T.Vector3(.26,.34,.35)));
+      label('مصر','#8a4a1f',A.clone().add(new T.Vector3(.06,.34,.32)));
+      label('السعودية','#8a4a1f',B.clone().add(new T.Vector3(.26,.34,.35)));
       var mid=A.clone().add(B).multiplyScalar(.5); mid.y+=.78; mid.z+=.22;
       var curve=new T.QuadraticBezierCurve3(A,mid,B);
       var glowTube=new T.Mesh(new T.TubeGeometry(curve,72,.055,8,false),new T.MeshBasicMaterial({color:new T.Color(0xffd479).convertSRGBToLinear(),transparent:true,opacity:.1,depthWrite:false}));
@@ -461,7 +461,7 @@ try{
     var slotApi=world('slotCanvas',3.9,function(sc,root,cam,env){
       cam.position.set(0,.42,3.9); cam.lookAt(0,-.02,0);
       var brass=goldMat(env);
-      var bodyMat=new T.MeshStandardMaterial({color:0x0f1a2b,roughness:.55,metalness:.25,envMap:env,envMapIntensity:.4});
+      var bodyMat=new T.MeshStandardMaterial({color:0xa9c6ba,roughness:.18,metalness:.1,envMap:env,envMapIntensity:1.1,transparent:true,opacity:.72});
       var cab=new T.Mesh(bevelled(2.9,2.1,.5,.09),bodyMat);
       cab.position.z=-.42; cab.castShadow=true; cab.receiveShadow=true; root.add(cab);
       function bar(w,h,d,x,y,z){
@@ -478,7 +478,7 @@ try{
       for(var i=0;i<3;i++){
         var g=new T.Group(); g.rotation.z=-Math.PI/2; g.position.set(-.96+i*.96,0,-.05); root.add(g);
         var drum=new T.Mesh(new T.CylinderGeometry(.46,.46,1.02,32,1,true),
-          new T.MeshStandardMaterial({color:0x0b1420,roughness:.34,metalness:.7,envMap:env,envMapIntensity:.55,side:T.DoubleSide,emissive:0x080f18,emissiveIntensity:.6}));
+          new T.MeshStandardMaterial({color:0x7d4a2c,roughness:.52,metalness:.12,envMap:env,envMapIntensity:.4,side:T.DoubleSide,emissive:0x2a1408,emissiveIntensity:.25}));
         drum.rotation.y=Math.random()*3; g.add(drum); drums.push(drum);
         for(var k=0;k<7;k++){
           var ring=new T.Mesh(new T.TorusGeometry(.462,.011,6,32),brass);
@@ -538,7 +538,7 @@ try{
     var houseApi=world('houseCanvas',4.4,function(sc,root,cam,env){
       cam.position.set(1.3,1.5,4.6); cam.lookAt(0,.3,0);
       var wallMat=new T.MeshStandardMaterial({color:0xbdb2a0,roughness:.88,metalness:.02,envMap:env,envMapIntensity:.22});
-      var roofMat=new T.MeshStandardMaterial({color:0x1c0d0c,roughness:.82,metalness:.05,envMap:env,envMapIntensity:.3});
+      var roofMat=new T.MeshStandardMaterial({color:0x9c5334,roughness:.78,metalness:.05,envMap:env,envMapIntensity:.3});
       var base=new T.Mesh(bevelled(1.7,1.1,1.5,.05),wallMat);
       base.position.y=-.35; base.castShadow=true; base.receiveShadow=true; root.add(base);
       var rs=new T.Shape();
