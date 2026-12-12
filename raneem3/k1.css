@@ -131,7 +131,7 @@ input,textarea{font:inherit;color:inherit}
 .kcover{min-height:100svh;display:flex;align-items:center;justify-content:center;
   padding-top:74px;padding-bottom:60px;overflow:hidden;
   background:radial-gradient(120% 80% at 50% 4%,#fdf8ef 0%,var(--paper) 46%,var(--paper2) 100%)}
-.kcover-cv{position:absolute;inset:0;width:100%;height:100%;opacity:.5;pointer-events:none}
+.kcover-cv{position:absolute;inset:0;width:100%;height:100%;opacity:.14;pointer-events:none;filter:blur(.4px)}
 .kcover-in{position:relative;text-align:center;width:100%;max-width:420px;z-index:2}
 .kcover-k{font-size:11px;letter-spacing:.44em;color:var(--terra);margin-bottom:26px}
 .kcover-n{font-family:'Amiri',serif;font-weight:700;font-size:47px;line-height:1.14;margin:0;
