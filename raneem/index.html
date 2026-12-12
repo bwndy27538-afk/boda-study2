@@ -270,7 +270,7 @@ footer{text-align:center;font-size:10px;letter-spacing:.3em;color:rgba(189,169,1
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 .t3d{display:block;width:100%;max-width:320px;height:230px;margin:0 auto;touch-action:pan-y}
 #starFieldCanvas{max-width:340px;height:240px}
-#mapCanvas{max-width:380px;height:290px}
+#mapCanvas{max-width:380px;height:290px;-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 96%);mask-image:linear-gradient(180deg,#000 62%,transparent 96%)}
 #slotCanvas{max-width:360px;height:260px}
 body:not(.no3d) .membox,body:not(.no3d) .bottle,body:not(.no3d) .jar{display:none}
 body.no3d .t3d{display:none}
@@ -1610,10 +1610,10 @@ try{
         var x=c.getContext('2d'); x.font='bold 34px "Aref Ruqaa", serif'; x.textAlign='center'; x.textBaseline='middle';
         x.shadowColor='rgba(0,0,0,.9)'; x.shadowBlur=8;
         x.fillStyle=col; x.fillText(txt,128,34);
-        var s=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),transparent:true,depthWrite:false,depthTest:false}));
+        var s=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),transparent:true,depthWrite:false,depthTest:false,toneMapped:false}));
         s.position.copy(pos); s.scale.set(.74,.185,1); s.renderOrder=5; root.add(s);
       }
-      label('مصر','#c6fff2',A.clone().add(new T.Vector3(-.24,.34,.35)));
+      label('مصر','#c6fff2',A.clone().add(new T.Vector3(.06,.34,.32)));
       label('السعودية','#ffe4ae',B.clone().add(new T.Vector3(.26,.34,.35)));
       var mid=A.clone().add(B).multiplyScalar(.5); mid.y+=.78; mid.z+=.22;
       var curve=new T.QuadraticBezierCurve3(A,mid,B);
@@ -2302,4 +2302,4 @@ try{
 
 </script>
 </body>
-                       </html>
+           </html>
