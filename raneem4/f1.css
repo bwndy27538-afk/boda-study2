@@ -34,7 +34,8 @@ h1,h2,h3{margin:0;font-weight:400}
 .lyr{position:absolute;inset:0;will-change:transform}
 
 /* ---------- film texture ---------- */
-.fx{position:fixed;inset:0;pointer-events:none;z-index:60}
+.fx{position:fixed;inset:0;pointer-events:none;z-index:60;transition:opacity .6s ease}
+body.locked .fx{opacity:0}
 .bar{
   position:absolute;left:0;right:0;height:50%;
   background:#000;
