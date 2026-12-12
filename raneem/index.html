@@ -1354,7 +1354,7 @@ window.__init3D=function(){
 
     /* memory chest */
     world('boxCanvas',5.0,function(sc,root,cam,env){
-      var wood=new T.MeshStandardMaterial({color:0x12203a,roughness:.6,metalness:.05,envMap:env,envMapIntensity:.32,emissive:0x050a14,emissiveIntensity:.6});
+      var wood=new T.MeshStandardMaterial({color:0x0a1424,roughness:.62,metalness:.05,envMap:env,envMapIntensity:.2,emissive:0x02060c,emissiveIntensity:.5});
       var brass=goldMat(env);
       var body=new T.Mesh(bevelled(2.0,1.0,1.35,.06),wood);
       body.position.y=-.32; body.castShadow=true; body.receiveShadow=true; root.add(body);
@@ -1609,32 +1609,32 @@ try{
       cam.position.set(0,.55,4.4); cam.lookAt(0,-.05,0);
       var brass=goldMat(env);
       var bodyMat=new T.MeshStandardMaterial({color:0x0f1a2b,roughness:.55,metalness:.25,envMap:env,envMapIntensity:.4});
-      var cab=new T.Mesh(bevelled(3.1,1.9,.5,.09),bodyMat);
+      var cab=new T.Mesh(bevelled(2.78,1.9,.5,.09),bodyMat);
       cab.position.z=-.42; cab.castShadow=true; cab.receiveShadow=true; root.add(cab);
       function bar(w,h,d,x,y,z){
         var m=new T.Mesh(new T.BoxGeometry(w,h,d),brass); m.position.set(x,y,z); m.castShadow=true; root.add(m); return m;
       }
-      bar(3.12,.1,.62,0,.9,.02);
-      bar(3.12,.1,.62,0,-.9,.02);
-      bar(.1,1.9,.62,-1.51,0,.02);
-      bar(.1,1.9,.62,1.51,0,.02);
-      bar(.07,1.8,.5,-.52,0,.06);
-      bar(.07,1.8,.5,.52,0,.06);
+      bar(2.8,.1,.62,0,.9,.02);
+      bar(2.8,.1,.62,0,-.9,.02);
+      bar(.1,1.9,.62,-1.35,0,.02);
+      bar(.1,1.9,.62,1.35,0,.02);
+      bar(.07,1.8,.5,-.46,0,.06);
+      bar(.07,1.8,.5,.46,0,.06);
       var topGlow=halo(.9,.3); topGlow.position.set(0,1.0,.1); root.add(topGlow);
       var drums=[],cvs=[],texs=[];
       for(var i=0;i<3;i++){
-        var g=new T.Group(); g.rotation.z=-Math.PI/2; g.position.set(-1.02+i*1.02,0,-.05); root.add(g);
-        var drum=new T.Mesh(new T.CylinderGeometry(.5,.5,1.0,32,1,true),
+        var g=new T.Group(); g.rotation.z=-Math.PI/2; g.position.set(-.92+i*.92,0,-.05); root.add(g);
+        var drum=new T.Mesh(new T.CylinderGeometry(.46,.46,.9,32,1,true),
           new T.MeshStandardMaterial({color:0x0b1420,roughness:.34,metalness:.7,envMap:env,envMapIntensity:.55,side:T.DoubleSide,emissive:0x080f18,emissiveIntensity:.6}));
         drum.rotation.y=Math.random()*3; g.add(drum); drums.push(drum);
         for(var k=0;k<7;k++){
-          var ring=new T.Mesh(new T.TorusGeometry(.5,.011,6,32),brass);
+          var ring=new T.Mesh(new T.TorusGeometry(.462,.011,6,32),brass);
           ring.rotation.x=Math.PI/2; ring.position.y=-.42+k*.14; g.add(ring);
         }
         var c=document.createElement('canvas'); c.width=256; c.height=128;
         var tx=new T.CanvasTexture(c); cvs.push(c); texs.push(tx);
-        var pl=new T.Mesh(new T.PlaneGeometry(.9,.45),new T.MeshBasicMaterial({map:tx,transparent:true,depthWrite:false}));
-        pl.position.set(-1.02+i*1.02,.02,.49); root.add(pl);
+        var pl=new T.Mesh(new T.PlaneGeometry(.84,.42),new T.MeshBasicMaterial({map:tx,transparent:true,depthWrite:false}));
+        pl.position.set(-.92+i*.92,.02,.46); root.add(pl);
       }
       var spinning=false, finals=['','',''], pools=null, spinT0=0, cyc=[0,0,0];
       function draw(i,w){
@@ -2251,4 +2251,4 @@ try{
 
 </script>
 </body>
-                                                        </html>
+                                           </html>
