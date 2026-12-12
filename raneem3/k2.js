@@ -1,3 +1,4 @@
+
 /* ============================================================
    3D ENGINE — real WebGL scenes (three.js)
    ============================================================ */
@@ -92,22 +93,22 @@ window.__init3D=function(){
         if(inst)return true;
         cv=fresh(); if(!cv)return false;
         var r=mkRenderer(cv,true); if(!r)return false;
-        r.toneMapping=T.ACESFilmicToneMapping; r.toneMappingExposure=opts.exposure||.8;
+        r.toneMapping=T.ACESFilmicToneMapping; r.toneMappingExposure=opts.exposure||.95;
         r.outputEncoding=T.sRGBEncoding;
         r.shadowMap.enabled=true; r.shadowMap.type=T.PCFSoftShadowMap;
         var env=envMap(r);
         var sc=new T.Scene();
         var cam=new T.PerspectiveCamera(34,1,.1,100); cam.position.set(0,.9,camZ); cam.lookAt(0,0,0);
         var root=new T.Group(); sc.add(root);
-        sc.add(new T.HemisphereLight(0x8fc0d8,0x06141c,.22));
-        var key=new T.DirectionalLight(0xffeccd,1.25); key.position.set(4,7,6); key.castShadow=true;
+        sc.add(new T.HemisphereLight(0xfff6e8,0xd8c6a6,.95));
+        var key=new T.DirectionalLight(0xfff4e2,1.05); key.position.set(4,7,6); key.castShadow=true;
         key.shadow.mapSize.width=1024; key.shadow.mapSize.height=1024; key.shadow.radius=4;
         key.shadow.camera.near=1; key.shadow.camera.far=25; key.shadow.camera.left=-4; key.shadow.camera.right=4;
         key.shadow.camera.top=4; key.shadow.camera.bottom=-4; sc.add(key);
-        var rim=new T.DirectionalLight(0x35c7bb,.62); rim.position.set(-6,3,-5); sc.add(rim);
-        var glow=new T.PointLight(0xe8b64c,.45,9); glow.position.set(0,1.4,2.2); sc.add(glow);
+        var rim=new T.DirectionalLight(0xffd9b8,.34); rim.position.set(-6,3,-5); sc.add(rim);
+        var glow=new T.PointLight(0xffe0b0,.3,9); glow.position.set(0,1.4,2.2); sc.add(glow);
         if(!opts.noGround){
-          var ground=new T.Mesh(new T.CircleGeometry(3.2,48),new T.ShadowMaterial({opacity:.5}));
+          var ground=new T.Mesh(new T.CircleGeometry(3.2,48),new T.ShadowMaterial({opacity:.2}));
           ground.rotation.x=-Math.PI/2; ground.position.y=-1.02; ground.receiveShadow=true; sc.add(ground);
         }
         var built=null;
