@@ -1157,18 +1157,18 @@ window.__init3D=function(){
   function visible(el){var b=el.getBoundingClientRect();return b.bottom>-80&&b.top<window.innerHeight+80}
 
   function fillPhotos(){
-    /* videos: the six clips are embedded as base64 parts (v1a..v6c) and only load when the section nears view */
+    /* videos: each clip is embedded as three base64 parts (v<n>a/b/c.js) and is fetched only when its card is tapped */
     (function(){
       var grid=$('vgrid'); if(!grid)return;
       var CAPS=['أول فيديو ليكي عندي','الضحكة دي','صوتك','لحظة حلوة','من غير ما تعرفي','بحب أشوفك'];
-      var N=6, cards=[], players=[], VIDS=[], POSTERS=[], loading=false;
+      var N=6, cards=[], players=[], VIDS=[], POSTERS=[], pending={};
       for(var i=0;i<N;i++){
         (function(idx){
           var c=document.createElement('div'); c.className='vgcard';
           var num=document.createElement('div'); num.className='vgnum'; num.textContent='فيديو '+ar2(idx+1); c.appendChild(num);
           var pb=document.createElement('div'); pb.className='vgplay'; pb.textContent='▶'; c.appendChild(pb);
           var cap=document.createElement('div'); cap.className='vgcap'; cap.textContent=CAPS[idx]||('فيديو '+ar2(idx+1)); c.appendChild(cap);
-          c.addEventListener('click',function(){ play(idx) });
+          c.addEventListener('click',function(){ tap(idx) });
           grid.appendChild(c); cards[idx]=c;
         })(i);
       }
@@ -1176,31 +1176,41 @@ window.__init3D=function(){
         for(var k=0;k<players.length;k++){ if(players[k]&&!players[k].paused) return true }
         return false;
       }
-      function paint(){
+      function paintPosters(){
         if(window.BODA_POSTERS) POSTERS=window.BODA_POSTERS;
-        if(window.BODA_V){
-          for(var k=0;k<N;k++){
-            var raw=window.BODA_V[k+1]||window.BODA_V[k];
-            if(raw&&raw.indexOf('data:')!==0) raw='data:video/mp4;base64,'+raw;
-            if(raw) VIDS[k]=raw;
-          }
-        }
         for(var j=0;j<cards.length;j++){ if(POSTERS[j]) cards[j].style.backgroundImage='url("'+POSTERS[j]+'")' }
       }
-      function addScript(src){
-        var sc=document.createElement('script'); sc.src=src;
-        sc.onload=paint; sc.onerror=function(){};
-        document.body.appendChild(sc);
+      function collect(i){
+        var raw=window.BODA_V?(window.BODA_V[i+1]||window.BODA_V[i]):null;
+        if(!raw)return null;
+        if(raw.indexOf('data:')!==0) raw='data:video/mp4;base64,'+raw;
+        VIDS[i]=raw; return raw;
       }
-      function load(){
-        if(loading)return; loading=true;
-        addScript('posters.js');
-        for(var k=1;k<=N;k++){ addScript('v'+k+'a.js'); addScript('v'+k+'b.js'); addScript('v'+k+'c.js') }
+      function loadClip(i,done){
+        if(pending[i])return;
+        pending[i]={cbs:[done],left:3};
+        ['a','b','c'].forEach(function(suf){
+          var sc=document.createElement('script');
+          sc.src='v'+(i+1)+suf+'.js';
+          sc.onload=sc.onerror=function(){
+            var st=pending[i]; if(!st)return;
+            st.left--;
+            if(st.left<=0){ pending[i]=null; collect(i); st.cbs.forEach(function(f){try{f()}catch(e){}}) }
+          };
+          document.body.appendChild(sc);
+        });
+      }
+      function busy(card,on){
+        var t=card.querySelector('.vgnum');
+        if(t) t.textContent = on ? 'بيتحمّل…' : ('فيديو '+ar2(Array.prototype.indexOf.call(cards,card)+1));
+      }
+      function tap(i){
+        var src=VIDS[i]||collect(i);
+        if(src){ play(i); return }
+        busy(cards[i],true);
+        loadClip(i,function(){ busy(cards[i],false); if(VIDS[i]) play(i) });
       }
       function play(i){
-        paint();
-        var src=VIDS[i];
-        if(!src){ load(); return }
         for(var k=0;k<players.length;k++){ if(players[k]&&k!==i){ try{players[k].pause()}catch(e){} } }
         var v=players[i];
         if(!v){
@@ -1208,7 +1218,7 @@ window.__init3D=function(){
           v.setAttribute('playsinline',''); v.setAttribute('webkit-playsinline','');
           v.playsInline=true; v.controls=true; v.preload='metadata';
           if(POSTERS[i]) v.poster=POSTERS[i];
-          v.src=src;
+          v.src=VIDS[i];
           v.style.cssText='width:100%;display:block;background:#000;max-height:70vh;border-radius:18px';
           var card=cards[i];
           var pb=card.querySelector('.vgplay'); if(pb&&pb.parentNode)pb.parentNode.removeChild(pb);
@@ -1227,10 +1237,17 @@ window.__init3D=function(){
       }
       if('IntersectionObserver' in window){
         var io=new IntersectionObserver(function(es){
-          for(var k=0;k<es.length;k++){ if(es[k].isIntersecting){ io.disconnect(); load(); return } }
+          for(var k=0;k<es.length;k++){
+            if(es[k].isIntersecting){
+              io.disconnect();
+              var sc=document.createElement('script'); sc.src='posters.js'; sc.onload=paintPosters;
+              document.body.appendChild(sc);
+              return;
+            }
+          }
         },{rootMargin:'900px 0px'});
         io.observe($('vidSec')||grid);
-      } else { load() }
+      }
     })();
     if(IMG_HERO){var h=$('heroPhoto');if(h){h.style.backgroundImage='url("'+IMG_HERO+'")';h.classList.add('has');h.classList.remove('empty');h.textContent=''}}
     if(IMG_SLEEP){var s=$('sleepPhoto');if(s){s.style.backgroundImage='url("'+IMG_SLEEP+'")';s.classList.add('has');s.classList.remove('empty');s.textContent=''}}
