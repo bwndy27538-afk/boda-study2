@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>boda</title>
+<meta name="theme-color" content="#f6efe3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="raneem">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:title" content="boda">
+<meta property="og:description" content="حاجة معمولة بإيد واحدة… لواحدة بس">
+<meta property="og:image" content="https://lh3.googleusercontent.com/d/19bG2rvwak5KCFZITc737DyKbLIpxzAPi=w1200">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAzMiAzMic+PHRleHQgeT0nMjYnIGZvbnQtc2l6ZT0nMjYnPuKdpDwvdGV4dD48L3N2Zz4=">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Almarai:wght@300;400;700;800&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="k1.css">
+<link rel="stylesheet" href="k2.css">
+<link rel="stylesheet" href="k3.css">
+</head>
+<body class="locked">
+
+<!-- ===== loader: three paper sheets, no numbers ===== -->
+<div class="screen kload" id="sLoad">
+  <div class="kload-paper">
+    <div class="kload-sheet s1"><span>بسم الله</span><i></i></div>
+    <div class="kload-sheet s2"><span>ورقة… ورقة</span><i></i></div>
+    <div class="kload-sheet s3"><span>لسه شوية</span><i></i></div>
+  </div>
+  <div class="kload-foot">
+    <div class="kload-hair"><b id="loadHair"></b></div>
+    <button class="kload-skip" id="skipLoad">تخطّي</button>
+  </div>
+</div>
+
+<!-- ===== gate: full-bleed photo, inline line, wax seal ===== -->
+<div class="screen hide gone kgate" id="sGate">
+  <div class="kgate-photo" id="gatePhoto"></div>
+  <div class="kgate-veil"></div>
+  <div class="kgate-in">
+    <div class="kgate-k">قبل ما تلفّي في الحاجة دي</div>
+    <h2 class="kgate-h">اكتبي اليوم اللي<br>بدأنا فيه</h2>
+    <div class="kgate-field">
+      <input id="pw" type="password" inputmode="numeric" autocomplete="off" placeholder="— — / —">
+      <span class="kgate-line"></span>
+    </div>
+    <button class="kseal" id="go" aria-label="افتحي"><span class="kseal-in">الختم</span></button>
+    <div class="kgate-hint" id="hint">مكتوب عندك في التقويم… ٢٧ / ٧</div>
+  </div>
+</div>
+
+<div id="book">
+<div class="kwrap">
+
+<!-- ===== cover ===== -->
+<section class="kspread kcover" id="cover">
+  <canvas id="heartCanvas" class="kcover-cv"></canvas>
+  <div class="kcover-in">
+    <div class="kcover-k">هدية</div>
+    <h1 class="kcover-n">عبد الرحمن<i>&</i>رنيم</h1>
+    <div class="kcover-d">٢٧ / ٧ — من أول «إزيك» لحد دلوقتي</div>
+    <div class="kcover-strip" id="covStrip"></div>
+    <div class="kcover-cue">انزلي بالراحة… الصفحة طويلة</div>
+  </div>
+</section>
+
+<!-- ===== reel: photo story ===== -->
+<section class="kspread kbleed kreel" id="reel">
+  <div class="kreel-stage" id="reelStage"></div>
+  <div class="kreel-veil"></div>
+  <div class="kreel-ui">
+    <div class="kreel-top">
+      <span class="kreel-lab">صور من عندي</span>
+      <span class="kreel-dots" id="reelDots"></span>
+    </div>
+    <div class="kreel-cap" id="reelCap"></div>
+    <div class="kreel-tap"><i class="l"></i><i class="r"></i></div>
+  </div>
+</section>
+
+<!-- ===== letter ===== -->
+<section class="kspread" id="letter">
+  <header class="kch">
+    <span class="kch-n">٠١</span>
+    <h2>كلام مش بعرف أقوله</h2>
+    <p class="kch-s">كتبته على مهل، وبمسح وبكتب تاني</p>
+  </header>
+  <div class="kletter">
+    <p class="kdrop">رنيم… أنا لو قعدت أقولك إني بحبك، هخلص الكلام وأنا لسه ما قلتش حاجة. عشان كده عملت الصفحة دي، عشان الكلام اللي مش بيطلع وأنا بتكلم، بيطلع وأنا بكتب.</p>
+    <p>يوم ٢٧ / ٧ دخلت «غمزة شات» مش مستني حاجة. قعدت أتكلم مع واحدة مش عارفها، والكلام مشي لوحده، ولقيت الساعة بقت تلاتة وأنا لسه بحكي. قفلت الشات وأنا مش عارف أنام، ومش عارف أقول لنفسي إيه.</p>
+    <aside class="kmarg">أول حاجة كتبتها كانت «إزيك» ومسحتها تلات مرات.</aside>
+    <p>أنا مش من الناس اللي بتحب بسرعة، ولا بحب أقول كلام كبير. بس إنتي أول حد خلاني أكتب حاجة وأنا خايف أبعتها.</p>
+    <p>وأول مرة سمعت صوتك، قعدت أعيد المقطع وأنا بضحك لوحدي في الأوضة، ومحدش فاهم أنا بضحك على إيه. الضحكة بتاعتك بتيجي في نص الجملة وبتخربها، وأنا بحبها أكتر من الجملة.</p>
+    <aside class="kmarg">والقطة اللي في الصورة دي… خدت مكان أحلى صورة عندي.</aside>
+    <p>إحنا في مكانين مختلفين، وبينا بحر وصحرا وحدود وكلام ناس. وأنا مش هقولك إن ده سهل، ده صعب. بس أنا كل يوم بختارك من جديد، والاختيار كل يوم بيبقى أسهل من اللي قبله.</p>
+    <p>وفي حاجة فيكي أنا مش شايفها في حد: إنك بتسألي. بتسألي «كلت؟» قبل أي كلام، وبتفتكري حاجات صغيرة قلتهالي وأنا نفسي نسيتها. الحاجات دي هي اللي بتخليني مطمن، مش الكلام الكبير.</p>
+    <p>وأنا عندي عيوب. بسّكت في أيام، واتأخرت في الرد وأنا مش مركز، وإنتي استنيتي. أنا شايف ده ومش بنساه، وبحاول أكون أهدى وأقرب.</p>
+    <p>لما عرفت إنك بقالك ١٨ سنة، حسيت إني مش عايز أشتري حاجة وتتنسى. عايز أعمل حاجة بإيدي، أحط فيها كل اللي مش بقوله. الصفحة دي هي الحاجة دي.</p>
+    <div class="ksig">عبد الرحمن<small>٢٧ / ٧ — الساعة اللي بدأت فيها الحكاية</small></div>
+  </div>
+</section>
+
+<!-- ===== counter ===== -->
+<section class="kspread kink" id="count">
+  <header class="kch kch-light">
+    <span class="kch-n">٠٢</span>
+    <h2>العدّاد مش بيقف</h2>
+    <p class="kch-s">كل ثانية من ٢٧ / ٧ لحد دلوقتي</p>
+  </header>
+  <div class="kod">
+    <div class="kod-c"><b id="cDays">٠</b><span>يوم</span></div>
+    <div class="kod-c"><b id="cHours">٠</b><span>ساعة</span></div>
+    <div class="kod-c"><b id="cMins">٠</b><span>دقيقة</span></div>
+    <div class="kod-c"><b id="cSecs">٠</b><span>ثانية</span></div>
+  </div>
+</section>
+
+<!-- ===== filmstrip ===== -->
+<section class="kspread kfilmwrap" id="film">
+  <header class="kch">
+    <span class="kch-n">٠٣</span>
+    <h2>شريط صور</h2>
+    <p class="kch-s">اسحبي بإيدك… ودوسي على أي صورة تكبر</p>
+  </header>
+  <div class="kfilm" id="filmTrack"></div>
+</section>
+
+<!-- ===== cinema ===== -->
+<section class="kspread kcinemawrap" id="cinema">
+  <header class="kch">
+    <span class="kch-n">٠٤</span>
+    <h2>سينما صغيرة</h2>
+    <p class="kch-s">ستة مقاطع… اختاري واحد واقعدي</p>
+  </header>
+  <div class="kcin">
+    <div class="kcin-screen" id="cinScreen">
+      <div class="kcin-poster" id="cinPoster"></div>
+      <button class="kcin-play" id="cinPlay" aria-label="شغّلي"><i></i></button>
+      <div class="kcin-hint" id="cinHint">اختاري مقطع من تحت</div>
+    </div>
+    <div class="kcin-list" id="cinList"></div>
+  </div>
+</section>
+
+<!-- ===== timeline ===== -->
+<section class="kspread" id="tl">
+  <header class="kch">
+    <span class="kch-n">٠٥</span>
+    <h2>بالترتيب</h2>
+    <p class="kch-s">من أول كلمة لحد آخر حاجة كتبتها</p>
+  </header>
+  <div class="krail-list">
+    <div class="kli reveal"><span class="kd">٢٧ / ٧</span><div><b>أول «إزيك»</b><p>غمزة شات، وساعتين كلام، وأنا مش حاسس بالوقت.</p></div></div>
+    <div class="kli reveal"><span class="kd">بعدها</span><div><b>أول صوت</b><p>سمعتك، وقعدت أعيد المقطع وأنا بضحك لوحدي.</p></div></div>
+    <div class="kli reveal"><span class="kd">كل يوم</span><div><b>«كلت؟»</b><p>بقت أول كلمة في اليوم، قبل أي حاجة وقبل أي كلام.</p></div></div>
+    <div class="kli reveal"><span class="kd">أول خلاف</span><div><b>لما زعلنا</b><p>اتعلمت إن الزعل مش نهاية، وإن الاعتذار مش ضعف.</p></div></div>
+    <div class="kli reveal"><span class="kd">لما بعدنا</span><div><b>المسافة</b><p>مصر والسعودية، وحدود، وكلام ناس… وبرضو كملنا.</p></div></div>
+    <div class="kli reveal"><span class="kd">١٢ / ١٢</span><div><b>يومنا</b><p>اليوم اللي بقى بينا، واللي بدأت فيه الحكاية دي.</p></div></div>
+    <div class="kli reveal"><span class="kd">١٨ سنة</span><div><b>عيد ميلادك</b><p>الشمعة والبالونات ورقم ١٨… وكل سنة وإنتي أحلى.</p></div></div>
+    <div class="kli reveal"><span class="kd">الجاي</span><div><b>أول مرة أشوفك</b><p>المكان لسه فاضي… وأنا بجهزه في دماغي كل يوم.</p></div></div>
+  </div>
+</section>
+
+<!-- ===== 18 ===== -->
+<section class="kspread kbleed kbday" id="bday">
+  <header class="kch">
+    <span class="kch-n">٠٦</span>
+    <h2>١٨</h2>
+    <p class="kch-s">اليوم اللي كبرتي فيه، وأنا كنت بعيد</p>
+  </header>
+  <div class="kbday-wrap" id="bdayWrap"></div>
+  <p class="kunder">كنت عايز أكون هناك، أشيل الشمعة معاكي. الصفحة دي هي طريقتي إني أكون في اليوم ده، حتى لو متأخر.</p>
+</section>
+
+<!-- ===== sleep ===== -->
+<section class="kspread ksleep" id="sleep">
+  <div class="ksleep-photo"><div class="ph-back has" id="sleepBack"></div><div class="ph has" id="sleepPhoto"></div></div>
+  <div class="ksleep-in">
+    <span class="kch-n">٠٧</span>
+    <h2>وإنتي نايمة</h2>
+    <p>أحلى صورة عندي مش اللي إنتي واقفة فيها. أحلى صورة عندي هي دي: إنتي نايمة، والقطة جانبك، والدنيا كلها هادية.</p>
+    <p>بحس إن اللي بينام جانب قط بالشكل ده، ده حد قلبه نضيف. وده اللي أنا شايفه فيكي.</p>
+  </div>
+</section>
+
+<!-- ===== memory cards ===== -->
+<section class="kspread" id="mem">
+  <header class="kch">
+    <span class="kch-n">٠٨</span>
+    <h2>حاجات محفوظة</h2>
+    <p class="kch-s">دوسي على أي واحدة، وراها حاجة</p>
+  </header>
+  <div class="kmems" id="mems"></div>
+</section>
+
+<!-- ===== ring ===== -->
+<section class="kspread kink" id="ring">
+  <header class="kch kch-light">
+    <span class="kch-n">٠٩</span>
+    <h2>الحلقة</h2>
+    <p class="kch-s">لسه بدري… بس أنا بحلم</p>
+  </header>
+  <canvas id="ringCanvas" class="kring-cv"></canvas>
+  <p class="kring-line">مش بقولك دلوقتي «اتجوزيني». بقولك إني بحلم باليوم اللي أقولهالك فيه وأنا واقف قدامك، مش ورا شاشة.</p>
+</section>
+
+<!-- ===== hidden ===== -->
+<section class="kspread" id="hid">
+  <header class="kch">
+    <span class="kch-n">١٠</span>
+    <h2>حاجات عمري ما قولتها</h2>
+    <p class="kch-s">افتحي كل واحدة لوحدها… محدش شايف غيرك</p>
+  </header>
+  <div class="khid" id="hid2"></div>
+</section>
+
+<!-- ===== promises ===== -->
+<section class="kspread kprom" id="prom">
+  <header class="kch">
+    <span class="kch-n">١١</span>
+    <h2>وعود</h2>
+    <p class="kch-s">دوسي على كل وعد، عشان تاخدي حقك</p>
+  </header>
+  <div class="kproms" id="proms"></div>
+  <div class="kpnote" id="pnote">خدتي كل الوعود… وأنا هحاول أحققهم واحد واحد.</div>
+</section>
+
+<!-- ===== us ===== -->
+<section class="kspread" id="we">
+  <header class="kch">
+    <span class="kch-n">١٢</span>
+    <h2>إحنا</h2>
+    <p class="kch-s">المكان ده محجوز لصورنا مع بعض</p>
+  </header>
+  <div class="kwe">
+    <div class="kwe-slot"><span>صورتنا الأولى</span></div>
+    <div class="kwe-slot"><span>يوم ما نتقابل</span></div>
+    <div class="kwe-slot"><span>ضحكة وسط الكلام</span></div>
+    <div class="kwe-slot"><span>أي حاجة… المهم إحنا</span></div>
+  </div>
+</section>
+
+<!-- ===== scratch ===== -->
+<section class="kspread" id="scratch">
+  <header class="kch">
+    <span class="kch-n">١٣</span>
+    <h2>امسحي وشوفي</h2>
+    <p class="kch-s">تحت الفويل ده في حاجة… امسحيها بإيدك</p>
+  </header>
+  <div class="kscratch" id="scratchBox">
+    <div class="kscratch-under" id="scratchUnder"><div class="msg">لو وصلتي هنا، يبقى إنتي أقرب حد ليا في الدنيا. والورقة دي مش هتعرف تقول أكتر من كده.</div></div>
+    <canvas id="scratchCv"></canvas>
+    <div class="kscratch-hint">امسحي بالإصبع</div>
+  </div>
+</section>
+
+<!-- ===== quiz ===== -->
+<section class="kspread" id="quiz">
+  <header class="kch">
+    <span class="kch-n">١٤</span>
+    <h2>امتحان صغير</h2>
+    <p class="kch-s">أربع حاجات عنا. لو غلطتي أنا هفكرك</p>
+  </header>
+  <div class="kquiz" id="quizList"></div>
+</section>
+
+<!-- ===== typing ===== -->
+<section class="kspread kink" id="type">
+  <header class="kch kch-light">
+    <span class="kch-n">١٥</span>
+    <h2>كلام بيكتب نفسه</h2>
+    <p class="kch-s">سيبيه يكتب… كل حرف بيطلع لوحده</p>
+  </header>
+  <div class="ktypebox" id="typebox"></div>
+</section>
+
+<!-- ===== 3D: memory chest ===== -->
+<section class="kspread ktoy" id="box">
+  <header class="kch"><span class="kch-n">١٦</span><h2>صندوق الذكريات</h2><p class="kch-s">دوسي على الصندوق… كل دوسة بتفتح ذكرى</p></header>
+  <div class="kstage">
+    <canvas class="t3d" id="boxCanvas"></canvas>
+    <div class="membox" id="memBox"><div class="membox-body"></div><div class="membox-lid"></div><div class="membox-note">دوسي عليه</div></div>
+    <div class="kpanel" id="memBoxTxt">لسه مقفول… افتحيه.</div>
+  </div>
+</section>
+
+<!-- ===== 3D: promise jar ===== -->
+<section class="kspread ktoy" id="jar">
+  <header class="kch"><span class="kch-n">١٧</span><h2>برطمان الوعود</h2><p class="kch-s">كل ورقة جوّه فيها وعد… اسحبي واحدة</p></header>
+  <div class="kstage">
+    <canvas class="t3d" id="jarCanvas"></canvas>
+    <div class="jar" id="jar"><div class="jar-neck"></div><div class="jar-body"></div><div class="jar-paper" style="left:22px;top:52px;transform:rotate(-8deg)"></div><div class="jar-paper" style="left:64px;top:70px;transform:rotate(6deg)"></div><div class="jar-paper" style="left:40px;top:104px;transform:rotate(-3deg)"></div></div>
+    <button class="kbtn" id="jarBtn">اسحبي وعد</button>
+    <div class="kpanel" id="jarTxt">البرطمان مليان… لسه.</div>
+  </div>
+</section>
+
+<!-- ===== 3D: house ===== -->
+<section class="kspread ktoy" id="house">
+  <header class="kch"><span class="kch-n">١٨</span><h2>بيت صغير</h2><p class="kch-s">البيت ده لسه فاضي، ومستني حد يولّع نوره</p></header>
+  <div class="kstage">
+    <canvas class="t3d" id="houseCanvas"></canvas>
+    <div class="kpanel" id="houseTxt">لسه الضلمة… دوسي على الشباك.</div>
+  </div>
+</section>
+
+<!-- ===== 3D: bottle ===== -->
+<section class="kspread ktoy" id="bottle">
+  <header class="kch"><span class="kch-n">١٩</span><h2>رسالة في زجاجة</h2><p class="kch-s">كتبتها وسيبتها تمشي في البحر لحد ما توصلك</p></header>
+  <div class="kstage">
+    <canvas class="t3d" id="bottleCanvas"></canvas>
+    <div class="bottle" id="bottle"><div class="bottle-neck"></div><div class="bottle-cork"></div><div class="bottle-body"></div><div class="bottle-paper"></div></div>
+    <div class="kpanel" id="bottleTxt">دوسي على الزجاجة تقريها.</div>
+  </div>
+</section>
+
+<!-- ===== 3D: book ===== -->
+<section class="kspread ktoy" id="book">
+  <header class="kch"><span class="kch-n">٢٠</span><h2>دفتر أيامنا</h2><p class="kch-s">دوسي عليه تقلبي الصفحة</p></header>
+  <div class="kstage">
+    <canvas class="t3d" id="bookCanvas"></canvas>
+    <div class="kpanel" id="bookTxt">الصفحة الأولى… دوسي على الدفتر.</div>
+  </div>
+</section>
+
+<!-- ===== 3D: music box ===== -->
+<section class="kspread ktoy" id="music">
+  <header class="kch"><span class="kch-n">٢١</span><h2>علبة المزيكا</h2><p class="kch-s">دوسي عليها تفتح، والأغنية تكمّل</p></header>
+  <div class="kstage">
+    <canvas class="t3d" id="musicCanvas"></canvas>
+    <div class="kpanel" id="musicTxt">العلبة مقفولة… دوسي عليها.</div>
+  </div>
+</section>
+
+<!-- ===== 3D: globe ===== -->
+<section class="kspread ktoy ktoy-dark" id="globe">
+  <header class="kch kch-light"><span class="kch-n">٢٢</span><h2>كرة زجاجية</h2><p class="kch-s">دوسي عليها تتلخبط الدنيا… والقلب ثابت في نصها</p></header>
+  <div class="kstage">
+    <canvas class="t3d" id="globeCanvas"></canvas>
+    <div class="kpanel" id="globeTxt">دوسي على الكرة.</div>
+  </div>
+</section>
+
+<!-- ===== 3D: map ===== -->
+<section class="kspread ktoy ktoy-dark" id="map">
+  <header class="kch kch-light"><span class="kch-n">٢٣</span><h2>من هنا لهناك</h2><p class="kch-s">بيني وبينك بحر وصحرا… والقلب بيعرف الطريق</p></header>
+  <div class="kstage">
+    <div class="mapwrap" id="mapWrap">
+      <canvas class="t3d" id="mapCanvas"></canvas>
+      <div class="maplab maplab-eg">مصر</div>
+      <div class="maplab maplab-sa">السعودية</div>
+    </div>
+    <div class="kpanel" id="mapTxt">دوسي على الخريطة.</div>
+  </div>
+</section>
+
+<!-- ===== 3D: star ===== -->
+<section class="kspread ktoy ktoy-dark" id="star">
+  <header class="kch kch-light"><span class="kch-n">٢٤</span><h2>نجمة باسمك</h2><p class="kch-s">في السما نجوم كتير… دوسي على واحدة تبقى بتاعتك</p></header>
+  <div class="kstage">
+    <canvas class="t3d" id="starFieldCanvas"></canvas>
+    <div class="kpanel" id="starTxt">اختاري نجمة.</div>
+  </div>
+</section>
+
+<!-- ===== 3D: slot ===== -->
+<section class="kspread ktoy" id="slot">
+  <header class="kch"><span class="kch-n">٢٥</span><h2>ماكينة المجاملات</h2><p class="kch-s">كل مرة بتلفي فيها بتطلعلك حاجة تانية فيكي</p></header>
+  <div class="kstage">
+    <canvas class="t3d" id="slotCanvas"></canvas>
+    <button class="kbtn" id="slotBtn">لفيها</button>
+    <div class="kpanel" id="slotOut">دوسي «لفيها» وشوفي.</div>
+  </div>
+</section>
+
+<!-- ===== hear ===== -->
+<section class="kspread" id="hear">
+  <header class="kch"><span class="kch-n">٢٦</span><h2>كلمة ليكي</h2><p class="kch-s">كلام بقوله في سرّي… خدي واحدة كل مرة</p></header>
+  <div class="kstage">
+    <button class="kbtn" id="hearBtn">كلمة جديدة</button>
+    <div class="kpanel" id="hearOut">مستنية أول كلمة.</div>
+  </div>
+</section>
+
+<!-- ===== meter ===== -->
+<section class="kspread" id="meter">
+  <header class="kch"><span class="kch-n">٢٧</span><h2>حب-أوميتر</h2><p class="kch-s">اسحبي المؤشر لآخره… لو عرفتي توصلي لـ ١٠٠٪</p></header>
+  <div class="kstage">
+    <div class="kmeter">
+      <input type="range" id="meterRange" min="0" max="100" value="12">
+      <div class="kmeter-val" id="meterVal">١٢٪</div>
+    </div>
+    <div class="kpanel" id="meterTxt">المؤشر لسه في الأول… كمّلي.</div>
+  </div>
+</section>
+
+<!-- ===== sos ===== -->
+<section class="kspread ksos" id="sos">
+  <header class="kch"><span class="kch-n">٢٨</span><h2>لو زعلتي</h2><p class="kch-s">الزرار ده موجود على طول… دوسي عليه في أي وقت</p></header>
+  <div class="kstage">
+    <button class="ksosbtn" id="sosBtn"><span>لو زعلتي<br>دوسي هنا</span></button>
+    <div class="kpanel" id="sosTxt">أنا سايب الزرار ده ليكي ومستني.</div>
+  </div>
+</section>
+
+<!-- ===== firsts ===== -->
+<section class="kspread" id="first">
+  <header class="kch"><span class="kch-n">٢٩</span><h2>أول مرة</h2><p class="kch-s">دوسي على أي واحدة… وافتكري معايا</p></header>
+  <div class="kstage">
+    <div class="kfirsts" id="firsts"></div>
+    <div class="kpanel" id="firstTxt">اختاري واحدة.</div>
+  </div>
+</section>
+
+<!-- ===== guestbook ===== -->
+<section class="kspread" id="gb">
+  <header class="kch"><span class="kch-n">٣٠</span><h2>دفتر صغير</h2><p class="kch-s">اكتبي فيه أي حاجة… محفوظ على تليفونك</p></header>
+  <div class="kstage">
+    <div class="kgb">
+      <textarea id="gbIn" placeholder="اكتبي هنا…"></textarea>
+      <button class="kbtn" id="gbSave">سجّلي</button>
+      <div class="kgb-list" id="gbList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== countdown ===== -->
+<section class="kspread kcd" id="cd">
+  <header class="kch"><span class="kch-n">٣١</span><h2>فاضل قد إيه على ١٢ / ١٢</h2><p class="kch-s">اليوم اللي بقى لينا</p></header>
+  <div class="kcd-row">
+    <div class="kcd-c"><span class="kcd-n" id="cdD">٠</span><span class="kcd-l">يوم</span></div>
+    <div class="kcd-c"><span class="kcd-n" id="kcdH">٠</span><span class="kcd-l">ساعة</span></div>
+    <div class="kcd-c"><span class="kcd-n" id="kcdM">٠</span><span class="kcd-l">دقيقة</span></div>
+    <div class="kcd-c"><span class="kcd-n" id="kcdS">٠</span><span class="kcd-l">ثانية</span></div>
+  </div>
+  <div class="kpanel" id="kcdTxt"></div>
+</section>
+
+<!-- ===== last letter typed ===== -->
+<section class="kspread kink" id="last">
+  <header class="kch kch-light"><span class="kch-n">٣٢</span><h2>آخر حاجة كتبتها</h2><p class="kch-s">استنيها تكمل… على مهل</p></header>
+  <div class="kpanel klastpanel" id="lastTxt"></div>
+</section>
+
+<!-- ===== install ===== -->
+<section class="kspread" id="app">
+  <header class="kch"><span class="kch-n">٣٣</span><h2>خديها معاكي</h2><p class="kch-s">عشان تفتحيها من غير ما تدوري على اللينك</p></header>
+  <div class="kappbtns">
+    <a class="kappbtn andonly" id="apkBtn" href="#">نزّليها على الأندرويد</a>
+    <a class="kappbtn iosonly" id="iosHow" href="#">حطيها على الشاشة</a>
+    <a class="kappbtn otheronly" id="otherHow" href="#">حطيها على الشاشة</a>
+  </div>
+</section>
+
+<!-- ===== day counter ===== -->
+<section class="kspread kday" id="day">
+  <header class="kch"><span class="kch-n">٣٤</span><h2>عدد الأيام</h2><p class="kch-s">من أول «إزيك» لحد دلوقتي</p></header>
+  <div class="kday-num" id="dayNum">٠</div>
+  <div class="kday-sub" id="daySub">يوم وإحنا بنتكلم</div>
+</section>
+
+<!-- ===== bucket ===== -->
+<section class="kspread" id="bucket">
+  <header class="kch"><span class="kch-n">٣٥</span><h2>حاجات نفسي أعملها معاكي</h2><p class="kch-s">دوسي على اللي عملناه… الباقي هيتعمل</p></header>
+  <div class="kbucket" id="bucketList"></div>
+  <div class="kbnote" id="bucketNote">٠ من ٧</div>
+</section>
+
+<!-- ===== tape ===== -->
+<section class="kspread" id="tape">
+  <header class="kch"><span class="kch-n">٣٦</span><h2>شريط الذكريات</h2><p class="kch-s">دوسي على الشريط، وسيبيه يلف</p></header>
+  <div class="ktape" id="tape">
+    <div class="ktape-body">
+      <div class="kreel"><i></i></div>
+      <div class="ktape-win"></div>
+      <div class="kreel"><i></i></div>
+    </div>
+    <div class="ktape-lab">boda <span>♥</span> raneem</div>
+  </div>
+  <div class="kpanel" id="tapeTxt">الشريط واقف… دوسي عليه.</div>
+</section>
+
+<!-- ===== Q&A ===== -->
+<section class="kspread" id="qa">
+  <header class="kch"><span class="kch-n">٣٧</span><h2>حاجات كنت عايز أقولها</h2><p class="kch-s">كل سؤال… وإجابته اللي في دماغي من زمان</p></header>
+  <div class="kqa" id="qaList"></div>
+</section>
+
+<!-- ===== finale ===== -->
+<section class="kspread kfinale" id="finale">
+  <canvas id="starCanvas"></canvas>
+  <div class="kfin-in">
+    <div class="kfin-pre">آخر حاجة</div>
+    <h2>قبل ما تقفلي</h2>
+    <p>في حاجة واحدة مستنياكي في الآخر. دوسي بس.</p>
+    <button class="kfin-btn" id="revealBtn">دوسي هنا</button>
+    <div class="kfin-surprise" id="surprise"><div class="words">بحبك يا رنيم.<br>ومش هبطل أقولها.</div><div class="from">— عبد الرحمن</div></div>
+  </div>
+</section>
+
+<footer class="kfoot">
+  <span>اتعملت بإيد واحدة… عشان واحدة بس</span>
+  <b>٢٧ / ٧ → ∞</b>
+</footer>
+
+</div>
+</div>
+
+<!-- chapter rail -->
+<nav class="krail" id="krail" aria-hidden="true"></nav>
+
+<!-- mini player dock -->
+<div class="kdock" id="dock" aria-hidden="true">
+  <div class="kdock-disc" id="dockDisc"><i></i></div>
+  <div class="kdock-meta">
+    <b id="dockTitle">أغنيتنا</b>
+    <span id="dockSub">٢٧ / ٧</span>
+  </div>
+  <button class="kdock-btn" id="dockBtn" aria-label="تشغيل"><i></i></button>
+  <div class="kdock-bar" id="dockBar"><b id="dockFill"></b></div>
+</div>
+
+<!-- lightbox -->
+<div class="klbox" id="lbox" aria-hidden="true"><button class="klbox-x" id="lboxX">✕</button><div class="klbox-img" id="lboxImg"></div></div>
+
+<!-- install overlay -->
+<div id="iosOverlay" aria-hidden="true">
+  <div class="iobox">
+    <div class="iophoto" id="ioPhoto"></div>
+    <div class="iotxt">حطيها على شاشتك</div>
+    <div class="iosub">هتفتح على طول، من غير ما تدوري على اللينك</div>
+    <button id="ioDone">تمام</button>
+  </div>
+  <div class="iohand" aria-hidden="true">
+    <svg viewBox="0 0 64 64" width="54" height="54"><path d="M20 34V16a5 5 0 0 1 10 0v14" fill="#c0562f"/><path d="M30 30V13a5 5 0 0 1 10 0v17" fill="#c0562f"/><path d="M40 30V17a5 5 0 0 1 10 0v22c0 9-7 16-16 16h-6c-8 0-14-6-14-14V28a5 5 0 0 1 10 0v6" fill="#c0562f"/></svg>
+    <div class="ioarrow"></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../raneem/photos-manifest.js"></script>
+<script src="../leen/photos.js"></script>
+<script src="k1.js"></script>
+<script src="k2.js"></script>
+<script src="k3.js"></script>
+</body>
+</html>
