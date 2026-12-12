@@ -1794,14 +1794,14 @@ try{
     /* ---------- 3D notebook: flip a page, read a day ---------- */
     try{
     var bookApi=world('bookCanvas',3.0,function(sc,root,cam,env){
-      cam.position.set(0,2.32,1.62); cam.lookAt(0,-.03,0);
+      cam.position.set(0,2.16,1.38); cam.lookAt(0,-.03,0);
       var spreads=[
-        {t:'٢٧ / ٧',b:'أول يوم اتكلمنا. غمزة شات، ومكنتش أعرف إن اليوم ده هيقسّم حياتي نصين.'},
-        {t:'١٢ / ١٢',b:'اليوم اللي بقى تاريخنا. مش محتاج أفتكره، هو ثابت جوّايا.'},
-        {t:'صوتك',b:'أول مرة سمعت صوتك، قعدت أفكر إزاي حاجة حلوة كده تطلع من تليفون.'},
+        {t:'٢٧ / ٧',b:'أول يوم اتكلمنا. غمزة شات، ومن يومها حياتي اتقسمت نصين.'},
+        {t:'١٢ / ١٢',b:'اليوم اللي بقى تاريخنا. مش محتاج أفتكره، هو جوّايا.'},
+        {t:'صوتك',b:'أول مرة سمعت صوتك، قعدت أفكر إزاي حلاوة زي دي تطلع من تليفون.'},
         {t:'ضحكتك',b:'ضحكتك بتظبّط يومي، حتى لو اليوم كله كان تعبان.'},
-        {t:'المسافة',b:'بيني وبينك بحر وصحرا، وأنا بحسبها بالساعات لحد ما أشوفك.'},
-        {t:'وعد',b:'الدفتر ده مش هيكمل لوحده. كل صفحة جاية هتتكتب معاكي.'}
+        {t:'المسافة',b:'بيني وبينك بحر وصحرا، وأنا بحسبها بالساعات.'},
+        {t:'وعد',b:'الدفتر مش هيكمل لوحده. كل صفحة جاية هتتكتب معاكي.'}
       ];
       var coverMat=new T.MeshStandardMaterial({color:0x3a1019,roughness:.72,metalness:.1,envMap:env,envMapIntensity:.3});
       var shc=document.createElement('canvas'); shc.width=shc.height=128;
@@ -1833,12 +1833,12 @@ try{
         x.strokeStyle='rgba(138,90,43,.45)'; x.lineWidth=1.5;
         x.beginPath(); x.moveTo(108,160); x.lineTo(cv.width-108,160); x.stroke();
         x.fillStyle='#2c2118';
-        x.font='44px "Aref Ruqaa", serif';
-        var words=sp.b.split(' '), line='', y=248;
+        x.font='56px "Aref Ruqaa", serif';
+        var words=sp.b.split(' '), line='', y=252;
         for(var i=0;i<words.length;i++){
           var test=line?line+' '+words[i]:words[i];
-          if(x.measureText(test).width>cv.width-104 && line){
-            x.fillText(line,cv.width/2,y); y+=68; line=words[i];
+          if(x.measureText(test).width>cv.width-92 && line){
+            x.fillText(line,cv.width/2,y); y+=78; line=words[i];
           } else line=test;
         }
         if(line) x.fillText(line,cv.width/2,y);
