@@ -381,6 +381,7 @@ body.vovlock{overflow:hidden}
 #hero h1,#hero .kicker,#hero .date,#hero .hint{text-shadow:0 3px 26px rgba(0,0,0,.8),0 1px 3px rgba(0,0,0,.9)}
 #hero .overlay{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,.42),rgba(0,0,0,.12) 60%,transparent 78%)}
 .photoframe{max-height:52vh}
+.photoframe.wide{max-width:min(430px,100%)}
 
 /* ---- standalone / safe areas ---- */
 body{padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -492,7 +493,7 @@ body.otheros .otheronly{display:block}
         <div class="kicker">٢٧ / ٧ — أول يوم</div>
         <h1>عبد الرحمن <span class="amp">&</span> رنيم</h1>
         <div class="date">حاجة عملتها بإيدي، عشان إنتي تستاهلي حاجة مش زي أي حاجة</div>
-        <div class="photoframe"><div class="ph-back" id="heroBack"></div><div class="ph empty" id="heroPhoto">مكان صورتك… هتحطها هنا</div><div class="cap">إنتي</div></div>
+        <div class="photoframe"><div class="ph-back has" id="heroBack" style="background-image:url('https://lh3.googleusercontent.com/d/19bG2rvwak5KCFZITc737DyKbLIpxzAPi=w1200')"></div><div class="ph has contain" id="heroPhoto" style="background-image:url('https://lh3.googleusercontent.com/d/19bG2rvwak5KCFZITc737DyKbLIpxzAPi=w1200')"></div><div class="cap">إنتي</div></div>
         <div class="hint">انزلي… في حاجات كتير مستنياكي ↓</div>
       </div>
     </section>
@@ -590,7 +591,7 @@ body.otheros .otheronly{display:block}
       <h2 class="sec">وإنتي نايمة</h2>
       <div class="rule"></div>
       <p class="under reveal">الصورة دي هي أحب صورة عندي. إنتي نايمة والقط جانبك، وكل حاجة هادية. الناس بتحط أحلى صورة ليها، وأنا أحلى صورة عندي هي اللي إنتي مش واخدة بالك فيها.</p>
-      <div class="photoframe"><div class="ph empty" id="sleepPhoto">صورتك مع القط لسه في السكة…<br>أول ما توصلك تتحط هنا على طول</div><div class="cap">أهدى صورة في الدنيا</div></div>
+      <div class="photoframe wide"><div class="ph-back has" id="sleepBack" style="background-image:url('https://lh3.googleusercontent.com/d/10GgROUET_-uFc0YtRfyqGbBZOTrRcu65=w1200')"></div><div class="ph has contain" id="sleepPhoto" style="background-image:url('https://lh3.googleusercontent.com/d/10GgROUET_-uFc0YtRfyqGbBZOTrRcu65=w1200')"></div><div class="cap">أهدى صورة في الدنيا</div></div>
       <p class="under reveal" style="margin-top:18px">بحس إن اللي بيقدر ينام جانب القط بالشكل ده، ده حد قلبه نضيف. وده اللي أنا شايفه فيكي.</p>
     </section>
 
@@ -1259,7 +1260,10 @@ window.__init3D=function(){
     var heroSrc=HERO_FIX||IMG_HERO;
     if(heroSrc){var h=$('heroPhoto');if(h){h.style.backgroundImage='url("'+heroSrc+'")';h.classList.add('has');h.classList.add('contain');h.classList.remove('empty');h.textContent='';
       var hb=$('heroBack'); if(hb){ hb.style.backgroundImage='url("'+heroSrc+'")'; hb.classList.add('has') } }}
-    if(IMG_SLEEP){var s=$('sleepPhoto');if(s){s.style.backgroundImage='url("'+IMG_SLEEP+'")';s.classList.add('has');s.classList.remove('empty');s.textContent=''}}
+    var SLEEP_FIX='https://lh3.googleusercontent.com/d/10GgROUET_-uFc0YtRfyqGbBZOTrRcu65=w1200';
+    var sleepSrc=SLEEP_FIX||IMG_SLEEP;
+    if(sleepSrc){var sp=$('sleepPhoto');if(sp){sp.style.backgroundImage='url("'+sleepSrc+'")';sp.classList.add('has');sp.classList.add('contain');sp.classList.remove('empty');sp.textContent='';
+      var sb=$('sleepBack'); if(sb){ sb.style.backgroundImage='url("'+sleepSrc+'")'; sb.classList.add('has') } }}
     if(IMG_BDAY.length){var bw=$('bdayWrap');if(bw){
       bw.innerHTML='';
       IMG_BDAY.forEach(function(u,i){
