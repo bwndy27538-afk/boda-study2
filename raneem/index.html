@@ -935,8 +935,8 @@ window.__init3D=function(){
         if(IMG_GAL.length)v.poster=IMG_GAL[i%IMG_GAL.length];
         card.appendChild(v);
         var tag=document.createElement('div'); tag.className='vt'; tag.textContent='فيديو '+ar2(i+1); card.appendChild(tag);
-        var swapped=false, loading=false, objUrl=null, directTried=false;
         var src='https://drive.usercontent.google.com/download?id='+id+'&export=view';
+        var started=false, swapped=false, objUrl=null, blobSettled=false, errSeen=false;
         function toFrame(){
           if(swapped)return; swapped=true;
           if(objUrl){try{URL.revokeObjectURL(objUrl)}catch(e){} objUrl=null}
@@ -948,36 +948,38 @@ window.__init3D=function(){
           card.appendChild(f);
           var t2=document.createElement('div'); t2.className='vt'; t2.textContent='فيديو '+ar2(i+1); card.appendChild(t2);
         }
-        function direct(){
-          if(swapped||objUrl||directTried)return; directTried=true;
+        function start(){
+          if(started||swapped)return; started=true;
+          /* 1. try the host's own URL straight into the media element */
           v.preload='metadata'; v.src=src; try{v.load()}catch(e){}
-          setTimeout(function(){ if(!swapped&&v.readyState===0)toFrame() },3200);
-        }
-        function loadBlob(){
-          if(loading||swapped||objUrl||directTried)return; loading=true;
-          var done=false;
-          var to=setTimeout(function(){ if(done)return; done=true; loading=false; direct() },9000);
+          /* 2. in parallel, try to pull the bytes and play them from a blob: URL */
           fetch(src,{mode:'cors',credentials:'omit'}).then(function(r){
             if(!r.ok)throw new Error('http '+r.status);
             return r.blob();
           }).then(function(b){
-            if(done)return; done=true; clearTimeout(to); loading=false;
+            if(swapped)return; blobSettled=true;
             if(!b||!b.size||b.size<2048)throw new Error('empty');
             if(String(b.type||'').indexOf('text/html')===0)throw new Error('html');
             objUrl=URL.createObjectURL(b); blobs.push(objUrl);
             v.preload='metadata'; v.src=objUrl; try{v.load()}catch(e){}
-          }).catch(function(){ if(done)return; done=true; clearTimeout(to); loading=false; direct() });
+          }).catch(function(){
+            blobSettled=true;
+            if(errSeen&&!objUrl&&!swapped)toFrame();
+          });
+          /* 3. last resort: Drive's own player */
+          setTimeout(function(){ if(!swapped&&!objUrl&&v.readyState===0)toFrame() },7000);
         }
         v.addEventListener('error',function(){
-          if(objUrl){ objUrl=null; directTried=false; direct(); return }
-          toFrame();
+          errSeen=true;
+          if(objUrl){ objUrl=null; if(blobSettled)toFrame(); return }
+          if(blobSettled)toFrame();
         });
         if('IntersectionObserver' in window){
           var io=new IntersectionObserver(function(es){
-            for(var k=0;k<es.length;k++){ if(es[k].isIntersecting){ io.disconnect(); loadBlob(); return } }
+            for(var k=0;k<es.length;k++){ if(es[k].isIntersecting){ io.disconnect(); start(); return } }
           },{rootMargin:'700px 0px'});
           io.observe(card);
-        } else { loadBlob() }
+        } else { start() }
         v.addEventListener('play',function(){
           try{SONG.pause()}catch(e){}
           var vs=document.querySelectorAll('#vids video');
