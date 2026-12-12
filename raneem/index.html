@@ -291,13 +291,33 @@ footer{text-align:center;font-size:10px;letter-spacing:.3em;color:rgba(189,169,1
   display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;font-size:11.5px;
   color:rgba(255,220,228,.45);background:rgba(255,255,255,.015);background-size:cover;background-position:center}
 .wegrid .slot.has{border-style:solid;border-color:rgba(255,120,150,.3)}
-.vids{display:grid;gap:16px;margin-top:22px}
-.vcard{position:relative;border-radius:20px;overflow:hidden;border:1px solid rgba(255,120,150,.24);
-  background:#0b0608;box-shadow:0 22px 50px -26px rgba(0,0,0,.95)}
-.vcard video{width:100%;display:block;max-height:66vh;background:#000}
-.vcard .vt{position:absolute;top:10px;right:12px;font-size:10.5px;letter-spacing:.28em;color:rgba(255,220,228,.75);
-  background:rgba(10,5,8,.55);border:1px solid rgba(255,180,200,.2);border-radius:999px;padding:3px 9px;pointer-events:none}
-.vnote{font-size:11.5px;color:rgba(255,220,228,.5);text-align:center;margin-top:10px}
+.vgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:22px}
+@media(min-width:560px){.vgrid{grid-template-columns:repeat(3,1fr)}}
+.vgcard{position:relative;aspect-ratio:3/4;border-radius:18px;overflow:hidden;border:1px solid rgba(232,182,76,.26);
+  background:#0a1f2b center/cover no-repeat;box-shadow:0 20px 44px -26px rgba(0,0,0,.95);cursor:pointer;
+  -webkit-tap-highlight-color:transparent}
+.vgcard::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,18,27,.05) 34%,rgba(6,18,27,.9))}
+.vgplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;
+  background:rgba(232,182,76,.94);color:#06121b;display:flex;align-items:center;justify-content:center;
+  font-size:18px;z-index:2;box-shadow:0 12px 28px -8px rgba(0,0,0,.85);padding-left:4px}
+.vgcap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:12px 13px;font-family:'Aref Ruqaa',serif;
+  font-size:14px;color:var(--ink);text-align:center}
+.vgnum{position:absolute;top:10px;right:11px;z-index:2;font-size:10px;letter-spacing:.28em;color:rgba(247,242,232,.72)}
+.vnote{font-size:11.5px;color:rgba(247,242,232,.5);text-align:center;margin-top:12px}
+.vov{position:fixed;inset:0;z-index:9998;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(120% 90% at 50% 40%,#0a1f2b,#040d14);opacity:0;visibility:hidden;
+  transition:opacity .3s ease;overflow:hidden}
+.vov.on{opacity:1;visibility:visible}
+.vov-bg{position:absolute;inset:-8%;background:center/cover no-repeat;filter:blur(28px) brightness(.3);transform:scale(1.08)}
+.vov-in{position:relative;width:min(94vw,980px);aspect-ratio:16/9;background:#000;border-radius:16px;overflow:hidden;
+  box-shadow:0 40px 90px -30px rgba(0,0,0,.92);border:1px solid rgba(232,182,76,.22)}
+.vov-in iframe{width:100%;height:100%;border:0;display:block}
+.vov-x{position:absolute;top:calc(14px + env(safe-area-inset-top));left:14px;z-index:3;width:44px;height:44px;
+  border-radius:50%;background:rgba(247,242,232,.1);border:1px solid rgba(247,242,232,.32);color:var(--ink);
+  font-size:19px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.vov-cap{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;
+  font-family:'Aref Ruqaa',serif;font-size:15px;color:rgba(247,242,232,.9);z-index:3}
+body.vovlock{overflow:hidden}
 .no3d canvas{display:none}
 .no3d #gallery::after{content:'الصور بتظهر على الأجهزة اللي بتدعم 3D';display:block;text-align:center;font-size:12px;color:rgba(255,220,228,.5);padding:30px 0}
 #hero h1,#hero .kicker,#hero .date,#hero .hint{text-shadow:0 3px 26px rgba(0,0,0,.8),0 1px 3px rgba(0,0,0,.9)}
@@ -494,8 +514,8 @@ body.otheros .otheronly{display:block}
       <h2 class="sec">فيديوهاتك</h2>
       <div class="rule"></div>
       <p class="under reveal">الفيديوهات دي بحطها هنا عشان أقدر أشوفك وأسمعك في أي وقت. أول ما تشغلي واحد، الموسيقى بتسكت لوحدها… وبترجع أول ما تقفليه.</p>
-      <div class="vids" id="vids"></div>
-      <div class="vnote">دوسي على الفيديو يشغل، ودوسي تاني يقف</div>
+      <div class="vgrid" id="vgrid"></div>
+      <div class="vnote">دوسي على أي فيديو… هيتفتح على الشاشة كلها، والموسيقى بتسكت لوحدها</div>
     </section>
 
     <section id="bdaySec">
@@ -635,6 +655,12 @@ body.otheros .otheronly{display:block}
     <svg viewBox="0 0 64 64" width="54" height="54"><path d="M20 34V16a5 5 0 0 1 10 0v14" fill="#ffd98a"/><path d="M30 30V13a5 5 0 0 1 10 0v17" fill="#ffd98a"/><path d="M40 30V17a5 5 0 0 1 10 0v22c0 9-7 16-16 16h-6c-8 0-14-6-14-14V28a5 5 0 0 1 10 0v6" fill="#ffd98a"/></svg>
     <div class="ioarrow"></div>
   </div>
+</div>
+<div class="vov" id="vov" aria-hidden="true">
+  <div class="vov-bg" id="vovBg"></div>
+  <button class="vov-x" id="vovX" aria-label="قفلي">✕</button>
+  <div class="vov-in" id="vovIn"></div>
+  <div class="vov-cap" id="vovCap"></div>
 </div>
 <button id="mute" aria-label="الصوت">🔊</button>
 
@@ -914,81 +940,57 @@ window.__init3D=function(){
   function visible(el){var b=el.getBoundingClientRect();return b.bottom>-80&&b.top<window.innerHeight+80}
 
   function fillPhotos(){
-    /* videos: native playback when the host allows it, Drive player as the fallback */
+    /* videos: poster gallery, Drive's player opens in our own full-screen overlay */
     (function(){
-      var vids=$('vids'); if(!vids)return;
+      var grid=$('vgrid'); if(!grid)return;
       var raw=(M&&M.videos)?M.videos:[];
       if(!raw.length){var sec=$('vidSec'); if(sec)sec.style.display='none'; return}
       var ids=raw.map(function(x){
         if(typeof x!=='string')return '';
         var m=x.match(/[-_A-Za-z0-9]{25,}/); return m?m[0]:x;
       });
-      var blobs=[];
-      function anyPlaying(){var vs=document.querySelectorAll('#vids video');for(var k=0;k<vs.length;k++){if(!vs[k].paused&&!vs[k].ended)return true}return false}
-      function resumeSong(){ if(!muted) playSong() }
-      window.addEventListener('pagehide',function(){ for(var k=0;k<blobs.length;k++){try{URL.revokeObjectURL(blobs[k])}catch(e){}} });
+      var POSTERS=['1T-cBUV4gyEBODjHiTpTCpdIOeeE9xJJ5','1FdNwIDCh9Kkfb6rZje5Trq09xbdL6bbw','13OldjCioWPPVVoAmwQpwYjI4jR-QVstw','1kl-Oe9zp4_DD7sUAXcnbE_Ourwr1JDUe','1h3QXIybJ7iY2XN4RjRXZVllEYmuBWrNb','1neoN0JJeuHxBRGYlQmfVTXGTn714BWtr'];
+      var CAPS=['أول فيديو ليكي عندي','الضحكة دي','صوتك','لحظة حلوة','من غير ما تعرفي','بحب أشوفك'];
+      function poster(i){ return POSTERS[i] ? ('https://lh3.googleusercontent.com/d/'+POSTERS[i]+'=w800') : (IMG_GAL[i%IMG_GAL.length]||'') }
+      var ov=$('vov'), ovIn=$('vovIn'), ovBg=$('vovBg'), ovCap=$('vovCap');
+      var ovOpen=false, pushed=false;
+      function openOv(i){
+        if(ovOpen)return;
+        ovOpen=true;
+        ovBg.style.backgroundImage='url("'+poster(i)+'")';
+        ovCap.textContent=CAPS[i]||'';
+        ovIn.innerHTML='';
+        var f=document.createElement('iframe');
+        f.src='https://drive.google.com/file/d/'+ids[i]+'/preview';
+        f.setAttribute('allow','autoplay; fullscreen'); f.setAttribute('allowfullscreen','');
+        ovIn.appendChild(f);
+        ov.classList.add('on'); ov.setAttribute('aria-hidden','false');
+        document.body.classList.add('vovlock');
+        try{SONG.pause()}catch(e){}
+        if(!pushed){ try{history.pushState({vov:1},''); pushed=true}catch(e){} }
+      }
+      function closeOv(fromPop){
+        if(!ovOpen)return;
+        ovOpen=false;
+        ov.classList.remove('on'); ov.setAttribute('aria-hidden','true');
+        document.body.classList.remove('vovlock');
+        setTimeout(function(){ if(!ovOpen)ovIn.innerHTML='' },320);
+        if(!muted) playSong();
+        if(!fromPop&&pushed){ pushed=false; try{history.back()}catch(e){} }
+        else if(fromPop){ pushed=false }
+      }
+      window.addEventListener('popstate',function(){ if(ovOpen)closeOv(true) });
+      document.addEventListener('keydown',function(e){ if((e.key==='Escape'||e.keyCode===27)&&ovOpen)closeOv(false) });
+      var xb=$('vovX'); if(xb)xb.addEventListener('click',function(){ closeOv(false) });
+      ov.addEventListener('click',function(e){ if(e.target===ov||e.target===ovBg)closeOv(false) });
       ids.forEach(function(id,i){
-        var card=document.createElement('div'); card.className='vcard';
-        var v=document.createElement('video');
-        v.setAttribute('playsinline',''); v.setAttribute('webkit-playsinline','');
-        v.playsInline=true; v.controls=true; v.preload='none';
-        if(IMG_GAL.length)v.poster=IMG_GAL[i%IMG_GAL.length];
-        card.appendChild(v);
-        var tag=document.createElement('div'); tag.className='vt'; tag.textContent='فيديو '+ar2(i+1); card.appendChild(tag);
-        var src='https://drive.usercontent.google.com/download?id='+id+'&export=view';
-        var started=false, swapped=false, objUrl=null, blobSettled=false, errSeen=false;
-        function toFrame(){
-          if(swapped)return; swapped=true;
-          if(objUrl){try{URL.revokeObjectURL(objUrl)}catch(e){} objUrl=null}
-          card.innerHTML='';
-          var f=document.createElement('iframe');
-          f.src='https://drive.google.com/file/d/'+id+'/preview';
-          f.setAttribute('allow','autoplay; fullscreen'); f.setAttribute('allowfullscreen','');
-          f.className='vframe';
-          card.appendChild(f);
-          var t2=document.createElement('div'); t2.className='vt'; t2.textContent='فيديو '+ar2(i+1); card.appendChild(t2);
-        }
-        function start(){
-          if(started||swapped)return; started=true;
-          /* 1. try the host's own URL straight into the media element */
-          v.preload='metadata'; v.src=src; try{v.load()}catch(e){}
-          /* 2. in parallel, try to pull the bytes and play them from a blob: URL */
-          fetch(src,{mode:'cors',credentials:'omit'}).then(function(r){
-            if(!r.ok)throw new Error('http '+r.status);
-            return r.blob();
-          }).then(function(b){
-            if(swapped)return; blobSettled=true;
-            if(!b||!b.size||b.size<2048)throw new Error('empty');
-            if(String(b.type||'').indexOf('text/html')===0)throw new Error('html');
-            objUrl=URL.createObjectURL(b); blobs.push(objUrl);
-            v.preload='metadata'; v.src=objUrl; try{v.load()}catch(e){}
-          }).catch(function(){
-            blobSettled=true;
-            if(errSeen&&!objUrl&&!swapped)toFrame();
-          });
-          /* 3. last resort: Drive's own player */
-          setTimeout(function(){ if(!swapped&&!objUrl&&v.readyState===0)toFrame() },7000);
-        }
-        v.addEventListener('error',function(){
-          errSeen=true;
-          if(objUrl){ objUrl=null; if(blobSettled)toFrame(); return }
-          if(blobSettled)toFrame();
-        });
-        if('IntersectionObserver' in window){
-          var io=new IntersectionObserver(function(es){
-            for(var k=0;k<es.length;k++){ if(es[k].isIntersecting){ io.disconnect(); start(); return } }
-          },{rootMargin:'700px 0px'});
-          io.observe(card);
-        } else { start() }
-        v.addEventListener('play',function(){
-          try{SONG.pause()}catch(e){}
-          var vs=document.querySelectorAll('#vids video');
-          for(var k=0;k<vs.length;k++){if(vs[k]!==v&&!vs[k].paused){try{vs[k].pause()}catch(e){}}}
-        });
-        v.addEventListener('pause',function(){ if(!anyPlaying()) resumeSong() });
-        v.addEventListener('ended',function(){ if(!anyPlaying()) resumeSong() });
-        card.addEventListener('click',function(){ try{SONG.pause()}catch(e){} },true);
-        vids.appendChild(card);
+        var c=document.createElement('div'); c.className='vgcard';
+        c.style.backgroundImage='url("'+poster(i)+'")';
+        var num=document.createElement('div'); num.className='vgnum'; num.textContent='فيديو '+ar2(i+1); c.appendChild(num);
+        var pb=document.createElement('div'); pb.className='vgplay'; pb.textContent='▶'; c.appendChild(pb);
+        var cap=document.createElement('div'); cap.className='vgcap'; cap.textContent=CAPS[i]||('فيديو '+ar2(i+1)); c.appendChild(cap);
+        c.addEventListener('click',function(){ openOv(i) });
+        grid.appendChild(c);
       });
     })();
     if(IMG_HERO){var h=$('heroPhoto');if(h){h.style.backgroundImage='url("'+IMG_HERO+'")';h.classList.add('has');h.classList.remove('empty');h.textContent=''}}
