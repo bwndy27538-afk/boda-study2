@@ -1897,23 +1897,27 @@ try{
     /* ---------- 3D music box: lid opens, disc spins, notes rise ---------- */
     try{
     var musicApi=world('musicCanvas',3.1,function(sc,root,cam,env){
-      cam.position.set(0,1.62,1.98); cam.lookAt(0,-.05,0);
+      cam.position.set(0,1.22,2.02); cam.lookAt(0,.02,0);
       var shc2=document.createElement('canvas'); shc2.width=shc2.height=128;
       var sxx=shc2.getContext('2d'), sgg=sxx.createRadialGradient(64,64,4,64,64,64);
       sgg.addColorStop(0,'rgba(0,0,0,.55)'); sgg.addColorStop(.62,'rgba(0,0,0,.24)'); sgg.addColorStop(1,'rgba(0,0,0,0)');
       sxx.fillStyle=sgg; sxx.fillRect(0,0,128,128);
       var shq=new T.Mesh(new T.PlaneGeometry(2.3,1.9),new T.MeshBasicMaterial({map:new T.CanvasTexture(shc2),transparent:true,depthWrite:false}));
       shq.rotation.x=-Math.PI/2; shq.position.y=-.335; root.add(shq);
-      var brass=goldMat(env,{color:0xd8a942,roughness:.2,envMapIntensity:1.35,emissiveIntensity:.3});
+      var brass=goldMat(env,{color:0xd9a83f,roughness:.17,metalness:1,envMapIntensity:1.7,emissive:0x000000,emissiveIntensity:0});
       var body=new T.Mesh(bevelled(1.36,.44,.94,.06),brass);
       body.position.y=-.1; body.castShadow=true; body.receiveShadow=true; root.add(body);
       var velvet=new T.Mesh(new T.BoxGeometry(1.2,.02,.78),new T.MeshStandardMaterial({color:0x2a0710,roughness:.95,metalness:0}));
       velvet.position.y=.115; velvet.receiveShadow=true; root.add(velvet);
-      var disc=new T.Mesh(new T.CylinderGeometry(.34,.34,.035,44),goldMat(env,{color:0xe8c05c,roughness:.12,envMapIntensity:1.5}));
-      disc.position.set(0,.15,.02); disc.castShadow=true; root.add(disc);
+      var disc=new T.Mesh(new T.CylinderGeometry(.34,.34,.07,44),new T.MeshStandardMaterial({color:0x1c1512,roughness:.42,metalness:.55,envMap:env,envMapIntensity:.9}));
+      disc.position.set(0,.17,.02); disc.castShadow=true; root.add(disc);
+      var rim2=new T.Mesh(new T.TorusGeometry(.34,.014,10,48),goldMat(env,{color:0xf0c96a,roughness:.14,envMapIntensity:1.8}));
+      rim2.rotation.x=Math.PI/2; rim2.position.set(0,.205,.02); root.add(rim2);
+      var label=new T.Mesh(new T.CylinderGeometry(.1,.1,.072,32),goldMat(env,{color:0xe8c05c,roughness:.2}));
+      label.position.set(0,.171,.02); root.add(label);
       for(var i=0;i<3;i++){
-        var ring=new T.Mesh(new T.TorusGeometry(.12+i*.09,.006,8,40),goldMat(env,{roughness:.5,emissiveIntensity:.2}));
-        ring.rotation.x=Math.PI/2; ring.position.set(0,.171,.02); root.add(ring);
+        var ring=new T.Mesh(new T.TorusGeometry(.16+i*.06,.0045,8,44),goldMat(env,{color:0xf0c96a,roughness:.22,envMapIntensity:1.6}));
+        ring.rotation.x=Math.PI/2; ring.position.set(0,.206,.02); root.add(ring);
       }
       var pin=new T.Mesh(new T.CylinderGeometry(.035,.035,.3,16),brass);
       pin.position.set(0,.3,.02); root.add(pin);
