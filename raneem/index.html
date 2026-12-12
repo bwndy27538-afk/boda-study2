@@ -951,12 +951,12 @@ window.__init3D=function(){
         function direct(){
           if(swapped||objUrl||directTried)return; directTried=true;
           v.preload='metadata'; v.src=src; try{v.load()}catch(e){}
-          setTimeout(function(){ if(!swapped&&v.readyState===0)toFrame() },9000);
+          setTimeout(function(){ if(!swapped&&v.readyState===0)toFrame() },3200);
         }
         function loadBlob(){
           if(loading||swapped||objUrl||directTried)return; loading=true;
           var done=false;
-          var to=setTimeout(function(){ if(done)return; done=true; loading=false; direct() },30000);
+          var to=setTimeout(function(){ if(done)return; done=true; loading=false; direct() },9000);
           fetch(src,{mode:'cors',credentials:'omit'}).then(function(r){
             if(!r.ok)throw new Error('http '+r.status);
             return r.blob();
