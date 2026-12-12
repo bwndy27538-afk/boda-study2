@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>رنيم</title>
+<meta name="theme-color" content="#0b0806">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="رنيم">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:title" content="رنيم">
+<meta property="og:description" content="فيلم قصير… لشخص واحد بس">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAzMiAzMic+PGNpcmNsZSBjeD0nMTYnIGN5PScxNicgcj0nMTInIGZpbGw9J25vbmUnIHN0cm9rZT0nI2M3OWE0YScgc3Ryb2tlLXdpZHRoPScyJy8+PC9zdmc+">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Almarai:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="f1.css?v=1">
+<link rel="stylesheet" href="f2.css?v=1">
+<link rel="stylesheet" href="f3.css?v=1">
+</head>
+<body class="locked">
+
+<!-- ===== loader: film leader ===== -->
+<div class="screen" id="sLoad">
+  <div class="ldr">
+    <div class="ldr-reel"><i></i><i></i><i></i><i></i><b></b></div>
+    <div class="ldr-t">بيتحمّل…</div>
+    <div class="ldr-line"><span id="ldrFill"></span></div>
+  </div>
+  <button class="ldr-skip" id="skipLoad">تخطّي</button>
+</div>
+
+<!-- ===== gate ===== -->
+<div class="screen gone" id="sGate">
+  <div class="gt-lamp"></div>
+  <div class="gt-in">
+    <div class="gt-k">الفيلم ده مقفول</div>
+    <div class="gt-h">اكتبي اليوم<br>اللي بدأنا فيه</div>
+    <div class="gt-field">
+      <input id="pw" type="password" inputmode="numeric" autocomplete="off" placeholder="— — / —">
+      <i class="gt-line"></i>
+    </div>
+    <button class="gt-go" id="go"><span>افتحي الفيلم</span></button>
+    <div class="gt-hint" id="hint">مكتوب عندك في التقويم</div>
+  </div>
+</div>
+
+<!-- ===== the film ===== -->
+<div id="stage" class="stage">
+
+  <!-- 1 — leader into title -->
+  <section class="sc" data-in="0.000" data-out="0.067" data-cam="push">
+    <div class="cam">
+      <div class="lyr back"><div class="ldr-circle"><i></i><b></b></div></div>
+      <div class="lyr mid ttl">
+        <div class="ttl-rule"></div>
+        <h1 class="ttl-name"><span class="w">رنيم</span></h1>
+        <div class="ttl-sub ln">فيلم قصير… لشخص واحد بس</div>
+        <div class="ttl-rule"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 — first still -->
+  <section class="sc" data-in="0.055" data-out="0.133" data-cam="rise">
+    <div class="cam">
+      <div class="lyr back still" data-ph="hero"></div>
+      <div class="lyr front scrim-b"></div>
+      <div class="lyr front cap">
+        <div class="ln">الحكاية مش محتاجة مقدّمة</div>
+        <div class="ln sm">محتاجة بس إنك تقعدي وتتفرّجي</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 — dialogue over lamps -->
+  <section class="sc" data-in="0.122" data-out="0.200" data-cam="drift">
+    <div class="cam">
+      <div class="lyr back bokeh"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="lyr mid dia">
+        <div class="ln">أنا مش بعرف أقول الكلام ده وأنا بصّص في عينيك</div>
+        <div class="ln">فصوّرته</div>
+        <div class="ln">وسبت الصور تتكلم بدالي</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 — video 1 -->
+  <section class="sc" data-in="0.188" data-out="0.267" data-cam="push">
+    <div class="cam">
+      <div class="lyr back vbg" data-vbg="1"></div>
+      <div class="lyr mid vscene">
+        <div class="vwrap" data-v="1">
+          <div class="vposter"></div>
+          <button class="vplay" aria-label="شغّل"><i></i></button>
+          <div class="vtag">مقطع ١</div>
+        </div>
+        <div class="ln vcap">شوفي أول حاجة خلّتني أبطّل أفكر</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 — three stills in depth -->
+  <section class="sc" data-in="0.255" data-out="0.333" data-cam="drift-r">
+    <div class="cam">
+      <div class="lyr back still sm" data-ph="gallery:0" data-depth="0.35"></div>
+      <div class="lyr mid still" data-ph="gallery:1" data-depth="0.7"></div>
+      <div class="lyr front still xs" data-ph="gallery:2" data-depth="1.15"></div>
+      <div class="lyr front cap high">
+        <div class="ln">تلات صور… وكل واحدة فيها حاجة مش بتتقال</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 — video 2 -->
+  <section class="sc" data-in="0.322" data-out="0.400" data-cam="rise">
+    <div class="cam">
+      <div class="lyr back vbg" data-vbg="2"></div>
+      <div class="lyr mid vscene">
+        <div class="vwrap" data-v="2">
+          <div class="vposter"></div>
+          <button class="vplay" aria-label="شغّل"><i></i></button>
+          <div class="vtag">مقطع ٢</div>
+        </div>
+        <div class="ln vcap">ضحكة جات في نص الكلام… وخربت الكلام كله</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 — brass reel (3D) -->
+  <section class="sc" data-in="0.388" data-out="0.467" data-cam="pull">
+    <div class="cam">
+      <div class="lyr mid reelbox"><canvas id="reelCanvas" class="cv3d"></canvas></div>
+      <div class="lyr front cap">
+        <div class="ln">الفيلم ده بيلفّ على حاجة واحدة بس</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 — the date -->
+  <section class="sc" data-in="0.455" data-out="0.533" data-cam="push">
+    <div class="cam">
+      <div class="lyr back bokeh dim"><i></i><i></i><i></i><i></i></div>
+      <div class="lyr mid datebox">
+        <div class="dt">١٢ / ١٢</div>
+        <div class="ln dtc">اليوم اللي بقى ليه رقم في التقويم</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 — video 3 -->
+  <section class="sc" data-in="0.522" data-out="0.600" data-cam="drift">
+    <div class="cam">
+      <div class="lyr back vbg" data-vbg="3"></div>
+      <div class="lyr mid vscene">
+        <div class="vwrap" data-v="3">
+          <div class="vposter"></div>
+          <button class="vplay" aria-label="شغّل"><i></i></button>
+          <div class="vtag">مقطع ٣</div>
+        </div>
+        <div class="ln vcap">مشهد مش هعرف أوصفه لو قعدت سنة أكتب</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 — the letter -->
+  <section class="sc" data-in="0.588" data-out="0.667" data-cam="slowpush">
+    <div class="cam">
+      <div class="lyr back grainbg"></div>
+      <div class="lyr mid letter">
+        <div class="lt">بينّا بحر وصحرا</div>
+        <div class="lt">وأنا حاسس إنك أقرب من أي حد قاعد جنبي</div>
+        <div class="lt sm">الغياب مش المسافة. الغياب إنك تكون موجود ومش شايف</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 — a pair of stills -->
+  <section class="sc" data-in="0.655" data-out="0.733" data-cam="drift-r">
+    <div class="cam">
+      <div class="lyr back still half" data-ph="gallery:3" data-depth="0.4"></div>
+      <div class="lyr front still half2" data-ph="gallery:4" data-depth="0.95"></div>
+      <div class="lyr front cap high">
+        <div class="ln">وأنا شايفك في كل حاجة تقريبًا</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 — video 4 -->
+  <section class="sc" data-in="0.722" data-out="0.800" data-cam="push">
+    <div class="cam">
+      <div class="lyr back vbg" data-vbg="4"></div>
+      <div class="lyr mid vscene">
+        <div class="vwrap" data-v="4">
+          <div class="vposter"></div>
+          <button class="vplay" aria-label="شغّل"><i></i></button>
+          <div class="vtag">مقطع ٤</div>
+        </div>
+        <div class="ln vcap">اللحظة دي سبتها زي ما هي</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13 — video 5 -->
+  <section class="sc" data-in="0.788" data-out="0.867" data-cam="rise">
+    <div class="cam">
+      <div class="lyr back vbg" data-vbg="5"></div>
+      <div class="lyr mid vscene">
+        <div class="vwrap" data-v="5">
+          <div class="vposter"></div>
+          <button class="vplay" aria-label="شغّل"><i></i></button>
+          <div class="vtag">مقطع ٥</div>
+        </div>
+        <div class="ln vcap">مش عايز أعدّل في حاجة… ولا حتى في الإضاءة</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14 — video 6 -->
+  <section class="sc" data-in="0.855" data-out="0.933" data-cam="pull">
+    <div class="cam">
+      <div class="lyr back vbg" data-vbg="6"></div>
+      <div class="lyr mid vscene">
+        <div class="vwrap" data-v="6">
+          <div class="vposter"></div>
+          <button class="vplay" aria-label="شغّل"><i></i></button>
+          <div class="vtag">مقطع ٦</div>
+        </div>
+        <div class="ln vcap">آخر لقطة في الفيلم… ومش آخر حاجة في الحكاية</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 15 — finale -->
+  <section class="sc" data-in="0.920" data-out="1.000" data-cam="push">
+    <div class="cam">
+      <div class="lyr back still fade" data-ph="hero"></div>
+      <div class="lyr front scrim-b strong"></div>
+      <div class="lyr front fin">
+        <div class="fin-name">رنيم</div>
+        <div class="ln fin-l">الفيلم خلص… والحكاية لسه</div>
+        <div class="fin-sign">— عبد الرحمن</div>
+        <button class="fin-inst" id="instBtn">ثبّتيها على شاشتك</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ===== film texture overlays ===== -->
+<div class="fx" aria-hidden="true">
+  <div class="bar top" id="barT"></div>
+  <div class="bar bot" id="barB"></div>
+  <div class="vig"></div>
+  <div class="grain" id="grain"></div>
+  <div class="dust"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="flick"></div>
+</div>
+
+<!-- ===== projector player ===== -->
+<div class="dock" id="dock">
+  <button class="dk-btn" id="dkBtn" aria-label="شغّل أو وقّف"><i></i><b></b></button>
+  <div class="dk-disc" id="dkDisc"><span></span></div>
+  <div class="dk-mid">
+    <div class="dk-t">الأغنية</div>
+    <div class="dk-bar" id="dkBar"><i id="dkFill"></i></div>
+  </div>
+  <div class="dk-time" id="dkTime">٢٧ / ٧</div>
+</div>
+
+<!-- ===== install overlay ===== -->
+<div class="inst" id="inst">
+  <div class="inst-card">
+    <div class="inst-h">خلّيها معاكي على الشاشة</div>
+    <div class="inst-p" id="instP">افتحيها من المتصفح، وبعدين زوّديها على الشاشة الرئيسية.</div>
+    <div class="inst-hand"><i></i></div>
+    <div class="inst-steps" id="instSteps"></div>
+    <button class="inst-ok" id="instOk">تمام</button>
+  </div>
+</div>
+
+<div id="track"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../raneem/photos-manifest.js"></script>
+<script src="f1.js?v=1"></script>
+<script src="f2.js?v=1"></script>
+<script src="f3.js?v=1"></script>
+</body>
+</html>
