@@ -568,8 +568,7 @@ body.otheros .otheronly{display:block}
       <div class="rule"></div>
       <p class="under reveal">الفيديوهات دي بحطها هنا عشان أقدر أشوفك وأسمعك في أي وقت. أول ما تشغلي واحد، الموسيقى بتسكت لوحدها… وبترجع أول ما تقفليه.</p>
       <div class="vgrid" id="vgrid"></div>
-      <div class="vnote">دوسي على أي فيديو… هيتفتح في درايف، والموسيقى بتسكت لوحدها</div>
-      <div class="vsub">الفيديو بيفتح برة الصفحة في Google Drive عشان يشتغل بصورة على الموبايل</div>
+      <div class="vnote">دوسي على أي فيديو… هيشتغل هنا على طول، والموسيقى بتسكت لوحدها وترجع لما يقف</div>
     </section>
 
     <section id="bdaySec">
@@ -1158,54 +1157,74 @@ window.__init3D=function(){
   function visible(el){var b=el.getBoundingClientRect();return b.bottom>-80&&b.top<window.innerHeight+80}
 
   function fillPhotos(){
-    /* videos: poster gallery, Drive's player opens in our own full-screen overlay */
+    /* videos: clips embedded as data URIs in v1..v6.js + posters.js, loaded only when the section nears view */
     (function(){
       var grid=$('vgrid'); if(!grid)return;
-      var raw=(M&&M.videos)?M.videos:[];
-      if(!raw.length){var sec=$('vidSec'); if(sec)sec.style.display='none'; return}
-      var ids=raw.map(function(x){
-        if(typeof x!=='string')return '';
-        var m=x.match(/[-_A-Za-z0-9]{25,}/); return m?m[0]:x;
-      });
-      var POSTERS=['1T-cBUV4gyEBODjHiTpTCpdIOeeE9xJJ5','1FdNwIDCh9Kkfb6rZje5Trq09xbdL6bbw','13OldjCioWPPVVoAmwQpwYjI4jR-QVstw','1kl-Oe9zp4_DD7sUAXcnbE_Ourwr1JDUe','1h3QXIybJ7iY2XN4RjRXZVllEYmuBWrNb','1neoN0JJeuHxBRGYlQmfVTXGTn714BWtr'];
       var CAPS=['أول فيديو ليكي عندي','الضحكة دي','صوتك','لحظة حلوة','من غير ما تعرفي','بحب أشوفك'];
-      function poster(i){ return POSTERS[i] ? ('https://lh3.googleusercontent.com/d/'+POSTERS[i]+'=w800') : (IMG_GAL[i%IMG_GAL.length]||'') }
-      var ov=$('vov'), ovIn=$('vovIn'), ovBg=$('vovBg'), ovCap=$('vovCap');
-      var ovOpen=false, pushed=false;
-      function openOv(i){
-        if(ovOpen)return;
-        ovOpen=true;
-        /* the clip opens in Drive's own viewer: their player renders it on phones,
-           an embedded frame shows a black box on Android, so we hand it off */
-        try{SONG.pause()}catch(e){}
-        var win=null;
-        try{win=window.open('https://drive.google.com/file/d/'+ids[i]+'/view','_blank','noopener')}catch(e){}
-        if(!win){ try{location.href='https://drive.google.com/file/d/'+ids[i]+'/view'}catch(e){} }
-        ovOpen=false;
+      var N=6, cards=[], players=[], VIDS=[], POSTERS=[], loading=false;
+      for(var i=0;i<N;i++){
+        (function(idx){
+          var c=document.createElement('div'); c.className='vgcard';
+          var num=document.createElement('div'); num.className='vgnum'; num.textContent='فيديو '+ar2(idx+1); c.appendChild(num);
+          var pb=document.createElement('div'); pb.className='vgplay'; pb.textContent='▶'; c.appendChild(pb);
+          var cap=document.createElement('div'); cap.className='vgcap'; cap.textContent=CAPS[idx]||('فيديو '+ar2(idx+1)); c.appendChild(cap);
+          c.addEventListener('click',function(){ play(idx) });
+          grid.appendChild(c); cards[idx]=c;
+        })(i);
       }
-      function closeOv(fromPop){
-        if(!ovOpen)return;
-        ovOpen=false;
-        ov.classList.remove('on'); ov.setAttribute('aria-hidden','true');
-        document.body.classList.remove('vovlock');
-        setTimeout(function(){ if(!ovOpen)ovIn.innerHTML='' },320);
-        if(!muted) playSong();
-        if(!fromPop&&pushed){ pushed=false; try{history.back()}catch(e){} }
-        else if(fromPop){ pushed=false }
+      function anyPlaying(){
+        for(var k=0;k<players.length;k++){ if(players[k]&&!players[k].paused) return true }
+        return false;
       }
-      window.addEventListener('popstate',function(){ if(ovOpen)closeOv(true) });
-      document.addEventListener('keydown',function(e){ if((e.key==='Escape'||e.keyCode===27)&&ovOpen)closeOv(false) });
-      var xb=$('vovX'); if(xb)xb.addEventListener('click',function(){ closeOv(false) });
-      ov.addEventListener('click',function(e){ if(e.target===ov||e.target===ovBg)closeOv(false) });
-      ids.forEach(function(id,i){
-        var c=document.createElement('div'); c.className='vgcard';
-        c.style.backgroundImage='url("'+poster(i)+'")';
-        var num=document.createElement('div'); num.className='vgnum'; num.textContent='فيديو '+ar2(i+1); c.appendChild(num);
-        var pb=document.createElement('div'); pb.className='vgplay'; pb.textContent='▶'; c.appendChild(pb);
-        var cap=document.createElement('div'); cap.className='vgcap'; cap.textContent=CAPS[i]||('فيديو '+ar2(i+1)); c.appendChild(cap);
-        c.addEventListener('click',function(){ openOv(i) });
-        grid.appendChild(c);
-      });
+      function paint(){
+        if(window.BODA_POSTERS) POSTERS=window.BODA_POSTERS;
+        if(window.BODA_VIDS) VIDS=window.BODA_VIDS;
+        for(var k=0;k<cards.length;k++){
+          if(POSTERS[k]) cards[k].style.backgroundImage='url("'+POSTERS[k]+'")';
+        }
+      }
+      function addScript(src){
+        var sc=document.createElement('script'); sc.src=src;
+        sc.onload=paint; sc.onerror=function(){};
+        document.body.appendChild(sc);
+      }
+      function load(){
+        if(loading)return; loading=true;
+        addScript('posters.js');
+        for(var k=1;k<=N;k++) addScript('v'+k+'.js');
+      }
+      function play(i){
+        var src=VIDS[i];
+        if(!src){ load(); return }
+        for(var k=0;k<players.length;k++){ if(players[k]&&k!==i){ try{players[k].pause()}catch(e){} } }
+        var v=players[i];
+        if(!v){
+          v=document.createElement('video');
+          v.setAttribute('playsinline',''); v.setAttribute('webkit-playsinline','');
+          v.playsInline=true; v.controls=true; v.preload='metadata';
+          if(POSTERS[i]) v.poster=POSTERS[i];
+          v.src=src;
+          v.style.cssText='width:100%;display:block;background:#000;max-height:70vh;border-radius:18px';
+          var card=cards[i];
+          var pb=card.querySelector('.vgplay'); if(pb&&pb.parentNode)pb.parentNode.removeChild(pb);
+          card.style.backgroundImage='none'; card.style.aspectRatio='auto'; card.style.cursor='default';
+          card.appendChild(v);
+          players[i]=v;
+          v.addEventListener('play',function(){
+            try{SONG.pause()}catch(e){}
+            for(var k=0;k<players.length;k++){ if(players[k]&&players[k]!==v&&!players[k].paused){try{players[k].pause()}catch(e){}} }
+          });
+          v.addEventListener('pause',function(){ if(!anyPlaying()&&!muted)playSong() });
+          v.addEventListener('ended',function(){ if(!anyPlaying()&&!muted)playSong() });
+        }
+        try{ var pr=v.play(); if(pr&&pr.catch)pr.catch(function(){}) }catch(e){}
+      }
+      if('IntersectionObserver' in window){
+        var io=new IntersectionObserver(function(es){
+          for(var k=0;k<es.length;k++){ if(es[k].isIntersecting){ io.disconnect(); load(); return } }
+        },{rootMargin:'900px 0px'});
+        io.observe($('vidSec')||grid);
+      } else { load() }
     })();
     if(IMG_HERO){var h=$('heroPhoto');if(h){h.style.backgroundImage='url("'+IMG_HERO+'")';h.classList.add('has');h.classList.remove('empty');h.textContent=''}}
     if(IMG_SLEEP){var s=$('sleepPhoto');if(s){s.style.backgroundImage='url("'+IMG_SLEEP+'")';s.classList.add('has');s.classList.remove('empty');s.textContent=''}}
