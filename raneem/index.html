@@ -719,12 +719,12 @@ function startFlip(){
   function step(){
     if(i>0&&cards[i-1])cards[i-1].className='fcard past';
     if(i>=cards.length){
-      setTimeout(function(){$('flipLine').textContent='خليكي فاكرة الوش ده';setTimeout(openGate,1200)},750);
+      setTimeout(function(){$('flipLine').textContent='خليكي فاكرة الوش ده';setTimeout(openGate,1400)},900);
       return;
     }
     cards[i].className='fcard on';
     cnt.textContent=ar2(i+1)+' / '+ar2(cards.length);
-    i++; setTimeout(step,i===1?1000:1300);
+    i++; setTimeout(step,i===1?1700:2500);
   }
   setTimeout(step,320);
 }
@@ -923,20 +923,23 @@ window.__init3D=function(){
         if(typeof x!=='string')return '';
         var m=x.match(/[-_A-Za-z0-9]{25,}/); return m?m[0]:x;
       });
+      var blobs=[];
       function anyPlaying(){var vs=document.querySelectorAll('#vids video');for(var k=0;k<vs.length;k++){if(!vs[k].paused&&!vs[k].ended)return true}return false}
       function resumeSong(){ if(!muted) playSong() }
+      window.addEventListener('pagehide',function(){ for(var k=0;k<blobs.length;k++){try{URL.revokeObjectURL(blobs[k])}catch(e){}} });
       ids.forEach(function(id,i){
         var card=document.createElement('div'); card.className='vcard';
         var v=document.createElement('video');
         v.setAttribute('playsinline',''); v.setAttribute('webkit-playsinline','');
-        v.playsInline=true; v.controls=true; v.preload='metadata';
-        v.src='https://drive.usercontent.google.com/download?id='+id+'&export=view';
+        v.playsInline=true; v.controls=true; v.preload='none';
         if(IMG_GAL.length)v.poster=IMG_GAL[i%IMG_GAL.length];
         card.appendChild(v);
         var tag=document.createElement('div'); tag.className='vt'; tag.textContent='فيديو '+ar2(i+1); card.appendChild(tag);
-        var swapped=false;
+        var swapped=false, loading=false, objUrl=null, directTried=false;
+        var src='https://drive.usercontent.google.com/download?id='+id+'&export=view';
         function toFrame(){
           if(swapped)return; swapped=true;
+          if(objUrl){try{URL.revokeObjectURL(objUrl)}catch(e){} objUrl=null}
           card.innerHTML='';
           var f=document.createElement('iframe');
           f.src='https://drive.google.com/file/d/'+id+'/preview';
@@ -945,8 +948,36 @@ window.__init3D=function(){
           card.appendChild(f);
           var t2=document.createElement('div'); t2.className='vt'; t2.textContent='فيديو '+ar2(i+1); card.appendChild(t2);
         }
-        v.addEventListener('error',toFrame);
-        setTimeout(function(){ if(v.readyState===0)toFrame() },6000);
+        function direct(){
+          if(swapped||objUrl||directTried)return; directTried=true;
+          v.preload='metadata'; v.src=src; try{v.load()}catch(e){}
+          setTimeout(function(){ if(!swapped&&v.readyState===0)toFrame() },9000);
+        }
+        function loadBlob(){
+          if(loading||swapped||objUrl||directTried)return; loading=true;
+          var done=false;
+          var to=setTimeout(function(){ if(done)return; done=true; loading=false; direct() },30000);
+          fetch(src,{mode:'cors',credentials:'omit'}).then(function(r){
+            if(!r.ok)throw new Error('http '+r.status);
+            return r.blob();
+          }).then(function(b){
+            if(done)return; done=true; clearTimeout(to); loading=false;
+            if(!b||!b.size||b.size<2048)throw new Error('empty');
+            if(String(b.type||'').indexOf('text/html')===0)throw new Error('html');
+            objUrl=URL.createObjectURL(b); blobs.push(objUrl);
+            v.preload='metadata'; v.src=objUrl; try{v.load()}catch(e){}
+          }).catch(function(){ if(done)return; done=true; clearTimeout(to); loading=false; direct() });
+        }
+        v.addEventListener('error',function(){
+          if(objUrl){ objUrl=null; directTried=false; direct(); return }
+          toFrame();
+        });
+        if('IntersectionObserver' in window){
+          var io=new IntersectionObserver(function(es){
+            for(var k=0;k<es.length;k++){ if(es[k].isIntersecting){ io.disconnect(); loadBlob(); return } }
+          },{rootMargin:'700px 0px'});
+          io.observe(card);
+        } else { loadBlob() }
         v.addEventListener('play',function(){
           try{SONG.pause()}catch(e){}
           var vs=document.querySelectorAll('#vids video');
