@@ -1181,7 +1181,7 @@ window.__init3D=function(){
         for(var j=0;j<cards.length;j++){ if(POSTERS[j]) cards[j].style.backgroundImage='url("'+POSTERS[j]+'")' }
       }
       function collect(i){
-        var raw=window.BODA_V?(window.BODA_V[i+1]||window.BODA_V[i]):null;
+        var raw=window.BODA_V?window.BODA_V[i+1]:null;
         if(!raw)return null;
         if(raw.indexOf('data:')!==0) raw='data:video/mp4;base64,'+raw;
         VIDS[i]=raw; return raw;
