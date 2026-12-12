@@ -146,8 +146,8 @@ function splitLine(el){
           var isFade=S.el.classList.contains('fade');
           S.el.style.opacity=isFade?'':String(0.06+0.94*d);
           if(!isFade){
-            S.el.style.filter='brightness('+(1.55-0.55*d).toFixed(3)+') contrast('+(0.62+0.38*d).toFixed(3)+
-              ') saturate('+(0.22+0.78*d).toFixed(3)+') blur('+((1-d)*6).toFixed(2)+'px)';
+            S.el.style.filter='brightness('+(1.7-0.54*d).toFixed(3)+') contrast('+(0.66+0.36*d).toFixed(3)+
+              ') saturate('+(0.3+0.72*d).toFixed(3)+') blur('+((1-d)*6).toFixed(2)+'px)';
           }
           S.last=key;
         }
@@ -156,8 +156,8 @@ function splitLine(el){
       /* video frame expands then contracts */
       for(var v=0;v<it.frames.length;v++){
         var F=it.frames[v];
-        var ex=smooth01((t-0.06)/0.34)*(1-smooth01((t-0.72)/0.24));
-        var sc=0.64+0.36*ex;
+        var ex=smooth01((t-0.06)/0.34)*(1-smooth01((t-0.86)/0.14));
+        var sc=1.03+0.09*ex;
         if(Math.abs(sc-F.last)>0.002){
           F.el.style.transform='scale('+sc.toFixed(3)+')';
           F.last=sc;
@@ -167,9 +167,9 @@ function splitLine(el){
 
     /* letterbox */
     var bh;
-    if(p<0.045) bh=lerp(46,7,smooth01(p/0.045));
-    else if(p>0.982) bh=lerp(7,42,smooth01((p-0.982)/0.018));
-    else bh=7;
+    if(p<0.05) bh=lerp(34,4.5,smooth01(p/0.05));
+    else if(p>0.982) bh=lerp(4.5,34,smooth01((p-0.982)/0.018));
+    else bh=4.5;
     var T=$('barT'), B=$('barB');
     if(T)T.style.height=bh.toFixed(2)+'%';
     if(B)B.style.height=bh.toFixed(2)+'%';
