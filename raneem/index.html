@@ -277,7 +277,13 @@ footer{text-align:center;font-size:10px;letter-spacing:.3em;color:rgba(189,169,1
 #musicCanvas{max-width:340px;height:250px}
 body:not(.no3d) .membox,body:not(.no3d) .bottle,body:not(.no3d) .jar{display:none}
 body.no3d .t3d{display:none}
-#bookSec,#musicSec{display:none}
+.mapwrap{position:relative;width:100%;display:flex;justify-content:center}
+.maplab{position:absolute;z-index:3;font-family:'Aref Ruqaa',serif;font-size:15px;line-height:1;
+  padding:5px 11px;border-radius:999px;background:rgba(4,12,18,.62);border:1px solid rgba(232,182,76,.34);
+  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);pointer-events:none;white-space:nowrap}
+.maplab-eg{left:8%;bottom:26%;color:#bff6ea;border-color:rgba(46,196,182,.5);text-shadow:0 0 12px rgba(46,196,182,.7)}
+.maplab-sa{right:6%;top:34%;color:#ffe4ae;text-shadow:0 0 12px rgba(232,182,76,.7)}
+@media (max-width:400px){.maplab{font-size:13.5px;padding:4px 9px}}
 .toy{margin-top:24px;display:flex;flex-direction:column;align-items:center;gap:16px}
 .tbtn{font-family:'Aref Ruqaa',serif;font-size:15.5px;color:#06121b;background:linear-gradient(180deg,#f0c766,#d9a23a);
   border:0;border-radius:999px;padding:12px 28px;box-shadow:0 16px 34px -16px rgba(232,182,76,.85);cursor:pointer;
@@ -826,6 +832,8 @@ body.otheros .otheronly{display:block}
       <div class="toy">
         <div class="mapwrap" id="mapWrap">
           <canvas class="t3d" id="mapCanvas"></canvas>
+          <div class="maplab maplab-eg">مصر</div>
+          <div class="maplab maplab-sa">السعودية</div>
         </div>
         <div class="tpanel" id="mapTxt">دوسي على الخريطة.</div>
       </div>
@@ -1300,8 +1308,10 @@ window.__init3D=function(){
       r.setPixelRatio(DPR); r.outputEncoding=T.sRGBEncoding;
       return r;
     }catch(e){
-      document.body.classList.add('no3d');
-      try{canvas.style.display='none'}catch(e2){}
+      try{ canvas.style.display='none'; if(canvas.parentNode)canvas.parentNode.classList.add('nogl') }catch(e2){}
+      if(!document.body.classList.contains('no3d')&&document.querySelectorAll('canvas.t3d').length>2){
+        try{ var pv=canvas.parentNode; if(pv&&pv.classList)pv.classList.add('nogl') }catch(e3){}
+      } else { document.body.classList.add('no3d') }
       return null;
     }
   }
@@ -1333,46 +1343,80 @@ window.__init3D=function(){
       }catch(e){ ENV=tex }
       return ENV;
     }
+    var LIVE3D=[], MAX3D=2;
     function world(canvasId, camZ, build, opts){
       opts=opts||{};
-      var cv=$(canvasId); if(!cv)return null;
-      if(canvasId==='bookCanvas'||canvasId==='musicCanvas')return null;
-      var r=mkRenderer(cv,true); if(!r)return null;
-      r.toneMapping=T.ACESFilmicToneMapping; r.toneMappingExposure=opts.exposure||.8;
-      r.outputEncoding=T.sRGBEncoding;
-      r.shadowMap.enabled=true; r.shadowMap.type=T.PCFSoftShadowMap;
-      var env=envMap(r);
-      var sc=new T.Scene();
-      var cam=new T.PerspectiveCamera(34,1,.1,100); cam.position.set(0,.9,camZ); cam.lookAt(0,0,0);
-      var root=new T.Group(); sc.add(root);
-      sc.add(new T.HemisphereLight(0x8fc0d8,0x06141c,.22));
-      var key=new T.DirectionalLight(0xffeccd,1.25); key.position.set(4,7,6); key.castShadow=true;
-      key.shadow.mapSize.width=1024; key.shadow.mapSize.height=1024; key.shadow.radius=4;
-      key.shadow.camera.near=1; key.shadow.camera.far=25; key.shadow.camera.left=-4; key.shadow.camera.right=4;
-      key.shadow.camera.top=4; key.shadow.camera.bottom=-4; sc.add(key);
-      var rim=new T.DirectionalLight(0x35c7bb,.62); rim.position.set(-6,3,-5); sc.add(rim);
-      var glow=new T.PointLight(0xe8b64c,.45,9); glow.position.set(0,1.4,2.2); sc.add(glow);
-      if(!opts.noGround){
-        var ground=new T.Mesh(new T.CircleGeometry(3.2,48),new T.ShadowMaterial({opacity:.5}));
-        ground.rotation.x=-Math.PI/2; ground.position.y=-1.02; ground.receiveShadow=true; sc.add(ground);
+      var cv=document.getElementById(canvasId); if(!cv)return null;
+      var host=cv.parentNode||cv;
+      var api={}, inst=null, queued=[];
+      function fresh(){
+        var old=document.getElementById(canvasId); if(!old||!old.parentNode)return null;
+        var n=old.cloneNode(false); old.parentNode.replaceChild(n,old); return n;
       }
-      var api=build(sc,root,cam,env)||{};
-      var live=false,raf=null,t0=performance.now();
-      function frame(){
-        if(!live){raf=null;return} raf=requestAnimationFrame(frame);
-        var t=(performance.now()-t0)/1000;
-        if(api.tick)api.tick(t);
-        glow.intensity=.38+Math.sin(t*1.6)*.12;
-        r.render(sc,cam);
+      function kill(i){
+        if(!i)return;
+        i.live=false;
+        if(i.raf){try{cancelAnimationFrame(i.raf)}catch(e){}}
+        var k=LIVE3D.indexOf(i); if(k>=0)LIVE3D.splice(k,1);
+        try{i.r.dispose()}catch(e){}
+        try{i.r.forceContextLoss()}catch(e){}
+        if(inst===i)inst=null;
       }
-      function start(){ if(live)return; live=true; sizeTo(cv,r,cam); frame() }
-      function stop(){ live=false }
+      function boot(){
+        if(inst)return true;
+        cv=fresh(); if(!cv)return false;
+        var r=mkRenderer(cv,true); if(!r)return false;
+        r.toneMapping=T.ACESFilmicToneMapping; r.toneMappingExposure=opts.exposure||.8;
+        r.outputEncoding=T.sRGBEncoding;
+        r.shadowMap.enabled=true; r.shadowMap.type=T.PCFSoftShadowMap;
+        var env=envMap(r);
+        var sc=new T.Scene();
+        var cam=new T.PerspectiveCamera(34,1,.1,100); cam.position.set(0,.9,camZ); cam.lookAt(0,0,0);
+        var root=new T.Group(); sc.add(root);
+        sc.add(new T.HemisphereLight(0x8fc0d8,0x06141c,.22));
+        var key=new T.DirectionalLight(0xffeccd,1.25); key.position.set(4,7,6); key.castShadow=true;
+        key.shadow.mapSize.width=1024; key.shadow.mapSize.height=1024; key.shadow.radius=4;
+        key.shadow.camera.near=1; key.shadow.camera.far=25; key.shadow.camera.left=-4; key.shadow.camera.right=4;
+        key.shadow.camera.top=4; key.shadow.camera.bottom=-4; sc.add(key);
+        var rim=new T.DirectionalLight(0x35c7bb,.62); rim.position.set(-6,3,-5); sc.add(rim);
+        var glow=new T.PointLight(0xe8b64c,.45,9); glow.position.set(0,1.4,2.2); sc.add(glow);
+        if(!opts.noGround){
+          var ground=new T.Mesh(new T.CircleGeometry(3.2,48),new T.ShadowMaterial({opacity:.5}));
+          ground.rotation.x=-Math.PI/2; ground.position.y=-1.02; ground.receiveShadow=true; sc.add(ground);
+        }
+        var built=null;
+        try{ built=build(sc,root,cam,env)||{} }catch(e){ built={} }
+        inst={r:r,sc:sc,cam:cam,glow:glow,built:built,raf:null,t0:performance.now(),live:true};
+        LIVE3D.push(inst);
+        while(LIVE3D.length>MAX3D) kill(LIVE3D[0]);
+        sizeTo(cv,r,cam);
+        (function frame(){
+          if(!inst||!inst.live)return;
+          inst.raf=requestAnimationFrame(frame);
+          var t=(performance.now()-inst.t0)/1000;
+          try{ if(inst.built.tick)inst.built.tick(t) }catch(e){}
+          inst.glow.intensity=.38+Math.sin(t*1.6)*.12;
+          try{ inst.r.render(inst.sc,inst.cam) }catch(e){}
+        })();
+        while(queued.length){ var q=queued.shift(); try{ if(inst.built[q[0]])inst.built[q[0]].apply(inst.built,q[1]) }catch(e){} }
+        return true;
+      }
+      function stop(){ if(inst)kill(inst) }
+      ['tick','fly','spin','toggle','flip','tap'].forEach(function(nm){
+        api[nm]=function(){
+          if(inst&&inst.built&&inst.built[nm])return inst.built[nm].apply(inst.built,arguments);
+          var a=[].slice.call(arguments);
+          if(!inst)boot();
+          if(inst&&inst.built&&inst.built[nm])return inst.built[nm].apply(inst.built,a);
+          queued.push([nm,a]);
+        };
+      });
       if('IntersectionObserver' in window){
         new IntersectionObserver(function(es){
-          for(var i=0;i<es.length;i++){ es[i].isIntersecting?start():stop() }
-        },{rootMargin:'140px'}).observe(cv);
-      } else start();
-      window.addEventListener('resize',function(){ if(live)sizeTo(cv,r,cam) });
+          for(var i=0;i<es.length;i++){ if(es[i].isIntersecting)boot(); else stop() }
+        },{rootMargin:'160px'}).observe(host);
+      } else boot();
+      window.addEventListener('resize',function(){ if(inst&&cv)sizeTo(cv,inst.r,inst.cam) });
       return api;
     }
     function roundedRect(w,h,r){
@@ -1645,11 +1689,11 @@ try{
       marker(A,0x2ec4b6); marker(B,0xe8b64c);
       function label(txt,col,pos){
         var c=document.createElement('canvas'); c.width=256; c.height=64;
-        var x=c.getContext('2d'); x.font='bold 34px "Aref Ruqaa", serif'; x.textAlign='center'; x.textBaseline='middle';
+        var x=c.getContext('2d'); x.font='bold 40px "Aref Ruqaa", serif'; x.textAlign='center'; x.textBaseline='middle';
         x.shadowColor='rgba(0,0,0,.9)'; x.shadowBlur=8;
         x.fillStyle=col; x.fillText(txt,128,34);
         var s=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),transparent:true,depthWrite:false,depthTest:false,toneMapped:false}));
-        s.position.copy(pos); s.scale.set(.74,.185,1); s.renderOrder=5; root.add(s);
+        s.position.copy(pos); s.scale.set(.95,.24,1); s.renderOrder=5; root.add(s);
       }
       label('مصر','#c6fff2',A.clone().add(new T.Vector3(.06,.34,.32)));
       label('السعودية','#ffe4ae',B.clone().add(new T.Vector3(.26,.34,.35)));
