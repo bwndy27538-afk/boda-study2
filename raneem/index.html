@@ -1238,6 +1238,22 @@ $('revealBtn').onclick=function(){
     }catch(e){}
 
   function fillPhotos(){
+    var HERO_FIX='https://lh3.googleusercontent.com/d/19bG2rvwak5KCFZITc737DyKbLIpxzAPi=w1200';
+    var heroSrc=HERO_FIX||IMG_HERO;
+    if(heroSrc){var h=$('heroPhoto');if(h){h.style.backgroundImage='url("'+heroSrc+'")';h.classList.add('has');h.classList.add('contain');h.classList.remove('empty');h.textContent='';
+      var hb=$('heroBack'); if(hb){ hb.style.backgroundImage='url("'+heroSrc+'")'; hb.classList.add('has') } }}
+    var SLEEP_FIX='https://lh3.googleusercontent.com/d/10GgROUET_-uFc0YtRfyqGbBZOTrRcu65=w1200';
+    var sleepSrc=SLEEP_FIX||IMG_SLEEP;
+    if(sleepSrc){var sp=$('sleepPhoto');if(sp){sp.style.backgroundImage='url("'+sleepSrc+'")';sp.classList.add('has');sp.classList.add('contain');sp.classList.remove('empty');sp.textContent='';
+      var sb=$('sleepBack'); if(sb){ sb.style.backgroundImage='url("'+sleepSrc+'")'; sb.classList.add('has') } }}
+    if(IMG_BDAY.length){var bw=$('bdayWrap');if(bw){
+      bw.innerHTML='';
+      IMG_BDAY.forEach(function(u,i){
+        var d=document.createElement('div');d.className='bcard b'+i;
+        d.style.backgroundImage='url("'+u+'")'; bw.appendChild(d);
+      });
+    }}
+  }
 
 window.__init3D=function(){
   try{fillPhotos()}catch(e){}
@@ -1361,24 +1377,6 @@ window.__init3D=function(){
       return { tick:function(){ for(var i=0;i<papers.length;i++){ papers[i].rotation.y+=.006; papers[i].rotation.x+=.003 } }, spin:.004 };
     });
   })();
-
-
-    var HERO_FIX='https://lh3.googleusercontent.com/d/19bG2rvwak5KCFZITc737DyKbLIpxzAPi=w1200';
-    var heroSrc=HERO_FIX||IMG_HERO;
-    if(heroSrc){var h=$('heroPhoto');if(h){h.style.backgroundImage='url("'+heroSrc+'")';h.classList.add('has');h.classList.add('contain');h.classList.remove('empty');h.textContent='';
-      var hb=$('heroBack'); if(hb){ hb.style.backgroundImage='url("'+heroSrc+'")'; hb.classList.add('has') } }}
-    var SLEEP_FIX='https://lh3.googleusercontent.com/d/10GgROUET_-uFc0YtRfyqGbBZOTrRcu65=w1200';
-    var sleepSrc=SLEEP_FIX||IMG_SLEEP;
-    if(sleepSrc){var sp=$('sleepPhoto');if(sp){sp.style.backgroundImage='url("'+sleepSrc+'")';sp.classList.add('has');sp.classList.add('contain');sp.classList.remove('empty');sp.textContent='';
-      var sb=$('sleepBack'); if(sb){ sb.style.backgroundImage='url("'+sleepSrc+'")'; sb.classList.add('has') } }}
-    if(IMG_BDAY.length){var bw=$('bdayWrap');if(bw){
-      bw.innerHTML='';
-      IMG_BDAY.forEach(function(u,i){
-        var d=document.createElement('div');d.className='bcard b'+i;
-        d.style.backgroundImage='url("'+u+'")'; bw.appendChild(d);
-      });
-    }}
-  }
 
   /* ---------- 1. HEART ---------- */
   (function(){
@@ -1970,4 +1968,4 @@ window.__init3D=function(){
 
 </script>
 </body>
-</html>
+  </html>
