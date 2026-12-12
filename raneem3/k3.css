@@ -1,0 +1,66 @@
+/* ============================================================
+   v3 — polish layer
+   ============================================================ */
+
+/* cover: fine frame + soft vignette */
+.kcover::before{content:'';position:absolute;inset:18px;border:1px solid rgba(25,22,19,.1);
+  pointer-events:none;z-index:1}
+.kcover::after{content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 80% at 50% 40%,transparent 55%,rgba(25,22,19,.06) 100%)}
+.kcs{transition:transform .7s var(--ease2),box-shadow .5s var(--ease)}
+.kcover:hover .kcs{transform:rotate(0) translateY(0) scale(1.02)}
+
+/* sections: gentle entrance for the header rule */
+.kch::after{transform-origin:right;transition:opacity .6s var(--ease)}
+
+/* dark sections: readable panel + hairline */
+.kink .kch h2,.ktoy-dark .kch h2{letter-spacing:-.01em}
+.ktoy-dark .kpanel{color:rgba(247,241,230,.9);text-shadow:0 1px 18px rgba(0,0,0,.5)}
+.kink .kpanel{color:rgba(247,241,230,.88)}
+
+/* touch feedback on every tappable thing */
+.kbtn,.kappbtn,.kfin-btn,.fchip,.kb-item,.kprom-item,.khitem button,.kq button,.qcard button,
+.kfilm-cell,.kcin-row,.kmem,.kseal,.kdock-btn,.ksosbtn,.ktape{
+  transition-property:transform,background,border-color,box-shadow,color;
+  transition-duration:.32s;transition-timing-function:var(--ease)}
+
+/* reel: progress hairline along the bottom */
+.kreel-ui::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;
+  background:linear-gradient(90deg,rgba(246,239,227,.5),rgba(246,239,227,.08))}
+
+/* film strip edges fade */
+.kfilmwrap{position:relative}
+.kfilmwrap::after{content:'';position:absolute;top:0;bottom:0;left:0;width:26px;pointer-events:none;
+  background:linear-gradient(90deg,var(--paper),transparent)}
+
+/* cinema rows: hover poster wash on pointer devices */
+@media (hover:hover){
+  .kcin-row:hover::before{opacity:.14}
+  .kcin-row:hover{padding-right:30px}
+  .kfilm-cell:hover{transform:translateY(-4px)}
+  .kmem:hover .face{box-shadow:var(--sh1)}
+}
+
+/* dock: sits above content, safe-area aware */
+.kwrap{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+body.locked .kdock{display:none}
+
+/* rail: hide on very short viewports */
+@media (max-height:520px){.krail{display:none}}
+
+/* focus rings that match the palette */
+:focus-visible{outline:2px solid rgba(191,90,52,.55);outline-offset:3px}
+
+/* reduced motion */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;
+    transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .kreel-slide{transform:none}
+}
+
+/* no-WebGL fallback: keep sections composed */
+body.no3d .kstage{padding:26px 14px}
+body.no3d .kpanel{color:var(--ink3)}
+
+/* small polish: selection inside dark sections */
+.kink ::selection,.kfinale ::selection{background:rgba(247,241,230,.22)}
