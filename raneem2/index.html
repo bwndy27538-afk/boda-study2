@@ -624,6 +624,22 @@ body::before{opacity:.35;mix-blend-mode:multiply}
 #progress{background:linear-gradient(90deg,var(--rose),var(--gold))}
 #mute{background:rgba(255,253,247,.92);border-color:rgba(176,133,47,.45);color:#2a2018}
 .gb textarea{background:#fffdf9;color:#2a2018;border-color:rgba(176,133,47,.3)}
+/* hero on light */
+#hero h1,#hero .kicker,#hero .date,#hero .hint{text-shadow:none}
+#hero .overlay{background:radial-gradient(ellipse at 50% 60%,rgba(253,248,241,.94),rgba(253,248,241,.62) 50%,rgba(253,248,241,0) 78%)}
+#hero h1{color:#241a12}
+#hero .amp{color:var(--rose)}
+#hero .kicker{color:#a87c25}
+#hero .date{color:#6b5a48}
+#hero .hint{color:#8a7458}
+/* flip screen layout */
+#sFlip .v2stage{width:min(58vw,238px);padding:10px 10px 40px}
+#sFlip .v2stage .fcard{left:10px;top:10px;right:10px;bottom:40px;width:auto;height:auto;aspect-ratio:auto}
+#sFlip .v2meta{bottom:calc(50% - 196px)}
+#sFlip .v2flip-h{top:calc(50% - 178px)}
+/* cassette window */
+.v2tape-win{width:152px;height:30px;bottom:10px}
+.v2tape-lab{bottom:17px;font-size:10px;letter-spacing:.1em}
 </style>
 </head>
 <body class="locked">
@@ -2301,16 +2317,16 @@ try{
     }
     var geo=new T.ExtrudeGeometry(heartShape(),{depth:2.4,bevelEnabled:true,bevelSegments:12,steps:2,bevelSize:.7,bevelThickness:.7,curveSegments:28});
     geo.center(); geo.scale(.10,.10,.10);
-    var mat=new T.MeshPhysicalMaterial({color:0xe8b64c,metalness:.55,roughness:.19,clearcoat:1,clearcoatRoughness:.13,reflectivity:.95,emissive:0x2a1a00,emissiveIntensity:.85});
-    var heart=new T.Mesh(geo,mat); heart.rotation.x=Math.PI; group.add(heart);
+    var mat=new T.MeshPhysicalMaterial({color:0xd8a24a,metalness:.5,roughness:.2,clearcoat:1,clearcoatRoughness:.12,reflectivity:.9,emissive:0x5a2a00,emissiveIntensity:.28});
+    var heart=new T.Mesh(geo,mat); heart.rotation.x=Math.PI; group.add(heart); group.scale.setScalar(.92);
 
     var wire=new T.LineSegments(new T.EdgesGeometry(geo,24),new T.LineBasicMaterial({color:0xfff0c8,transparent:true,opacity:.16}));
     wire.rotation.x=Math.PI; wire.scale.setScalar(1.012); group.add(wire);
 
-    sc.add(new T.AmbientLight(0xfff1d6,.55));
+    sc.add(new T.AmbientLight(0xfffaf0,.95));
     var k=new T.PointLight(0xffffff,1.5,30); k.position.set(4,5,7); sc.add(k);
-    var p=new T.PointLight(0x2ec4b6,2.1,26); p.position.set(-5,-3,4); sc.add(p);
-    var b=new T.PointLight(0x1f6f8b,1.2,24); b.position.set(0,4,-6); sc.add(b);
+    var p=new T.PointLight(0xffb3cf,1.9,26); p.position.set(-5,-3,4); sc.add(p);
+    var b=new T.PointLight(0xffd9a0,1.5,24); b.position.set(0,4,-6); sc.add(b);
 
     var N=520,pos=new Float32Array(N*3),spd=new Float32Array(N);
     for(var i=0;i<N;i++){
@@ -2319,7 +2335,7 @@ try{
       spd[i]=.0015+Math.random()*.005;
     }
     var pg=new T.BufferGeometry(); pg.setAttribute('position',new T.BufferAttribute(pos,3));
-    var pm=new T.PointsMaterial({color:0xbfeee6,size:.045,transparent:true,opacity:.8,depthWrite:false});
+    var pm=new T.PointsMaterial({color:0xe4a3bb,size:.045,transparent:true,opacity:.55,depthWrite:false});
     var pts=new T.Points(pg,pm); sc.add(pts);
 
     var tx=0,ty=0,cx=0,cy=0,drag=false,lx=0,ly=0,auto=.0038,mode=null;
