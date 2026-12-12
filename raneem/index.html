@@ -1794,7 +1794,7 @@ try{
     /* ---------- 3D notebook: flip a page, read a day ---------- */
     try{
     var bookApi=world('bookCanvas',3.0,function(sc,root,cam,env){
-      cam.position.set(0,1.75,2.55); cam.lookAt(0,0,0);
+      cam.position.set(0,1.28,1.95); cam.lookAt(0,-.02,0);
       var spreads=[
         {t:'٢٧ / ٧',b:'أول يوم اتكلمنا. غمزة شات، ومكنتش أعرف إن اليوم ده هيقسّم حياتي نصين.'},
         {t:'١٢ / ١٢',b:'اليوم اللي بقى تاريخنا. مش محتاج أفتكره، هو ثابت جوّايا.'},
@@ -1803,14 +1803,14 @@ try{
         {t:'المسافة',b:'بيني وبينك بحر وصحرا، وأنا بحسبها بالساعات لحد ما أشوفك.'},
         {t:'وعد',b:'الدفتر ده مش هيكمل لوحده. كل صفحة جاية هتتكتب معاكي.'}
       ];
-      var coverMat=new T.MeshStandardMaterial({color:0x5a1f2a,roughness:.55,metalness:.1,envMap:env,envMapIntensity:.5});
+      var coverMat=new T.MeshStandardMaterial({color:0x48141f,roughness:.62,metalness:.12,envMap:env,envMapIntensity:.35});
       var back=new T.Mesh(bevelled(1.9,.08,1.35,.03),coverMat);
       back.position.y=-.1; back.castShadow=true; back.receiveShadow=true; root.add(back);
       var pageMat=new T.MeshStandardMaterial({color:0xf4ecdd,roughness:.95,metalness:0,envMap:env,envMapIntensity:.2});
       var block=new T.Mesh(new T.BoxGeometry(1.76,.08,1.24),pageMat);
       block.position.y=-.03; block.castShadow=true; block.receiveShadow=true; root.add(block);
       function pageCanvas(){
-        var c=document.createElement('canvas'); c.width=256; c.height=340; return c;
+        var c=document.createElement('canvas'); c.width=512; c.height=680; return c;
       }
       var lc=pageCanvas(), rc=pageCanvas();
       var lt=new T.CanvasTexture(lc), rt=new T.CanvasTexture(rc);
@@ -1819,20 +1819,20 @@ try{
         x.clearRect(0,0,cv.width,cv.height);
         x.fillStyle='#f7f1e4'; x.fillRect(0,0,cv.width,cv.height);
         x.fillStyle='rgba(120,90,60,.12)';
-        if(side==='left') x.fillRect(cv.width-14,0,14,cv.height); else x.fillRect(0,0,14,cv.height);
+        if(side==='left') x.fillRect(cv.width-28,0,28,cv.height); else x.fillRect(0,0,28,cv.height);
         x.textAlign='center';
         x.fillStyle='#8a5a2b';
-        x.font='bold 30px "Aref Ruqaa", serif';
-        x.fillText(sp.t,cv.width/2,62);
+        x.font='bold 58px "Aref Ruqaa", serif';
+        x.fillText(sp.t,cv.width/2,124);
         x.strokeStyle='rgba(138,90,43,.45)'; x.lineWidth=1.5;
-        x.beginPath(); x.moveTo(54,80); x.lineTo(cv.width-54,80); x.stroke();
+        x.beginPath(); x.moveTo(108,160); x.lineTo(cv.width-108,160); x.stroke();
         x.fillStyle='#2c2118';
-        x.font='22px "Aref Ruqaa", serif';
-        var words=sp.b.split(' '), line='', y=124;
+        x.font='44px "Aref Ruqaa", serif';
+        var words=sp.b.split(' '), line='', y=248;
         for(var i=0;i<words.length;i++){
           var test=line?line+' '+words[i]:words[i];
-          if(x.measureText(test).width>cv.width-52 && line){
-            x.fillText(line,cv.width/2,y); y+=34; line=words[i];
+          if(x.measureText(test).width>cv.width-104 && line){
+            x.fillText(line,cv.width/2,y); y+=68; line=words[i];
           } else line=test;
         }
         if(line) x.fillText(line,cv.width/2,y);
@@ -2475,4 +2475,4 @@ try{
 
 </script>
 </body>
-  </html>
+                        </html>
