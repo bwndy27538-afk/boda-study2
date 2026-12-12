@@ -1403,7 +1403,12 @@ window.__init3D=function(){
       var lidEdge=new T.Mesh(new T.BoxGeometry(2.04,.05,1.39),brass);
       lidEdge.position.set(0,.01,.66); hinge.add(lidEdge);
       var band1=new T.Mesh(new T.BoxGeometry(2.06,.07,1.41),brass); band1.position.y=-.79; root.add(band1);
-      var band2=new T.Mesh(new T.BoxGeometry(2.06,.07,1.41),brass); band2.position.y=.16; root.add(band2);
+      var rim=[[0,.1,.69,2.08,.07,.07],[0,.1,-.69,2.08,.07,.07],[-.99,.1,0,.07,.07,1.45],[.99,.1,0,.07,.07,1.45]];
+      for(var ri=0;ri<rim.length;ri++){
+        var rq=rim[ri];
+        var rm=new T.Mesh(new T.BoxGeometry(rq[3],rq[4],rq[5]),brass);
+        rm.position.set(rq[0],rq[1],rq[2]); rm.castShadow=true; root.add(rm);
+      }
       var bracket=new T.BoxGeometry(.13,.13,.13);
       [[-.98,-.8,.66],[.98,-.8,.66],[-.98,-.8,-.66],[.98,-.8,-.66],[-.98,.15,.66],[.98,.15,.66],[-.98,.15,-.66],[.98,.15,-.66]].forEach(function(q){
         var m=new T.Mesh(bracket,brass); m.position.set(q[0],q[1],q[2]); m.castShadow=true; root.add(m);
@@ -2296,4 +2301,4 @@ try{
 
 </script>
 </body>
-           </html>
+      </html>
