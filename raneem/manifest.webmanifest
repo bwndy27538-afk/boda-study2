@@ -1,0 +1,17 @@
+{
+  "name": "عبد الرحمن ورنيم",
+  "short_name": "boda",
+  "description": "عالم صغير عملتهولك بإيدي يا رنيم",
+  "start_url": "https://bwndy27538-afk.github.io/boda-study2/raneem/",
+  "scope": "https://bwndy27538-afk.github.io/boda-study2/raneem/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0d0708",
+  "theme_color": "#0d0708",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {"src": "https://lh3.googleusercontent.com/d/19bG2rvwak5KCFZITc737DyKbLIpxzAPi=w180", "sizes": "180x180", "type": "image/jpeg", "purpose": "any"},
+    {"src": "https://lh3.googleusercontent.com/d/19bG2rvwak5KCFZITc737DyKbLIpxzAPi=w512", "sizes": "512x512", "type": "image/jpeg", "purpose": "any"}
+  ]
+}
