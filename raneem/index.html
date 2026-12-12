@@ -1303,15 +1303,15 @@ window.__init3D=function(){
     function world(canvasId, camZ, build){
       var cv=$(canvasId); if(!cv)return null;
       var r=mkRenderer(cv,true); if(!r)return null;
-      r.toneMapping=T.ACESFilmicToneMapping; r.toneMappingExposure=.92;
+      r.toneMapping=T.ACESFilmicToneMapping; r.toneMappingExposure=.8;
       r.outputEncoding=T.sRGBEncoding;
       r.shadowMap.enabled=true; r.shadowMap.type=T.PCFSoftShadowMap;
       var env=envMap(r);
       var sc=new T.Scene();
       var cam=new T.PerspectiveCamera(34,1,.1,100); cam.position.set(0,.9,camZ); cam.lookAt(0,0,0);
       var root=new T.Group(); sc.add(root);
-      sc.add(new T.HemisphereLight(0x9fd0e8,0x081a24,.32));
-      var key=new T.DirectionalLight(0xffeccd,1.7); key.position.set(4,7,6); key.castShadow=true;
+      sc.add(new T.HemisphereLight(0x8fc0d8,0x06141c,.22));
+      var key=new T.DirectionalLight(0xffeccd,1.25); key.position.set(4,7,6); key.castShadow=true;
       key.shadow.mapSize.width=1024; key.shadow.mapSize.height=1024; key.shadow.radius=4;
       key.shadow.camera.near=1; key.shadow.camera.far=25; key.shadow.camera.left=-4; key.shadow.camera.right=4;
       key.shadow.camera.top=4; key.shadow.camera.bottom=-4; sc.add(key);
@@ -1355,7 +1355,7 @@ window.__init3D=function(){
 
     /* memory chest */
     world('boxCanvas',5.0,function(sc,root,cam,env){
-      var wood=new T.MeshStandardMaterial({color:0x10303c,roughness:.74,metalness:.02,envMap:env,envMapIntensity:.25});
+      var wood=new T.MeshStandardMaterial({color:0x0a1f29,roughness:.78,metalness:.02,envMap:env,envMapIntensity:.25});
       var brass=new T.MeshStandardMaterial({color:0xcf9a34,roughness:.3,metalness:.95,envMap:env,envMapIntensity:.85});
       var body=new T.Mesh(bevelled(2.0,1.0,1.35,.06),wood);
       body.position.y=-.32; body.castShadow=true; body.receiveShadow=true; root.add(body);
@@ -2026,4 +2026,4 @@ window.__init3D=function(){
 
 </script>
 </body>
-                     </html>
+        </html>
