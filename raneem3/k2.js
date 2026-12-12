@@ -164,12 +164,12 @@ window.__init3D=function(){
     /* memory chest */
     world('boxCanvas',5.0,function(sc,root,cam,env){
       cam.position.set(0,1.5,4.2); cam.lookAt(0,-.14,0);
-      var wood=new T.MeshStandardMaterial({color:0x4a2c15,roughness:.5,metalness:.05,envMap:env,envMapIntensity:.4,emissive:0x000000,emissiveIntensity:0});
+      var wood=new T.MeshStandardMaterial({color:0x2b1809,roughness:.58,metalness:.05,envMap:env,envMapIntensity:.22,emissive:0x000000,emissiveIntensity:0});
       var brass=goldMat(env);
       var body=new T.Mesh(bevelled(2.0,.8,1.35,.06),wood);
       body.position.y=-.42; body.castShadow=true; body.receiveShadow=true; root.add(body);
       /* open rim: four walls above the body, leaving a real cavity */
-      var wallMat=new T.MeshStandardMaterial({color:0x38200f,roughness:.62,metalness:.02,envMap:env,envMapIntensity:.3});
+      var wallMat=new T.MeshStandardMaterial({color:0x1e1005,roughness:.66,metalness:.02,envMap:env,envMapIntensity:.18});
       var walls=[[0,.08,.63,1.9,.2,.09],[0,.08,-.63,1.9,.2,.09],[-.955,.08,0,.09,.2,1.35],[.955,.08,0,.09,.2,1.35]];
       for(var wi=0;wi<walls.length;wi++){
         var wq=walls[wi];
@@ -399,9 +399,9 @@ try{
     var mapApi=world('mapCanvas',5.6,function(sc,root,cam,env){
       cam.position.set(0,2.2,5.6); cam.lookAt(0,-.06,0);
       var R=6.0, CY=-5.55;
-      var globe=new T.Mesh(new T.SphereGeometry(R,64,40),new T.MeshStandardMaterial({color:0xdcc49c,roughness:.82,metalness:.04,envMap:env,envMapIntensity:.45}));
+      var globe=new T.Mesh(new T.SphereGeometry(R,64,40),new T.MeshStandardMaterial({color:0xd0a877,roughness:.85,metalness:.04,envMap:env,envMapIntensity:.45}));
       globe.position.y=CY; sc.add(globe);
-      var grid=new T.Mesh(new T.SphereGeometry(R+.012,28,18),new T.MeshBasicMaterial({color:new T.Color(0x8a6234).convertSRGBToLinear(),wireframe:true,transparent:true,opacity:.46}));
+      var grid=new T.Mesh(new T.SphereGeometry(R+.012,28,18),new T.MeshBasicMaterial({color:new T.Color(0x8a6234).convertSRGBToLinear(),wireframe:true,transparent:true,opacity:.36}));
       grid.position.y=CY; sc.add(grid);
       function onGlobe(x,z){
         var y=Math.sqrt(Math.max(.01,R*R-x*x-z*z));
@@ -426,8 +426,8 @@ try{
         var H=.5; s.position.copy(pos); s.scale.set(H*(c.width/c.height),H,1); s.renderOrder=5; root.add(s);
         return s;
       }
-      label('مصر','#3f1d05',A.clone().add(new T.Vector3(-.02,.46,.32)));
-      label('السعودية','#3f1d05',B.clone().add(new T.Vector3(-.16,.46,.32)));
+      label('مصر','#3f1d05',A.clone().add(new T.Vector3(-.36,.56,.24)));
+      label('السعودية','#3f1d05',B.clone().add(new T.Vector3(-.30,.56,.28)));
       var mid=A.clone().add(B).multiplyScalar(.5); mid.y+=.78; mid.z+=.22;
       var curve=new T.QuadraticBezierCurve3(A,mid,B);
       var glowTube=new T.Mesh(new T.TubeGeometry(curve,72,.07,8,false),new T.MeshBasicMaterial({color:new T.Color(0xffc45c).convertSRGBToLinear(),transparent:true,opacity:.2,depthWrite:false}));
