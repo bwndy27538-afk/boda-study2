@@ -1794,7 +1794,7 @@ try{
     /* ---------- 3D notebook: flip a page, read a day ---------- */
     try{
     var bookApi=world('bookCanvas',3.0,function(sc,root,cam,env){
-      cam.position.set(0,1.28,1.95); cam.lookAt(0,-.02,0);
+      cam.position.set(0,2.32,1.62); cam.lookAt(0,-.03,0);
       var spreads=[
         {t:'٢٧ / ٧',b:'أول يوم اتكلمنا. غمزة شات، ومكنتش أعرف إن اليوم ده هيقسّم حياتي نصين.'},
         {t:'١٢ / ١٢',b:'اليوم اللي بقى تاريخنا. مش محتاج أفتكره، هو ثابت جوّايا.'},
@@ -1803,10 +1803,16 @@ try{
         {t:'المسافة',b:'بيني وبينك بحر وصحرا، وأنا بحسبها بالساعات لحد ما أشوفك.'},
         {t:'وعد',b:'الدفتر ده مش هيكمل لوحده. كل صفحة جاية هتتكتب معاكي.'}
       ];
-      var coverMat=new T.MeshStandardMaterial({color:0x48141f,roughness:.62,metalness:.12,envMap:env,envMapIntensity:.35});
+      var coverMat=new T.MeshStandardMaterial({color:0x3a1019,roughness:.72,metalness:.1,envMap:env,envMapIntensity:.3});
+      var shc=document.createElement('canvas'); shc.width=shc.height=128;
+      var sx2=shc.getContext('2d'), sg=sx2.createRadialGradient(64,64,4,64,64,64);
+      sg.addColorStop(0,'rgba(0,0,0,.62)'); sg.addColorStop(.6,'rgba(0,0,0,.28)'); sg.addColorStop(1,'rgba(0,0,0,0)');
+      sx2.fillStyle=sg; sx2.fillRect(0,0,128,128);
+      var shp=new T.Mesh(new T.PlaneGeometry(2.6,2.1),new T.MeshBasicMaterial({map:new T.CanvasTexture(shc),transparent:true,depthWrite:false}));
+      shp.rotation.x=-Math.PI/2; shp.position.y=-.152; root.add(shp);
       var back=new T.Mesh(bevelled(1.9,.08,1.35,.03),coverMat);
       back.position.y=-.1; back.castShadow=true; back.receiveShadow=true; root.add(back);
-      var pageMat=new T.MeshStandardMaterial({color:0xf4ecdd,roughness:.95,metalness:0,envMap:env,envMapIntensity:.2});
+      var pageMat=new T.MeshStandardMaterial({color:0xe8dcc4,roughness:.95,metalness:0,envMap:env,envMapIntensity:.2});
       var block=new T.Mesh(new T.BoxGeometry(1.76,.08,1.24),pageMat);
       block.position.y=-.03; block.castShadow=true; block.receiveShadow=true; root.add(block);
       function pageCanvas(){
@@ -1872,7 +1878,7 @@ try{
         root.rotation.y=Math.sin(t*.25)*.1;
         root.position.y=Math.sin(t*.8)*.02;
       } };
-    },{noGround:true,exposure:.95});
+    },{noGround:true,exposure:.82});
     window.__toy3d.book=bookApi;
     }catch(e){}
 
@@ -2475,4 +2481,4 @@ try{
 
 </script>
 </body>
-                        </html>
+              </html>
