@@ -1303,21 +1303,21 @@ window.__init3D=function(){
     function world(canvasId, camZ, build){
       var cv=$(canvasId); if(!cv)return null;
       var r=mkRenderer(cv,true); if(!r)return null;
-      r.toneMapping=T.ACESFilmicToneMapping; r.toneMappingExposure=1.18;
+      r.toneMapping=T.ACESFilmicToneMapping; r.toneMappingExposure=.92;
       r.outputEncoding=T.sRGBEncoding;
       r.shadowMap.enabled=true; r.shadowMap.type=T.PCFSoftShadowMap;
       var env=envMap(r);
       var sc=new T.Scene(); sc.environment=env;
       var cam=new T.PerspectiveCamera(34,1,.1,100); cam.position.set(0,.9,camZ); cam.lookAt(0,0,0);
       var root=new T.Group(); sc.add(root);
-      sc.add(new T.HemisphereLight(0xbfe6ff,0x0a1f2b,.55));
-      var key=new T.DirectionalLight(0xfff1d6,2.4); key.position.set(4,7,6); key.castShadow=true;
+      sc.add(new T.HemisphereLight(0x9fd0e8,0x081a24,.32));
+      var key=new T.DirectionalLight(0xffeccd,1.7); key.position.set(4,7,6); key.castShadow=true;
       key.shadow.mapSize.width=1024; key.shadow.mapSize.height=1024; key.shadow.radius=4;
       key.shadow.camera.near=1; key.shadow.camera.far=25; key.shadow.camera.left=-4; key.shadow.camera.right=4;
       key.shadow.camera.top=4; key.shadow.camera.bottom=-4; sc.add(key);
-      var rim=new T.DirectionalLight(0x2ec4b6,1.4); rim.position.set(-6,3,-5); sc.add(rim);
-      var glow=new T.PointLight(0xe8b64c,.7,9); glow.position.set(0,1.4,2.2); sc.add(glow);
-      var ground=new T.Mesh(new T.CircleGeometry(3.2,48),new T.ShadowMaterial({opacity:.34}));
+      var rim=new T.DirectionalLight(0x2ec4b6,.9); rim.position.set(-6,3,-5); sc.add(rim);
+      var glow=new T.PointLight(0xe8b64c,.45,9); glow.position.set(0,1.4,2.2); sc.add(glow);
+      var ground=new T.Mesh(new T.CircleGeometry(3.2,48),new T.ShadowMaterial({opacity:.5}));
       ground.rotation.x=-Math.PI/2; ground.position.y=-1.02; ground.receiveShadow=true; sc.add(ground);
       var api=build(sc,root,cam,env)||{};
       var live=false,raf=null,t0=performance.now();
@@ -1325,7 +1325,7 @@ window.__init3D=function(){
         if(!live){raf=null;return} raf=requestAnimationFrame(frame);
         var t=(performance.now()-t0)/1000;
         if(api.tick)api.tick(t);
-        glow.intensity=.55+Math.sin(t*1.6)*.18;
+        glow.intensity=.38+Math.sin(t*1.6)*.12;
         r.render(sc,cam);
       }
       function start(){ if(live)return; live=true; sizeTo(cv,r,cam); frame() }
@@ -1355,15 +1355,18 @@ window.__init3D=function(){
 
     /* memory chest */
     world('boxCanvas',5.0,function(sc,root,cam,env){
-      var wood=new T.MeshStandardMaterial({color:0x1b3d4d,roughness:.62,metalness:.08,envMap:env,envMapIntensity:.7});
-      var brass=new T.MeshStandardMaterial({color:0xe8b64c,roughness:.24,metalness:1,envMap:env,envMapIntensity:1.5});
+      var wood=new T.MeshStandardMaterial({color:0x10303c,roughness:.74,metalness:.02,envMap:env,envMapIntensity:.25});
+      var brass=new T.MeshStandardMaterial({color:0xcf9a34,roughness:.3,metalness:.95,envMap:env,envMapIntensity:.85});
       var body=new T.Mesh(bevelled(2.0,1.0,1.35,.06),wood);
       body.position.y=-.32; body.castShadow=true; body.receiveShadow=true; root.add(body);
       var hinge=new T.Group(); hinge.position.set(0,.2,-.66); root.add(hinge);
-      var lidGeo=new T.CylinderGeometry(.68,.68,1.35,36,1,false,0,Math.PI);
+      var lidGeo=new T.CylinderGeometry(.66,.66,1.34,40,1,false,0,Math.PI);
       var lid=new T.Mesh(lidGeo,wood);
-      lid.rotation.z=Math.PI/2; lid.rotation.y=Math.PI/2; lid.position.set(0,0,.66);
+      lid.rotation.x=Math.PI/2; lid.rotation.z=Math.PI;
+      lid.position.set(0,0,0);
       lid.castShadow=true; hinge.add(lid);
+      var lidTrim=new T.Mesh(new T.BoxGeometry(1.36,.05,1.4),brass);
+      lidTrim.position.set(0,-.02,.0); lidTrim.rotation.y=Math.PI/2; lidTrim.position.z=.0; hinge.add(lidTrim);
       var band1=new T.Mesh(new T.BoxGeometry(2.06,.07,1.41),brass); band1.position.y=-.79; root.add(band1);
       var band2=new T.Mesh(new T.BoxGeometry(2.06,.07,1.41),brass); band2.position.y=.16; root.add(band2);
       var bracket=new T.BoxGeometry(.16,.16,.16);
@@ -2024,4 +2027,4 @@ window.__init3D=function(){
 
 </script>
 </body>
-</html>
+        </html>
