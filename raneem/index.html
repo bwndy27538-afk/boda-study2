@@ -272,6 +272,7 @@ footer{text-align:center;font-size:10px;letter-spacing:.3em;color:rgba(189,169,1
 #starFieldCanvas{max-width:340px;height:240px}
 #mapCanvas{max-width:380px;height:290px;-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 96%);mask-image:linear-gradient(180deg,#000 62%,transparent 96%)}
 #slotCanvas{max-width:360px;height:260px}
+#houseCanvas{max-width:340px;height:250px}
 body:not(.no3d) .membox,body:not(.no3d) .bottle,body:not(.no3d) .jar{display:none}
 body.no3d .t3d{display:none}
 .toy{margin-top:24px;display:flex;flex-direction:column;align-items:center;gap:16px}
@@ -756,6 +757,17 @@ body.otheros .otheronly{display:block}
         <canvas class="t3d" id="jarCanvas"></canvas><div class="jar" id="jar"><div class="jar-neck"></div><div class="jar-body"></div><div class="jar-paper" style="left:22px;top:52px;transform:rotate(-8deg)"></div><div class="jar-paper" style="left:64px;top:70px;transform:rotate(6deg)"></div><div class="jar-paper" style="left:40px;top:104px;transform:rotate(-3deg)"></div></div>
         <button class="tbtn ghost" id="jarBtn">اسحبي وعد</button>
         <div class="tpanel" id="jarTxt">البرطمان مليان… لسه.</div>
+      </div>
+    </section>
+
+    <section id="houseSec">
+      <div class="chapnum">حاجة بعيدة</div>
+      <h2 class="sec">بيتنا الصغير</h2>
+      <div class="rule"></div>
+      <p class="under reveal">البيت ده لسه فاضي، ومستني حد يولّع نوره. دوسي على الشباك.</p>
+      <div class="toy">
+        <canvas class="t3d" id="houseCanvas"></canvas>
+        <div class="tpanel" id="houseTxt">لسه الضلمة… دوسي على الشباك.</div>
       </div>
     </section>
 
@@ -1723,6 +1735,50 @@ try{
       } };
     },{noGround:true,exposure:.95});
     window.__toy3d.slot=slotApi;
+
+    /* ---------- 3D little house: tap the window, the light comes on ---------- */
+    try{
+    var houseApi=world('houseCanvas',4.4,function(sc,root,cam,env){
+      cam.position.set(1.25,1.45,4.05); cam.lookAt(0,.12,0);
+      var wallMat=new T.MeshStandardMaterial({color:0xd9d0c0,roughness:.88,metalness:.02,envMap:env,envMapIntensity:.22});
+      var roofMat=new T.MeshStandardMaterial({color:0x3a1d1a,roughness:.82,metalness:.05,envMap:env,envMapIntensity:.3});
+      var base=new T.Mesh(bevelled(1.7,1.1,1.5,.05),wallMat);
+      base.position.y=-.35; base.castShadow=true; base.receiveShadow=true; root.add(base);
+      var rs=new T.Shape();
+      rs.moveTo(-1.0,0); rs.lineTo(1.0,0); rs.lineTo(0,.7); rs.closePath();
+      var rg=new T.ExtrudeGeometry(rs,{depth:1.6,bevelEnabled:true,bevelSize:.04,bevelThickness:.04,bevelSegments:2});
+      rg.center();
+      var roof=new T.Mesh(rg,roofMat);
+      roof.position.y=.55; roof.castShadow=true; root.add(roof);
+      var door=new T.Mesh(bevelled(.34,.6,.06,.02),new T.MeshStandardMaterial({color:0x2a1410,roughness:.7,metalness:.05,envMap:env,envMapIntensity:.25}));
+      door.position.set(-.3,-.62,.75); root.add(door);
+      var knob=new T.Mesh(new T.SphereGeometry(.035,12,10),goldMat(env)); knob.position.set(-.17,-.64,.81); root.add(knob);
+      var winMat=new T.MeshStandardMaterial({color:0x241708,emissive:0xffb347,emissiveIntensity:0,roughness:.4,metalness:.1,envMap:env,envMapIntensity:.3});
+      var win=new T.Mesh(bevelled(.44,.38,.05,.02),winMat); win.position.set(.36,-.42,.75); root.add(win);
+      var winFrame=new T.Mesh(new T.BoxGeometry(.5,.44,.03),roofMat); winFrame.position.set(.36,-.42,.73); root.add(winFrame);
+      var winHalo=halo(1.0,0); winHalo.position.set(.36,-.42,1.0); root.add(winHalo);
+      var lamp=new T.PointLight(0xffb347,0,4.5); lamp.position.set(.36,-.38,.95); root.add(lamp);
+      var chim=new T.Mesh(new T.BoxGeometry(.2,.55,.2),roofMat); chim.position.set(.48,.8,-.22); chim.castShadow=true; root.add(chim);
+      var hg2=heartGeo(); hg2.scale(.42,.42,.42);
+      var hheart=new T.Mesh(hg2,goldMat(env,{emissiveIntensity:1.2}));
+      hheart.rotation.x=Math.PI; hheart.position.set(0,1.42,0); root.add(hheart);
+      var hh2=halo(.55,.32); hh2.position.copy(hheart.position); root.add(hh2);
+      var on=false, level=0, cv=$('houseCanvas');
+      if(cv)cv.addEventListener('click',function(){ on=!on; if(window.__houseTap)window.__houseTap(on) });
+      return { tick:function(t){
+        level+=((on?1:0)-level)*.07;
+        winMat.emissiveIntensity=level*1.6;
+        winHalo.material.opacity=level*.5;
+        lamp.intensity=level*1.2;
+        hheart.position.y=1.42+Math.sin(t*1.3)*.05;
+        hh2.position.y=hheart.position.y;
+        hheart.rotation.y=Math.sin(t*.8)*.4;
+        root.rotation.y=Math.sin(t*.22)*.14;
+      } };
+    },{exposure:.85});
+    window.__toy3d.house=houseApi;
+    }catch(e){}
+
 }catch(e){}
 
   })();
@@ -2176,6 +2232,19 @@ try{
   var starLines=['النجمة دي اسمها رنيم، وأنا أول واحد سجّلها.','لو بصيتي للسما بالليل، واحدة منهم بس بتعرف ضحكتك.','النجمة دي هتفضل في مكانها مهما بعدنا.','كل نجمة في السما عايزة تبقي اسمها حاجة حلوة زيك.','النجمة دي مش صغيرة، إنتي بس بعيدة.'];
   window.__starTap=function(i){ typer(starTxt, starLines[((i%5)+5)%5], 24) };
 
+  /* 6b. little house */
+  var houseTxt=$('houseTxt'), houseN=0;
+  var houseLines=[
+    'نوّرتِ البيت من أول مرة، وأنا لسه بجهزه.',
+    'الشباك ده هيفضل مفتوح على الطريق اللي جاي من عندك.',
+    'أنا مش بحلم ببيت كبير… بحلم بحد يستناني فيه.'
+  ];
+  window.__houseTap=function(on){
+    if(!houseTxt)return;
+    if(on){ typer(houseTxt, houseLines[houseN%houseLines.length], 22); houseN++ }
+    else typer(houseTxt, 'طب ليه طفيتيه… سيبيه منوّر.', 20);
+  };
+
   /* 7. promise jar */
   var jarBtn=$('jarBtn'), jarTxt=$('jarTxt');
   var promises=[
@@ -2302,4 +2371,4 @@ try{
 
 </script>
 </body>
-           </html>
+  </html>
