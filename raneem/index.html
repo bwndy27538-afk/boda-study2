@@ -1188,17 +1188,17 @@ window.__init3D=function(){
       }
       function loadClip(i,done){
         if(pending[i])return;
-        pending[i]={cbs:[done],left:3};
-        ['a','b','c'].forEach(function(suf){
+        pending[i]={cbs:[done]};
+        var seq=['a','b','c'], n=0;
+        function nextPart(){
+          if(n>=seq.length){ var st=pending[i]; pending[i]=null; collect(i); st.cbs.forEach(function(f){try{f()}catch(e){}}); return }
           var sc=document.createElement('script');
-          sc.src='v'+(i+1)+suf+'.js';
-          sc.onload=sc.onerror=function(){
-            var st=pending[i]; if(!st)return;
-            st.left--;
-            if(st.left<=0){ pending[i]=null; collect(i); st.cbs.forEach(function(f){try{f()}catch(e){}}) }
-          };
+          sc.src='v'+(i+1)+seq[n]+'.js';
+          sc.onload=function(){ n++; nextPart() };
+          sc.onerror=function(){ n++; nextPart() };
           document.body.appendChild(sc);
-        });
+        }
+        nextPart();
       }
       function busy(card,on){
         var t=card.querySelector('.vgnum');
