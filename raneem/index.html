@@ -268,6 +268,9 @@ footer{text-align:center;font-size:10px;letter-spacing:.3em;color:rgba(189,169,1
 #progress.show{display:block}
 @media (max-width:360px){.mems{grid-template-columns:1fr}.mem{height:130px}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.t3d{display:block;width:100%;max-width:320px;height:230px;margin:0 auto;touch-action:pan-y}
+body:not(.no3d) .membox,body:not(.no3d) .bottle,body:not(.no3d) .jar{display:none}
+body.no3d .t3d{display:none}
 .toy{margin-top:24px;display:flex;flex-direction:column;align-items:center;gap:16px}
 .tbtn{font-family:'Aref Ruqaa',serif;font-size:15.5px;color:#06121b;background:linear-gradient(180deg,#f0c766,#d9a23a);
   border:0;border-radius:999px;padding:12px 28px;box-shadow:0 16px 34px -16px rgba(232,182,76,.85);cursor:pointer;
@@ -677,7 +680,7 @@ body.otheros .otheronly{display:block}
       <div class="rule"></div>
       <p class="under reveal">دوسي على الصندوق… كل دوسة بتفتح ذكرى من اللي محفوظة عندي.</p>
       <div class="toy">
-        <div class="membox" id="memBox"><div class="membox-body"></div><div class="membox-lid"></div><div class="membox-note">دوسي عليه</div></div>
+        <canvas class="t3d" id="boxCanvas"></canvas><div class="membox" id="memBox"><div class="membox-body"></div><div class="membox-lid"></div><div class="membox-note">دوسي عليه</div></div>
         <div class="tpanel" id="memBoxTxt">لسه مقفول… افتحيه.</div>
       </div>
     </section>
@@ -688,7 +691,7 @@ body.otheros .otheronly{display:block}
       <div class="rule"></div>
       <p class="under reveal">كتبتها وسيبتها تمشي في البحر لحد ما توصلك.</p>
       <div class="toy">
-        <div class="bottle" id="bottle"><div class="bottle-neck"></div><div class="bottle-cork"></div><div class="bottle-body"></div><div class="bottle-paper"></div></div>
+        <canvas class="t3d" id="bottleCanvas"></canvas><div class="bottle" id="bottle"><div class="bottle-neck"></div><div class="bottle-cork"></div><div class="bottle-body"></div><div class="bottle-paper"></div></div>
         <div class="tpanel" id="bottleTxt">دوسي على الزجاجة تقريها.</div>
       </div>
     </section>
@@ -747,7 +750,7 @@ body.otheros .otheronly{display:block}
       <div class="rule"></div>
       <p class="under reveal">كل ورقة جوّه فيها وعد… اسحبي واحدة واقريها.</p>
       <div class="toy">
-        <div class="jar" id="jar"><div class="jar-neck"></div><div class="jar-body"></div><div class="jar-paper" style="left:22px;top:52px;transform:rotate(-8deg)"></div><div class="jar-paper" style="left:64px;top:70px;transform:rotate(6deg)"></div><div class="jar-paper" style="left:40px;top:104px;transform:rotate(-3deg)"></div></div>
+        <canvas class="t3d" id="jarCanvas"></canvas><div class="jar" id="jar"><div class="jar-neck"></div><div class="jar-body"></div><div class="jar-paper" style="left:22px;top:52px;transform:rotate(-8deg)"></div><div class="jar-paper" style="left:64px;top:70px;transform:rotate(6deg)"></div><div class="jar-paper" style="left:40px;top:104px;transform:rotate(-3deg)"></div></div>
         <button class="tbtn ghost" id="jarBtn">اسحبي وعد</button>
         <div class="tpanel" id="jarTxt">البرطمان مليان… لسه.</div>
       </div>
@@ -1257,6 +1260,104 @@ window.__init3D=function(){
     return {w:w,h:h};
   }
   function visible(el){var b=el.getBoundingClientRect();return b.bottom>-80&&b.top<window.innerHeight+80}
+  /* ---------- 3D toys: memory box, bottle, promise jar ---------- */
+  (function(){
+    function scene(canvasId, camZ, build){
+      var cv=$(canvasId); if(!cv)return null;
+      var r=mkRenderer(cv,true); if(!r)return null;
+      var sc=new T.Scene();
+      var cam=new T.PerspectiveCamera(36,1,.1,100); cam.position.set(0,0,camZ);
+      var g=new T.Group(); sc.add(g);
+      sc.add(new T.AmbientLight(0xffffff,.5));
+      var d1=new T.DirectionalLight(0xffe0b0,1.15); d1.position.set(3,4,6); sc.add(d1);
+      var d2=new T.DirectionalLight(0x2ec4b6,.75); d2.position.set(-5,-3,4); sc.add(d2);
+      var api=build(sc,g,cam)||{};
+      var running=false;
+      function frame(){
+        if(!running)return;
+        g.rotation.y+=api.spin||.0045;
+        if(api.tick)api.tick();
+        r.render(sc,cam);
+        requestAnimationFrame(frame);
+      }
+      function start(){ if(running)return; running=true; sizeTo(cv,r,cam); frame() }
+      function stop(){ running=false }
+      if('IntersectionObserver' in window){
+        var io=new IntersectionObserver(function(es){
+          for(var i=0;i<es.length;i++){ es[i].isIntersecting?start():stop() }
+        },{rootMargin:'150px'});
+        io.observe(cv);
+      } else start();
+      window.addEventListener('resize',function(){ if(running)sizeTo(cv,r,cam) });
+      return api;
+    }
+
+    /* memory box */
+    scene('boxCanvas',4.6,function(sc,g){
+      var wood=new T.MeshStandardMaterial({color:0x14313f,roughness:.72,metalness:.15});
+      var gold=new T.MeshStandardMaterial({color:0xe8b64c,roughness:.35,metalness:.75});
+      var base=new T.Mesh(new T.BoxGeometry(1.9,1.0,1.35),wood); g.add(base);
+      var trim=new T.Mesh(new T.BoxGeometry(1.96,.06,1.41),gold); trim.position.y=.5; g.add(trim);
+      var hinge=new T.Group(); hinge.position.set(0,.52,-.675); g.add(hinge);
+      var lid=new T.Mesh(new T.BoxGeometry(1.96,.14,1.41),wood); lid.position.set(0,.07,.675); hinge.add(lid);
+      var lidTrim=new T.Mesh(new T.BoxGeometry(2.0,.03,1.45),gold); lidTrim.position.set(0,.15,.675); hinge.add(lidTrim);
+      var heart=new T.Mesh(new T.TorusKnotGeometry(.12,.045,64,8),gold); heart.position.set(0,.2,.05); hinge.add(heart);
+      var open=false, target=0;
+      g.userData.click=function(){ open=!open; target=open?-1.55:0 };
+      var cv=$('boxCanvas');
+      if(cv)cv.addEventListener('click',function(){ g.userData.click(); var el=$('memBox'); if(el)el.click() });
+      return { tick:function(){
+        hinge.rotation.x += (target-hinge.rotation.x)*.09;
+        heart.rotation.y+=.02;
+        heart.rotation.x+=.01;
+      }, spin:.0035 };
+    });
+
+    /* bottle */
+    scene('bottleCanvas',4.4,function(sc,g){
+      var pts=[];
+      pts.push(new T.Vector2(0,-1.1));
+      pts.push(new T.Vector2(.42,-1.05));
+      pts.push(new T.Vector2(.46,-.7));
+      pts.push(new T.Vector2(.46,.25));
+      pts.push(new T.Vector2(.4,.5));
+      pts.push(new T.Vector2(.18,.72));
+      pts.push(new T.Vector2(.16,1.0));
+      pts.push(new T.Vector2(.19,1.06));
+      pts.push(new T.Vector2(0,1.06));
+      var glass=new T.MeshPhysicalMaterial({color:0x2ec4b6,transparent:true,opacity:.34,roughness:.12,metalness:0,clearcoat:1});
+      var bottle=new T.Mesh(new T.LatheGeometry(pts,64),glass); g.add(bottle);
+      var cork=new T.Mesh(new T.CylinderGeometry(.17,.19,.26,24),new T.MeshStandardMaterial({color:0xd9a23a,roughness:.85}));
+      cork.position.y=1.14; g.add(cork);
+      var roll=new T.Mesh(new T.CylinderGeometry(.1,.1,.8,16),new T.MeshStandardMaterial({color:0xf7f2e8,roughness:.9}));
+      roll.position.y=-.2; roll.rotation.z=.3; g.add(roll);
+      var up=false, ty=1.14;
+      var cv=$('bottleCanvas');
+      if(cv)cv.addEventListener('click',function(){ up=!up; ty=up?1.42:1.14; var el=$('bottle'); if(el)el.click() });
+      return { tick:function(){ cork.position.y += (ty-cork.position.y)*.1; cork.rotation.z = up?.35:0; roll.rotation.y+=.01 }, spin:.005 };
+    });
+
+    /* promise jar */
+    scene('jarCanvas',4.4,function(sc,g){
+      var glass=new T.MeshPhysicalMaterial({color:0xe8b64c,transparent:true,opacity:.2,roughness:.1,metalness:0,clearcoat:1});
+      var jar=new T.Mesh(new T.CylinderGeometry(.62,.62,1.7,40,1,true),glass); g.add(jar);
+      var bottom=new T.Mesh(new T.CircleGeometry(.62,40),new T.MeshStandardMaterial({color:0xe8b64c,transparent:true,opacity:.3}));
+      bottom.rotation.x=-Math.PI/2; bottom.position.y=-.85; g.add(bottom);
+      var lid=new T.Mesh(new T.CylinderGeometry(.66,.66,.14,40),new T.MeshStandardMaterial({color:0xd9a23a,roughness:.5,metalness:.4}));
+      lid.position.y=.9; g.add(lid);
+      var paperMat=new T.MeshStandardMaterial({color:0xf7f2e8,roughness:.9});
+      var papers=[];
+      for(var i=0;i<7;i++){
+        var pp=new T.Mesh(new T.BoxGeometry(.26,.1,.18),paperMat);
+        pp.position.set((Math.random()-.5)*.6,-.6+Math.random()*.9,(Math.random()-.5)*.6);
+        pp.rotation.set(Math.random(),Math.random(),Math.random());
+        g.add(pp); papers.push(pp);
+      }
+      var cv2=$('jarCanvas'); if(cv2)cv2.addEventListener('click',function(){ var el=$('jar'); if(el)el.click() });
+      return { tick:function(){ for(var i=0;i<papers.length;i++){ papers[i].rotation.y+=.006; papers[i].rotation.x+=.003 } }, spin:.004 };
+    });
+  })();
+
 
     var HERO_FIX='https://lh3.googleusercontent.com/d/19bG2rvwak5KCFZITc737DyKbLIpxzAPi=w1200';
     var heroSrc=HERO_FIX||IMG_HERO;
