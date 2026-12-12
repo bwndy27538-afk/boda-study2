@@ -14,9 +14,7 @@
 .kch::after{transform-origin:right;transition:opacity .6s var(--ease)}
 
 /* dark sections: readable panel + hairline */
-.kink .kch h2,.ktoy-dark .kch h2{letter-spacing:-.01em}
-.ktoy-dark .kpanel{color:rgba(247,241,230,.9);text-shadow:0 1px 18px rgba(0,0,0,.5)}
-.kink .kpanel{color:rgba(247,241,230,.88)}
+.kband .kch h2,.ktoy .kch h2{letter-spacing:-.01em}
 
 /* touch feedback on every tappable thing */
 .kbtn,.kappbtn,.kfin-btn,.fchip,.kb-item,.kprom-item,.khitem button,.kq button,.qcard button,
@@ -30,8 +28,8 @@
 
 /* film strip edges fade */
 .kfilmwrap{position:relative}
-.kfilmwrap::after{content:'';position:absolute;top:0;bottom:0;left:0;width:26px;pointer-events:none;
-  background:linear-gradient(90deg,var(--paper),transparent)}
+.kfilmwrap::after{content:'';position:absolute;top:0;bottom:0;left:0;width:10px;pointer-events:none;
+  background:linear-gradient(90deg,rgba(248,242,231,.9),transparent)}
 
 /* cinema rows: hover poster wash on pointer devices */
 @media (hover:hover){
@@ -63,4 +61,4 @@ body.no3d .kstage{padding:26px 14px}
 body.no3d .kpanel{color:var(--ink3)}
 
 /* small polish: selection inside dark sections */
-.kink ::selection,.kfinale ::selection{background:rgba(247,241,230,.22)}
+.kfinale ::selection{background:rgba(191,90,52,.2)}
