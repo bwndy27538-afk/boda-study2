@@ -1739,9 +1739,9 @@ try{
     /* ---------- 3D little house: tap the window, the light comes on ---------- */
     try{
     var houseApi=world('houseCanvas',4.4,function(sc,root,cam,env){
-      cam.position.set(1.25,1.45,4.05); cam.lookAt(0,.12,0);
-      var wallMat=new T.MeshStandardMaterial({color:0xd9d0c0,roughness:.88,metalness:.02,envMap:env,envMapIntensity:.22});
-      var roofMat=new T.MeshStandardMaterial({color:0x3a1d1a,roughness:.82,metalness:.05,envMap:env,envMapIntensity:.3});
+      cam.position.set(1.3,1.5,4.6); cam.lookAt(0,.3,0);
+      var wallMat=new T.MeshStandardMaterial({color:0xbdb2a0,roughness:.88,metalness:.02,envMap:env,envMapIntensity:.22});
+      var roofMat=new T.MeshStandardMaterial({color:0x1c0d0c,roughness:.82,metalness:.05,envMap:env,envMapIntensity:.3});
       var base=new T.Mesh(bevelled(1.7,1.1,1.5,.05),wallMat);
       base.position.y=-.35; base.castShadow=true; base.receiveShadow=true; root.add(base);
       var rs=new T.Shape();
@@ -1756,21 +1756,21 @@ try{
       var winMat=new T.MeshStandardMaterial({color:0x241708,emissive:0xffb347,emissiveIntensity:0,roughness:.4,metalness:.1,envMap:env,envMapIntensity:.3});
       var win=new T.Mesh(bevelled(.44,.38,.05,.02),winMat); win.position.set(.36,-.42,.75); root.add(win);
       var winFrame=new T.Mesh(new T.BoxGeometry(.5,.44,.03),roofMat); winFrame.position.set(.36,-.42,.73); root.add(winFrame);
-      var winHalo=halo(1.0,0); winHalo.position.set(.36,-.42,1.0); root.add(winHalo);
+      var winHalo=halo(.5,0); winHalo.position.set(.36,-.42,.92); root.add(winHalo);
       var lamp=new T.PointLight(0xffb347,0,4.5); lamp.position.set(.36,-.38,.95); root.add(lamp);
       var chim=new T.Mesh(new T.BoxGeometry(.2,.55,.2),roofMat); chim.position.set(.48,.8,-.22); chim.castShadow=true; root.add(chim);
       var hg2=heartGeo(); hg2.scale(.42,.42,.42);
       var hheart=new T.Mesh(hg2,goldMat(env,{emissiveIntensity:1.2}));
-      hheart.rotation.x=Math.PI; hheart.position.set(0,1.42,0); root.add(hheart);
+      hheart.rotation.x=Math.PI; hheart.position.set(0,1.12,0); root.add(hheart);
       var hh2=halo(.55,.32); hh2.position.copy(hheart.position); root.add(hh2);
       var on=false, level=0, cv=$('houseCanvas');
       if(cv)cv.addEventListener('click',function(){ on=!on; if(window.__houseTap)window.__houseTap(on) });
       return { tick:function(t){
         level+=((on?1:0)-level)*.07;
-        winMat.emissiveIntensity=level*1.6;
-        winHalo.material.opacity=level*.5;
-        lamp.intensity=level*1.2;
-        hheart.position.y=1.42+Math.sin(t*1.3)*.05;
+        winMat.emissiveIntensity=level*.85;
+        winHalo.material.opacity=level*.3;
+        lamp.intensity=level*.7;
+        hheart.position.y=1.12+Math.sin(t*1.3)*.05;
         hh2.position.y=hheart.position.y;
         hheart.rotation.y=Math.sin(t*.8)*.4;
         root.rotation.y=Math.sin(t*.22)*.14;
@@ -2371,4 +2371,4 @@ try{
 
 </script>
 </body>
-  </html>
+                       </html>
