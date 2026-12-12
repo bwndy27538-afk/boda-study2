@@ -1141,6 +1141,8 @@ $('revealBtn').onclick=function(){
 /* ============================================================
    3D ENGINE — real WebGL scenes (three.js)
    ============================================================ */
+    /* videos: each clip is embedded as three base64 parts (v<n>a/b/c.js), loaded on tap */
+    try{
     /* videos: each clip is embedded as three base64 parts (v<n>a/b/c.js) and is fetched only when its card is tapped */
     (function(){
       var grid=$('vgrid'); if(!grid)return;
@@ -1233,6 +1235,8 @@ $('revealBtn').onclick=function(){
         io.observe($('vidSec')||grid);
       }
     })();
+    }catch(e){}
+
   function fillPhotos(){
 
 window.__init3D=function(){
