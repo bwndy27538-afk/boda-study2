@@ -732,7 +732,9 @@ function startFlip(){
 /* ============================================================
    4. gate
    ============================================================ */
+var unlocked=false;
 function openGate(){
+  if(unlocked)return;
   var s=$('sGate'); s.classList.remove('gone');
   $('sFlip').classList.add('hide');
   setTimeout(function(){$('sFlip').classList.add('gone')},950);
@@ -752,6 +754,7 @@ function okPw(v){
 }
 function tryPw(){
   if(okPw($('pw').value)){
+    unlocked=true;
     $('hint').textContent='صح… أهلاً بيكي';
     $('sGate').classList.add('hide');
     setTimeout(function(){$('sGate').classList.add('gone');enterWorld()},900);
