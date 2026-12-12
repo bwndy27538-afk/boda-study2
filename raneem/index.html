@@ -270,8 +270,8 @@ footer{text-align:center;font-size:10px;letter-spacing:.3em;color:rgba(189,169,1
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 .t3d{display:block;width:100%;max-width:320px;height:230px;margin:0 auto;touch-action:pan-y}
 #starFieldCanvas{max-width:340px;height:240px}
-#mapCanvas{max-width:360px;height:250px}
-#slotCanvas{max-width:340px;height:210px}
+#mapCanvas{max-width:380px;height:290px}
+#slotCanvas{max-width:360px;height:260px}
 body:not(.no3d) .membox,body:not(.no3d) .bottle,body:not(.no3d) .jar{display:none}
 body.no3d .t3d{display:none}
 .toy{margin-top:24px;display:flex;flex-direction:column;align-items:center;gap:16px}
@@ -1354,10 +1354,47 @@ window.__init3D=function(){
 
     /* memory chest */
     world('boxCanvas',5.0,function(sc,root,cam,env){
+      cam.position.set(0,1.7,4.9); cam.lookAt(0,-.12,0);
       var wood=new T.MeshStandardMaterial({color:0x040a14,roughness:.72,metalness:.02,envMap:env,envMapIntensity:.14,emissive:0x000000,emissiveIntensity:0});
       var brass=goldMat(env);
-      var body=new T.Mesh(bevelled(2.0,1.0,1.35,.06),wood);
-      body.position.y=-.32; body.castShadow=true; body.receiveShadow=true; root.add(body);
+      var body=new T.Mesh(bevelled(2.0,.8,1.35,.06),wood);
+      body.position.y=-.42; body.castShadow=true; body.receiveShadow=true; root.add(body);
+      /* open rim: four walls above the body, leaving a real cavity */
+      var wallMat=new T.MeshStandardMaterial({color:0x060e18,roughness:.78,metalness:.02,envMap:env,envMapIntensity:.12});
+      var walls=[[0,.08,.63,1.9,.2,.09],[0,.08,-.63,1.9,.2,.09],[-.955,.08,0,.09,.2,1.35],[.955,.08,0,.09,.2,1.35]];
+      for(var wi=0;wi<walls.length;wi++){
+        var wq=walls[wi];
+        var wm=new T.Mesh(new T.BoxGeometry(wq[3],wq[4],wq[5]),wallMat);
+        wm.position.set(wq[0],wq[1],wq[2]); wm.castShadow=true; wm.receiveShadow=true; root.add(wm);
+      }
+      /* velvet tray with the keepsakes on it */
+      var trayMat=new T.MeshStandardMaterial({color:0x120a10,roughness:.95,metalness:0,envMap:env,envMapIntensity:.1});
+      var tray=new T.Mesh(bevelled(1.78,.16,1.13,.04),trayMat);
+      tray.position.y=.05; tray.receiveShadow=true; root.add(tray);
+      /* folded paper */
+      var paperMat=new T.MeshStandardMaterial({color:0xf3e9d6,roughness:.92,metalness:0,envMap:env,envMapIntensity:.25});
+      var note=new T.Mesh(bevelled(.44,.05,.32,.02),paperMat);
+      note.position.set(-.42,.14,.06); note.rotation.y=.28; note.castShadow=true; root.add(note);
+      var note2=new T.Mesh(bevelled(.3,.03,.22,.015),paperMat);
+      note2.position.set(-.3,.19,.02); note2.rotation.y=-.15; note2.castShadow=true; root.add(note2);
+      /* small brass key */
+      var key=new T.Group(); key.position.set(.34,.16,-.16); key.rotation.y=-.5; root.add(key);
+      var shaft=new T.Mesh(new T.CylinderGeometry(.018,.018,.34,10),brass);
+      shaft.rotation.z=Math.PI/2; key.add(shaft);
+      var bow=new T.Mesh(new T.TorusGeometry(.075,.018,8,20),brass);
+      bow.position.x=-.2; key.add(bow);
+      var t1=new T.Mesh(new T.BoxGeometry(.05,.02,.07),brass); t1.position.set(.14,-.03,0); key.add(t1);
+      var t2=new T.Mesh(new T.BoxGeometry(.05,.02,.045),brass); t2.position.set(.06,-.03,0); key.add(t2);
+      /* photo edge */
+      var pc=document.createElement('canvas'); pc.width=128; pc.height=96;
+      var px=pc.getContext('2d');
+      var pg2=px.createLinearGradient(0,0,128,96);
+      pg2.addColorStop(0,'#3a2b26'); pg2.addColorStop(.5,'#8a6a58'); pg2.addColorStop(1,'#241a18');
+      px.fillStyle=pg2; px.fillRect(0,0,128,96);
+      px.strokeStyle='#f7f2e8'; px.lineWidth=7; px.strokeRect(3.5,3.5,121,89);
+      var photo=new T.Mesh(new T.BoxGeometry(.34,.012,.26),new T.MeshStandardMaterial({map:new T.CanvasTexture(pc),roughness:.6,metalness:0,envMap:env,envMapIntensity:.3}));
+      photo.position.set(.18,.135,.3); photo.rotation.y=-.22; photo.castShadow=true; root.add(photo);
+      var cavGlow=new T.PointLight(0xffcf7a,0,2.6); cavGlow.position.set(0,.5,.05); root.add(cavGlow);
       var hinge=new T.Group(); hinge.position.set(0,.2,-.66); root.add(hinge);
       var lid=new T.Mesh(bevelled(2.0,.2,1.35,.06),wood);
       lid.position.set(0,.1,.66); lid.castShadow=true; hinge.add(lid);
@@ -1381,6 +1418,7 @@ window.__init3D=function(){
       var y0=0;
       return { tick:function(t){
         hinge.rotation.x += (target-hinge.rotation.x)*.11;
+        cavGlow.intensity=Math.max(0,-hinge.rotation.x)*.55;
         root.rotation.y = Math.sin(t*.35)*.22;
         root.position.y = Math.sin(t*.9)*.03;
       } };
@@ -1544,8 +1582,8 @@ try{
 try{
     /* ---------- 3D map: Egypt to Saudi, a heart on the arc ---------- */
     try{
-    var mapApi=world('mapCanvas',5.2,function(sc,root,cam,env){
-      cam.position.set(0,2.15,5.0); cam.lookAt(0,.12,0);
+    var mapApi=world('mapCanvas',5.6,function(sc,root,cam,env){
+      cam.position.set(0,2.35,5.6); cam.lookAt(0,.02,0);
       var R=6.0, CY=-5.55;
       var globe=new T.Mesh(new T.SphereGeometry(R,64,40),new T.MeshBasicMaterial({color:new T.Color(0x0c1f30).convertSRGBToLinear()}));
       globe.position.y=CY; sc.add(globe);
@@ -1566,21 +1604,21 @@ try{
         var c=document.createElement('canvas'); c.width=256; c.height=64;
         var x=c.getContext('2d'); x.font='30px "Aref Ruqaa", serif'; x.textAlign='center'; x.textBaseline='middle';
         x.fillStyle=col; x.fillText(txt,128,34);
-        var s=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),transparent:true,depthWrite:false}));
-        s.position.copy(pos); s.scale.set(.52,.13,1); root.add(s);
+        var s=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),transparent:true,depthWrite:false,depthTest:false}));
+        s.position.copy(pos); s.scale.set(.56,.14,1); s.renderOrder=5; root.add(s);
       }
-      label('مصر','rgba(140,240,224,1)',A.clone().add(new T.Vector3(-.1,.34,.06)));
-      label('السعودية','rgba(248,212,136,1)',B.clone().add(new T.Vector3(.14,.34,.06)));
+      label('مصر','#8ff2e2',A.clone().add(new T.Vector3(-.16,.3,.3)));
+      label('السعودية','#f8d488',B.clone().add(new T.Vector3(.2,.3,.3)));
       var mid=A.clone().add(B).multiplyScalar(.5); mid.y+=.78; mid.z+=.22;
       var curve=new T.QuadraticBezierCurve3(A,mid,B);
       var glowTube=new T.Mesh(new T.TubeGeometry(curve,72,.055,8,false),new T.MeshBasicMaterial({color:new T.Color(0xffd479).convertSRGBToLinear(),transparent:true,opacity:.1,depthWrite:false}));
       root.add(glowTube);
       var tube=new T.Mesh(new T.TubeGeometry(curve,72,.019,8,false),new T.MeshBasicMaterial({color:new T.Color(0xffd479).convertSRGBToLinear(),transparent:true,opacity:.85}));
       root.add(tube);
-      var hg=heartGeo(); hg.scale(.52,.52,.52);
+      var hg=heartGeo(); hg.scale(.4,.4,.4);
       var heart=new T.Mesh(hg,goldMat(env,{emissiveIntensity:1.15}));
       heart.rotation.x=Math.PI; heart.position.copy(A); root.add(heart);
-      var hh=halo(.42,.5); root.add(hh);
+      var hh=halo(.34,.5); root.add(hh);
       var tp=0, flying=false, t0=0;
       function fly(){ if(flying)return; flying=true; t0=performance.now(); tp=0 }
       return { fly:fly, tick:function(t){
@@ -1605,45 +1643,52 @@ try{
 
 try{
     /* ---------- 3D slot machine: three brass drums ---------- */
-    var slotApi=world('slotCanvas',4.4,function(sc,root,cam,env){
-      cam.position.set(0,.55,4.4); cam.lookAt(0,-.05,0);
+    var slotApi=world('slotCanvas',3.9,function(sc,root,cam,env){
+      cam.position.set(0,.42,3.9); cam.lookAt(0,-.02,0);
       var brass=goldMat(env);
       var bodyMat=new T.MeshStandardMaterial({color:0x0f1a2b,roughness:.55,metalness:.25,envMap:env,envMapIntensity:.4});
-      var cab=new T.Mesh(bevelled(2.78,1.9,.5,.09),bodyMat);
+      var cab=new T.Mesh(bevelled(2.9,2.1,.5,.09),bodyMat);
       cab.position.z=-.42; cab.castShadow=true; cab.receiveShadow=true; root.add(cab);
       function bar(w,h,d,x,y,z){
         var m=new T.Mesh(new T.BoxGeometry(w,h,d),brass); m.position.set(x,y,z); m.castShadow=true; root.add(m); return m;
       }
-      bar(2.8,.1,.62,0,.9,.02);
-      bar(2.8,.1,.62,0,-.9,.02);
-      bar(.1,1.9,.62,-1.35,0,.02);
-      bar(.1,1.9,.62,1.35,0,.02);
-      bar(.07,1.8,.5,-.46,0,.06);
-      bar(.07,1.8,.5,.46,0,.06);
-      var topGlow=halo(.9,.3); topGlow.position.set(0,1.0,.1); root.add(topGlow);
+      bar(2.92,.1,.62,0,1.0,.02);
+      bar(2.92,.1,.62,0,-1.0,.02);
+      bar(.1,2.1,.62,-1.41,0,.02);
+      bar(.1,2.1,.62,1.41,0,.02);
+      bar(.07,2.0,.5,-.48,0,.06);
+      bar(.07,2.0,.5,.48,0,.06);
+      var topGlow=halo(1.0,.32); topGlow.position.set(0,1.12,.1); root.add(topGlow);
       var drums=[],cvs=[],texs=[];
       for(var i=0;i<3;i++){
-        var g=new T.Group(); g.rotation.z=-Math.PI/2; g.position.set(-.92+i*.92,0,-.05); root.add(g);
-        var drum=new T.Mesh(new T.CylinderGeometry(.46,.46,.9,32,1,true),
+        var g=new T.Group(); g.rotation.z=-Math.PI/2; g.position.set(-.96+i*.96,0,-.05); root.add(g);
+        var drum=new T.Mesh(new T.CylinderGeometry(.46,.46,1.02,32,1,true),
           new T.MeshStandardMaterial({color:0x0b1420,roughness:.34,metalness:.7,envMap:env,envMapIntensity:.55,side:T.DoubleSide,emissive:0x080f18,emissiveIntensity:.6}));
         drum.rotation.y=Math.random()*3; g.add(drum); drums.push(drum);
         for(var k=0;k<7;k++){
           var ring=new T.Mesh(new T.TorusGeometry(.462,.011,6,32),brass);
-          ring.rotation.x=Math.PI/2; ring.position.y=-.42+k*.14; g.add(ring);
+          ring.rotation.x=Math.PI/2; ring.position.y=-.45+k*.15; g.add(ring);
         }
         var c=document.createElement('canvas'); c.width=256; c.height=128;
         var tx=new T.CanvasTexture(c); cvs.push(c); texs.push(tx);
-        var pl=new T.Mesh(new T.PlaneGeometry(.84,.42),new T.MeshBasicMaterial({map:tx,transparent:true,depthWrite:false}));
-        pl.position.set(-.92+i*.92,.02,.46); root.add(pl);
+        var pl=new T.Mesh(new T.PlaneGeometry(.88,.44),new T.MeshBasicMaterial({map:tx,transparent:true,depthWrite:false}));
+        pl.position.set(-.96+i*.96,.02,.47); root.add(pl);
       }
       var spinning=false, finals=['','',''], pools=null, spinT0=0, cyc=[0,0,0];
       function draw(i,w){
         var c=cvs[i], x=c.getContext('2d');
         x.clearRect(0,0,c.width,c.height);
-        x.font='bold 56px "Aref Ruqaa", serif';
+        var fs=78;
+        x.font='bold '+fs+'px "Aref Ruqaa", serif';
+        var wd=x.measureText(w).width;
+        if(wd>0){
+          var fit=Math.floor(fs*c.width*.88/wd);
+          fs=Math.max(34,Math.min(96,fit));
+          x.font='bold '+fs+'px "Aref Ruqaa", serif';
+        }
         x.textAlign='center'; x.textBaseline='middle';
-        x.shadowColor='rgba(232,182,76,.8)'; x.shadowBlur=16;
-        x.fillStyle='#f6dc9a'; x.fillText(w,128,66);
+        x.shadowColor='rgba(232,182,76,.85)'; x.shadowBlur=14;
+        x.fillStyle='#f8e2a6'; x.fillText(w,128,68);
         texs[i].needsUpdate=true;
       }
       draw(0,'؟'); draw(1,'؟'); draw(2,'؟');
@@ -2251,4 +2296,4 @@ try{
 
 </script>
 </body>
-        </html>
+           </html>
