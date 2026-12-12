@@ -53,8 +53,6 @@
 
     reel.rotation.x=-.42; reel.rotation.z=.16;
 
-    var glow=new T.Mesh(new T.SphereGeometry(3.4,24,18),new T.MeshBasicMaterial({color:0x3a1c0c,transparent:true,opacity:.16,side:T.BackSide}));
-    scene.add(glow);
 
     live=true; booted=true;
     resize(); tick(0);
