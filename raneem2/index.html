@@ -518,7 +518,7 @@ body::before{opacity:.35;mix-blend-mode:multiply}
   background:linear-gradient(160deg,#2a1f2e,#150f18 70%);
   border-color:rgba(232,182,76,.34);
 }
-#starSec .tpanel,#mapSec .tpanel,#globeSec .tpanel{color:#f0e2c8}
+#starSec .tpanel,#mapSec .tpanel,#globeSec .tpanel{color:#f0e2c8;background:none!important;border-color:transparent!important;box-shadow:none!important}
 #mapSec .toy .maplab{background:rgba(255,253,247,.92);color:#3a2a1c;border-color:rgba(176,133,47,.5);text-shadow:none}
 #mapSec .maplab-eg{color:#12695f;border-color:rgba(18,105,95,.45);text-shadow:none}
 #mapSec .maplab-sa{color:#8a5f16;text-shadow:none}
@@ -2317,13 +2317,13 @@ try{
     }
     var geo=new T.ExtrudeGeometry(heartShape(),{depth:2.4,bevelEnabled:true,bevelSegments:12,steps:2,bevelSize:.7,bevelThickness:.7,curveSegments:28});
     geo.center(); geo.scale(.10,.10,.10);
-    var mat=new T.MeshPhysicalMaterial({color:0xd8a24a,metalness:.5,roughness:.2,clearcoat:1,clearcoatRoughness:.12,reflectivity:.9,emissive:0x5a2a00,emissiveIntensity:.28});
+    var mat=new T.MeshPhysicalMaterial({color:0xd99a2b,metalness:.32,roughness:.34,clearcoat:.7,clearcoatRoughness:.2,reflectivity:.6,emissive:0x8a4a00,emissiveIntensity:.38});
     var heart=new T.Mesh(geo,mat); heart.rotation.x=Math.PI; group.add(heart); group.scale.setScalar(.92);
 
     var wire=new T.LineSegments(new T.EdgesGeometry(geo,24),new T.LineBasicMaterial({color:0xfff0c8,transparent:true,opacity:.16}));
     wire.rotation.x=Math.PI; wire.scale.setScalar(1.012); group.add(wire);
 
-    sc.add(new T.AmbientLight(0xfffaf0,.95));
+    sc.add(new T.AmbientLight(0xfff4e2,.7));
     var k=new T.PointLight(0xffffff,1.5,30); k.position.set(4,5,7); sc.add(k);
     var p=new T.PointLight(0xffb3cf,1.9,26); p.position.set(-5,-3,4); sc.add(p);
     var b=new T.PointLight(0xffd9a0,1.5,24); b.position.set(0,4,-6); sc.add(b);
@@ -3014,4 +3014,4 @@ try{
 </script>
 </body>
 
-  </html>
+                                                   </html>
