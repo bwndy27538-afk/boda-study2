@@ -1130,32 +1130,6 @@ $('revealBtn').onclick=function(){
 /* ============================================================
    3D ENGINE — real WebGL scenes (three.js)
    ============================================================ */
-window.__init3D=function(){
-  try{fillPhotos()}catch(e){}
-  if(!window.THREE){document.body.classList.add('no3d');return}
-  var T=THREE, DPR=Math.min(window.devicePixelRatio||1,2);
-  var REDUCED=(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-
-  function mkRenderer(canvas,alpha){
-    try{
-      var r=new T.WebGLRenderer({canvas:canvas,antialias:true,alpha:!!alpha,powerPreference:'high-performance'});
-      r.setPixelRatio(DPR); r.outputEncoding=T.sRGBEncoding;
-      return r;
-    }catch(e){
-      document.body.classList.add('no3d');
-      try{canvas.style.display='none'}catch(e2){}
-      return null;
-    }
-  }
-  function sizeTo(canvas,r,cam){
-    var w=canvas.clientWidth||canvas.parentNode.clientWidth||360;
-    var h=canvas.clientHeight||canvas.parentNode.clientHeight||360;
-    r.setSize(w,h,false);
-    cam.aspect=w/h; cam.updateProjectionMatrix();
-    return {w:w,h:h};
-  }
-  function visible(el){var b=el.getBoundingClientRect();return b.bottom>-80&&b.top<window.innerHeight+80}
-
     /* videos: each clip is embedded as three base64 parts (v<n>a/b/c.js) and is fetched only when its card is tapped */
     (function(){
       var grid=$('vgrid'); if(!grid)return;
@@ -1249,6 +1223,33 @@ window.__init3D=function(){
       }
     })();
   function fillPhotos(){
+
+window.__init3D=function(){
+  try{fillPhotos()}catch(e){}
+  if(!window.THREE){document.body.classList.add('no3d');return}
+  var T=THREE, DPR=Math.min(window.devicePixelRatio||1,2);
+  var REDUCED=(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  function mkRenderer(canvas,alpha){
+    try{
+      var r=new T.WebGLRenderer({canvas:canvas,antialias:true,alpha:!!alpha,powerPreference:'high-performance'});
+      r.setPixelRatio(DPR); r.outputEncoding=T.sRGBEncoding;
+      return r;
+    }catch(e){
+      document.body.classList.add('no3d');
+      try{canvas.style.display='none'}catch(e2){}
+      return null;
+    }
+  }
+  function sizeTo(canvas,r,cam){
+    var w=canvas.clientWidth||canvas.parentNode.clientWidth||360;
+    var h=canvas.clientHeight||canvas.parentNode.clientHeight||360;
+    r.setSize(w,h,false);
+    cam.aspect=w/h; cam.updateProjectionMatrix();
+    return {w:w,h:h};
+  }
+  function visible(el){var b=el.getBoundingClientRect();return b.bottom>-80&&b.top<window.innerHeight+80}
+
     if(IMG_HERO){var h=$('heroPhoto');if(h){h.style.backgroundImage='url("'+IMG_HERO+'")';h.classList.add('has');h.classList.remove('empty');h.textContent=''}}
     if(IMG_SLEEP){var s=$('sleepPhoto');if(s){s.style.backgroundImage='url("'+IMG_SLEEP+'")';s.classList.add('has');s.classList.remove('empty');s.textContent=''}}
     if(IMG_BDAY.length){var bw=$('bdayWrap');if(bw){
