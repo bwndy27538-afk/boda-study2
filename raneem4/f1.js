@@ -168,7 +168,7 @@ function splitLine(el){
     /* letterbox */
     var bh;
     if(p<0.045) bh=lerp(46,7,smooth01(p/0.045));
-    else if(p>0.945) bh=lerp(7,46,smooth01((p-0.945)/0.055));
+    else if(p>0.982) bh=lerp(7,42,smooth01((p-0.982)/0.018));
     else bh=7;
     var T=$('barT'), B=$('barB');
     if(T)T.style.height=bh.toFixed(2)+'%';
