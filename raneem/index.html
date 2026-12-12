@@ -1354,7 +1354,7 @@ window.__init3D=function(){
 
     /* memory chest */
     world('boxCanvas',5.0,function(sc,root,cam,env){
-      var wood=new T.MeshStandardMaterial({color:0x0a1424,roughness:.62,metalness:.05,envMap:env,envMapIntensity:.2,emissive:0x02060c,emissiveIntensity:.5});
+      var wood=new T.MeshStandardMaterial({color:0x040a14,roughness:.72,metalness:.02,envMap:env,envMapIntensity:.14,emissive:0x000000,emissiveIntensity:0});
       var brass=goldMat(env);
       var body=new T.Mesh(bevelled(2.0,1.0,1.35,.06),wood);
       body.position.y=-.32; body.castShadow=true; body.receiveShadow=true; root.add(body);
@@ -1374,7 +1374,7 @@ window.__init3D=function(){
       var plate=new T.Mesh(bevelled(.26,.3,.06,.03),brass); plate.position.set(0,-.32,.68); plate.castShadow=true; root.add(plate);
       var keyhole=new T.Mesh(new T.CylinderGeometry(.035,.035,.06,12),new T.MeshStandardMaterial({color:0x1a1208,roughness:.9}));
       keyhole.rotation.x=Math.PI/2; keyhole.position.set(0,-.3,.73); root.add(keyhole);
-      var plateHalo=halo(.85,.3); plateHalo.position.set(0,-.32,.82); root.add(plateHalo);
+      var plateHalo=halo(.5,.16); plateHalo.position.set(0,-.32,.8); root.add(plateHalo);
       var open=false, target=0;
       var cv=$('boxCanvas');
       if(cv)cv.addEventListener('click',function(){ open=!open; target=open?-1.75:0; var el=$('memBox'); if(el)el.click() });
@@ -2251,4 +2251,4 @@ try{
 
 </script>
 </body>
-                                           </html>
+        </html>
