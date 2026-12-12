@@ -1180,7 +1180,7 @@ window.__init3D=function(){
         if(window.BODA_POSTERS) POSTERS=window.BODA_POSTERS;
         if(window.BODA_V){
           for(var k=0;k<N;k++){
-            var raw=window.BODA_V[k];
+            var raw=window.BODA_V[k]||window.BODA_V[k+1];
             if(raw&&raw.indexOf('data:')!==0) raw='data:video/mp4;base64,'+raw;
             if(raw) VIDS[k]=raw;
           }
