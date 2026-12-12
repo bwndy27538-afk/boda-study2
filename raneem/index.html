@@ -1208,6 +1208,7 @@ window.__init3D=function(){
           var card=cards[i];
           var pb=card.querySelector('.vgplay'); if(pb&&pb.parentNode)pb.parentNode.removeChild(pb);
           card.style.backgroundImage='none'; card.style.aspectRatio='auto'; card.style.cursor='default';
+          card.style.gridColumn='1 / -1';
           card.appendChild(v);
           players[i]=v;
           v.addEventListener('play',function(){
