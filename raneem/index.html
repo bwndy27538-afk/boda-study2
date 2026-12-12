@@ -1897,19 +1897,19 @@ try{
     /* ---------- 3D music box: lid opens, disc spins, notes rise ---------- */
     try{
     var musicApi=world('musicCanvas',3.1,function(sc,root,cam,env){
-      cam.position.set(0,1.15,2.15); cam.lookAt(0,-.06,0);
+      cam.position.set(0,1.62,1.98); cam.lookAt(0,-.05,0);
       var shc2=document.createElement('canvas'); shc2.width=shc2.height=128;
       var sxx=shc2.getContext('2d'), sgg=sxx.createRadialGradient(64,64,4,64,64,64);
       sgg.addColorStop(0,'rgba(0,0,0,.55)'); sgg.addColorStop(.62,'rgba(0,0,0,.24)'); sgg.addColorStop(1,'rgba(0,0,0,0)');
       sxx.fillStyle=sgg; sxx.fillRect(0,0,128,128);
       var shq=new T.Mesh(new T.PlaneGeometry(2.3,1.9),new T.MeshBasicMaterial({map:new T.CanvasTexture(shc2),transparent:true,depthWrite:false}));
       shq.rotation.x=-Math.PI/2; shq.position.y=-.335; root.add(shq);
-      var brass=goldMat(env,{color:0xc79a3a,roughness:.3,emissiveIntensity:.42});
+      var brass=goldMat(env,{color:0xd8a942,roughness:.2,envMapIntensity:1.35,emissiveIntensity:.3});
       var body=new T.Mesh(bevelled(1.36,.44,.94,.06),brass);
       body.position.y=-.1; body.castShadow=true; body.receiveShadow=true; root.add(body);
       var velvet=new T.Mesh(new T.BoxGeometry(1.2,.02,.78),new T.MeshStandardMaterial({color:0x2a0710,roughness:.95,metalness:0}));
       velvet.position.y=.115; velvet.receiveShadow=true; root.add(velvet);
-      var disc=new T.Mesh(new T.CylinderGeometry(.34,.34,.035,44),goldMat(env,{color:0xe0b855,roughness:.18}));
+      var disc=new T.Mesh(new T.CylinderGeometry(.34,.34,.035,44),goldMat(env,{color:0xe8c05c,roughness:.12,envMapIntensity:1.5}));
       disc.position.set(0,.15,.02); disc.castShadow=true; root.add(disc);
       for(var i=0;i<3;i++){
         var ring=new T.Mesh(new T.TorusGeometry(.12+i*.09,.006,8,40),goldMat(env,{roughness:.5,emissiveIntensity:.2}));
@@ -1920,9 +1920,11 @@ try{
       var lidPivot=new T.Group(); lidPivot.position.set(0,.13,-.47); root.add(lidPivot);
       var lid=new T.Mesh(bevelled(1.36,.07,.94,.06),brass);
       lid.position.set(0,.02,.47); lid.castShadow=true; lidPivot.add(lid);
-      var lidHeart=new T.Mesh(heartGeo(),goldMat(env,{color:0xf0c96a,emissive:0x5a2a00,emissiveIntensity:.7}));
-      lidHeart.scale.set(.55,.55,.55); lidHeart.position.set(0,.075,.47); lidPivot.add(lidHeart);
-      var hh=halo(.9,.34); hh.position.set(0,.16,.47); lidPivot.add(hh);
+      var lidHeart=new T.Mesh(heartGeo(),goldMat(env,{color:0xf2cf72,emissive:0x5a2a00,emissiveIntensity:.75}));
+      lidHeart.scale.set(.34,.34,.34); lidHeart.rotation.x=-Math.PI/2; lidHeart.position.set(0,.052,.47); lidPivot.add(lidHeart);
+      var lidVelvet=new T.Mesh(new T.BoxGeometry(1.2,.015,.78),new T.MeshStandardMaterial({color:0x2a0710,roughness:.95,metalness:0}));
+      lidVelvet.position.set(0,-.012,.47); lidPivot.add(lidVelvet);
+      var hh=halo(.8,.3); hh.position.set(0,.09,.47); lidPivot.add(hh);
       var notes=[];
       for(var i=0;i<7;i++){
         var n=halo(.26,.0); n.position.set((Math.random()-.5)*.5,.3+Math.random()*.6,(Math.random()-.5)*.4);
@@ -1940,7 +1942,7 @@ try{
       if(cv2)cv2.addEventListener('click',toggle);
       return { toggle:toggle, tick:function(t){
         var dt=Math.min(.05,lastT?t-lastT:.016); lastT=t;
-        var target=open?-1.75:0;
+        var target=open?-1.24:0;
         lidPivot.rotation.x+= (target-lidPivot.rotation.x)*Math.min(1,dt*4.5);
         if(open) spin+=dt*1.4;
         disc.rotation.y=spin;
@@ -1949,7 +1951,7 @@ try{
           var y=((t*.35+u.ph)%1);
           nn.position.y=.24+y*1.05;
           nn.position.x=Math.sin(t*.7+u.ph)*.32;
-          nn.material.opacity=open? Math.max(0,(1-y)*.55) : 0;
+          nn.material.opacity=open? Math.max(0,(1-y)*.8) : 0;
         }
         hh.material.opacity=open?.34:.12;
         root.rotation.y=Math.sin(t*.3)*.12;
@@ -2564,4 +2566,4 @@ try{
 
 </script>
 </body>
-  </html>
+                                        </html>
