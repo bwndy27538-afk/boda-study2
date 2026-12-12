@@ -1904,7 +1904,7 @@ try{
       sxx.fillStyle=sgg; sxx.fillRect(0,0,128,128);
       var shq=new T.Mesh(new T.PlaneGeometry(2.3,1.9),new T.MeshBasicMaterial({map:new T.CanvasTexture(shc2),transparent:true,depthWrite:false}));
       shq.rotation.x=-Math.PI/2; shq.position.y=-.335; root.add(shq);
-      var brass=goldMat(env,{color:0xd9a83f,roughness:.17,metalness:1,envMapIntensity:1.7,emissive:0x000000,emissiveIntensity:0});
+      var brass=goldMat(env,{color:0xdcae4a,roughness:.24,metalness:.88,envMapIntensity:1.25,emissive:0x4a2e00,emissiveIntensity:.5});
       var body=new T.Mesh(bevelled(1.36,.44,.94,.06),brass);
       body.position.y=-.1; body.castShadow=true; body.receiveShadow=true; root.add(body);
       var velvet=new T.Mesh(new T.BoxGeometry(1.2,.02,.78),new T.MeshStandardMaterial({color:0x2a0710,roughness:.95,metalness:0}));
