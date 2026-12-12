@@ -13,9 +13,9 @@
 .w{display:inline-block;opacity:0;will-change:opacity,transform,filter}
 .cap{
   display:flex;flex-direction:column;justify-content:flex-end;
-  padding:0 30px 104px;text-align:center;
+  padding:0 30px 132px;text-align:center;
 }
-.cap.high{padding-bottom:130px}
+.cap.high{padding-bottom:156px}
 .scrim-b{
   background:linear-gradient(to top, rgba(6,4,3,.94) 0%, rgba(6,4,3,.55) 26%, rgba(6,4,3,0) 56%),
              linear-gradient(to bottom, rgba(6,4,3,.5), rgba(6,4,3,0) 24%);
@@ -61,7 +61,7 @@
   background:#0d0908 center/cover no-repeat;
   filter:saturate(.9) contrast(1.04);
 }
-.still.fade{opacity:.42;filter:saturate(.5) brightness(.7) blur(1px)}
+.still.fade{opacity:.5;filter:sepia(.34) saturate(.8) brightness(.62) contrast(1.05) blur(1.4px)}
 .still.sm,.still.xs,.still.half,.still.half2{
   border:1px solid rgba(198,154,76,.22);
   box-shadow:0 30px 70px rgba(0,0,0,.7), 0 0 0 7px rgba(10,7,5,.85);
@@ -141,7 +141,7 @@
 
 /* ---------- 7: the reel (3D) ---------- */
 .reelbox{
-  position:absolute;left:50%;top:44%;width:78vw;height:44vh;max-width:420px;
+  position:absolute;inset:auto;left:50%;top:42%;width:78vw;height:44vh;max-width:420px;
   transform:translate(-50%,-50%);
   display:grid;place-items:center;
 }
@@ -162,8 +162,9 @@
 /* ---------- 10: the letter ---------- */
 .grainbg{
   background:
-    radial-gradient(90% 60% at 50% 40%, rgba(60,30,20,.5), transparent 70%),
-    repeating-linear-gradient(0deg, rgba(255,235,200,.03) 0 1px, transparent 1px 3px);
+    radial-gradient(58% 34% at 50% 24%, rgba(226,158,84,.22), rgba(226,158,84,.05) 58%, transparent 76%),
+    radial-gradient(120% 70% at 50% 42%, rgba(74,34,20,.62), rgba(20,11,8,.2) 62%, transparent 100%),
+    repeating-linear-gradient(0deg, rgba(255,235,200,.026) 0 1px, transparent 1px 3px);
 }
 .letter{
   display:flex;flex-direction:column;justify-content:center;gap:30px;
@@ -191,8 +192,8 @@
   color:rgba(198,154,76,.78);
 }
 .fin-inst{
-  margin-top:26px;padding:12px 26px;border:1px solid rgba(198,154,76,.42);border-radius:2px;
-  font-family:var(--ser);font-size:15px;color:#f0dfbd;
-  background:linear-gradient(180deg,rgba(198,154,76,.14),rgba(198,154,76,.03));
-  box-shadow:0 12px 40px rgba(0,0,0,.5);
+  margin-top:26px;padding:13px 28px;border:1px solid rgba(226,180,104,.72);border-radius:2px;
+  font-family:var(--ser);font-size:16px;color:#fff4dd;letter-spacing:.02em;
+  background:linear-gradient(180deg,rgba(206,158,82,.34),rgba(150,108,50,.14));
+  box-shadow:0 14px 44px rgba(0,0,0,.62), 0 0 26px rgba(198,154,76,.18), inset 0 1px 0 rgba(255,232,186,.24);
 }
