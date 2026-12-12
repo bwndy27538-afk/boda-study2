@@ -18,6 +18,7 @@ function playSong(){
 /* ---------- projector player ---------- */
 (function(){
   var dock=$('dock'), btn=$('dkBtn'), fill=$('dkFill'), bar=$('dkBar'), disc=$('dkDisc');
+  var knob=$('dkKnob'), clock=$('dkTime');
   if(!dock||!btn)return;
   if(IMG_HERO) disc.style.backgroundImage='url("'+IMG_HERO+'")';
   function paint(){
@@ -30,14 +31,61 @@ function playSong(){
   });
   SONG.addEventListener('play',paint);
   SONG.addEventListener('pause',paint);
+  function mmss(t){
+    if(!isFinite(t)||t<0)t=0;
+    var m=Math.floor(t/60), s=Math.floor(t%60);
+    return ar(m)+':'+(s<10?'٠':'')+ar(s);
+  }
+  function paintAt(r){
+    if(fill) fill.style.width=(r*100).toFixed(2)+'%';
+    if(knob) knob.style.left=(r*100).toFixed(2)+'%';
+    if(clock) clock.textContent=mmss(r*(SONG.duration||0));
+  }
   SONG.addEventListener('timeupdate',function(){
+    if(dragging)return;
     var d=SONG.duration||0;
-    if(d>0&&fill) fill.style.width=(SONG.currentTime/d*100).toFixed(2)+'%';
+    if(d>0) paintAt(SONG.currentTime/d);
   });
-  if(bar) bar.addEventListener('click',function(e){
-    var r=bar.getBoundingClientRect(), x=(e.clientX-r.left)/r.width;
-    if(SONG.duration) try{ SONG.currentTime=Math.max(0,Math.min(SONG.duration,SONG.duration*x)) }catch(err){}
+  SONG.addEventListener('loadedmetadata',function(){
+    if(clock) clock.textContent=mmss(SONG.currentTime)+' / '+mmss(SONG.duration||0);
   });
+  SONG.addEventListener('durationchange',function(){
+    if(clock) clock.textContent=mmss(SONG.currentTime)+' / '+mmss(SONG.duration||0);
+  });
+  /* scrub: tap, or drag with a finger */
+  var dragging=false, wasPlaying=false;
+  function seekTo(clientX){
+    if(!bar)return 0;
+    var r=bar.getBoundingClientRect();
+    var x=Math.max(0,Math.min(1,(clientX-r.left)/Math.max(1,r.width)));
+    paintAt(x);
+    if(SONG.duration) try{ SONG.currentTime=Math.max(0,Math.min(SONG.duration-.05,SONG.duration*x)) }catch(err){}
+    return x;
+  }
+  if(bar){
+    bar.addEventListener('pointerdown',function(e){
+      dragging=true; wasPlaying=!SONG.paused;
+      try{ bar.setPointerCapture(e.pointerId) }catch(err){}
+      seekTo(e.clientX);
+      if(clock&&SONG.duration) clock.textContent=mmss(SONG.currentTime)+' / '+mmss(SONG.duration);
+      e.preventDefault();
+    });
+    bar.addEventListener('pointermove',function(e){
+      if(!dragging)return;
+      seekTo(e.clientX);
+      e.preventDefault();
+    });
+    function endDrag(e){
+      if(!dragging)return;
+      dragging=false;
+      seekTo(e.clientX);
+      if(clock&&SONG.duration) clock.textContent=mmss(SONG.currentTime)+' / '+mmss(SONG.duration);
+      if(wasPlaying) playSong();
+    }
+    bar.addEventListener('pointerup',endDrag);
+    bar.addEventListener('pointercancel',function(){ dragging=false });
+    bar.addEventListener('lostpointercapture',function(){ dragging=false });
+  }
   window.__dockPaint=paint;
 })();
 function dockShow(on){
