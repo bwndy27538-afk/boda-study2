@@ -4,7 +4,7 @@
 
 /* keep the player clear of the bottom bar and the home indicator */
 .dock{padding-bottom:calc(6px + env(safe-area-inset-bottom))}
-.cap{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+.cap{padding-bottom:calc(132px + env(safe-area-inset-bottom))}
 .fin{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
 
 /* short phones */
