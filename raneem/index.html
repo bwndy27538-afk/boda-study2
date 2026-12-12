@@ -277,6 +277,7 @@ footer{text-align:center;font-size:10px;letter-spacing:.3em;color:rgba(189,169,1
 #musicCanvas{max-width:340px;height:250px}
 body:not(.no3d) .membox,body:not(.no3d) .bottle,body:not(.no3d) .jar{display:none}
 body.no3d .t3d{display:none}
+#bookSec,#musicSec{display:none}
 .toy{margin-top:24px;display:flex;flex-direction:column;align-items:center;gap:16px}
 .tbtn{font-family:'Aref Ruqaa',serif;font-size:15.5px;color:#06121b;background:linear-gradient(180deg,#f0c766,#d9a23a);
   border:0;border-radius:999px;padding:12px 28px;box-shadow:0 16px 34px -16px rgba(232,182,76,.85);cursor:pointer;
@@ -1335,6 +1336,7 @@ window.__init3D=function(){
     function world(canvasId, camZ, build, opts){
       opts=opts||{};
       var cv=$(canvasId); if(!cv)return null;
+      if(canvasId==='bookCanvas'||canvasId==='musicCanvas')return null;
       var r=mkRenderer(cv,true); if(!r)return null;
       r.toneMapping=T.ACESFilmicToneMapping; r.toneMappingExposure=opts.exposure||.8;
       r.outputEncoding=T.sRGBEncoding;
@@ -2570,4 +2572,4 @@ try{
 
 </script>
 </body>
-                                        </html>
+  </html>
