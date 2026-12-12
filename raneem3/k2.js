@@ -399,9 +399,9 @@ try{
     var mapApi=world('mapCanvas',5.6,function(sc,root,cam,env){
       cam.position.set(0,2.2,5.6); cam.lookAt(0,-.06,0);
       var R=6.0, CY=-5.55;
-      var globe=new T.Mesh(new T.SphereGeometry(R,64,40),new T.MeshStandardMaterial({color:0xe3cfa9,roughness:.82,metalness:.04,envMap:env,envMapIntensity:.45}));
+      var globe=new T.Mesh(new T.SphereGeometry(R,64,40),new T.MeshStandardMaterial({color:0xdcc49c,roughness:.82,metalness:.04,envMap:env,envMapIntensity:.45}));
       globe.position.y=CY; sc.add(globe);
-      var grid=new T.Mesh(new T.SphereGeometry(R+.012,28,18),new T.MeshBasicMaterial({color:new T.Color(0x8a6234).convertSRGBToLinear(),wireframe:true,transparent:true,opacity:.62}));
+      var grid=new T.Mesh(new T.SphereGeometry(R+.012,28,18),new T.MeshBasicMaterial({color:new T.Color(0x8a6234).convertSRGBToLinear(),wireframe:true,transparent:true,opacity:.46}));
       grid.position.y=CY; sc.add(grid);
       function onGlobe(x,z){
         var y=Math.sqrt(Math.max(.01,R*R-x*x-z*z));
@@ -415,15 +415,19 @@ try{
       }
       marker(A,0xbf5a34); marker(B,0xb98a3c);
       function label(txt,col,pos){
-        var c=document.createElement('canvas'); c.width=384; c.height=96;
-        var x=c.getContext('2d'); x.font='bold 60px "Aref Ruqaa", serif'; x.textAlign='center'; x.textBaseline='middle';
-        x.shadowColor='rgba(255,251,242,1)'; x.shadowBlur=16;
-        x.fillStyle=col; x.fillText(txt,192,50); x.fillText(txt,192,50);
+        var FS=68, PAD=16, FONT='bold '+FS+'px "Aref Ruqaa", serif';
+        var mc=document.createElement('canvas').getContext('2d'); mc.font=FONT;
+        var tw=Math.ceil(mc.measureText(txt).width);
+        var c=document.createElement('canvas'); c.width=tw+PAD*2; c.height=FS+PAD*2;
+        var x=c.getContext('2d'); x.font=FONT; x.textAlign='center'; x.textBaseline='middle';
+        x.shadowColor='rgba(255,252,246,1)'; x.shadowBlur=14;
+        x.fillStyle=col; x.fillText(txt,c.width/2,c.height/2+3); x.fillText(txt,c.width/2,c.height/2+3);
         var s=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),transparent:true,depthWrite:false,depthTest:false,toneMapped:false}));
-        s.position.copy(pos); s.scale.set(1.5,.375,1); s.renderOrder=5; root.add(s);
+        var H=.5; s.position.copy(pos); s.scale.set(H*(c.width/c.height),H,1); s.renderOrder=5; root.add(s);
+        return s;
       }
-      label('مصر','#47220a',A.clone().add(new T.Vector3(.06,.38,.32)));
-      label('السعودية','#47220a',B.clone().add(new T.Vector3(.26,.38,.35)));
+      label('مصر','#3f1d05',A.clone().add(new T.Vector3(-.02,.46,.32)));
+      label('السعودية','#3f1d05',B.clone().add(new T.Vector3(-.16,.46,.32)));
       var mid=A.clone().add(B).multiplyScalar(.5); mid.y+=.78; mid.z+=.22;
       var curve=new T.QuadraticBezierCurve3(A,mid,B);
       var glowTube=new T.Mesh(new T.TubeGeometry(curve,72,.07,8,false),new T.MeshBasicMaterial({color:new T.Color(0xffc45c).convertSRGBToLinear(),transparent:true,opacity:.2,depthWrite:false}));
