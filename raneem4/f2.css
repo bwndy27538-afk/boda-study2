@@ -149,6 +149,18 @@
 }
 
 /* ---------- 7: the reel (3D) ---------- */
+.still.reel-bg{opacity:.5;filter:brightness(.62) saturate(.85) blur(16px) contrast(1.02)}
+.reelbox::before{
+  content:"";position:absolute;left:50%;top:50%;width:86%;height:78%;
+  transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(closest-side, rgba(226,168,96,.24), rgba(226,168,96,.07) 55%, transparent 78%);
+  filter:blur(14px);
+}
+.still.dt-bg{opacity:.6;filter:brightness(.78) saturate(.92) blur(3px) contrast(1.03)}
+.datebox::before{
+  content:"";position:absolute;inset:-4%;
+  background:radial-gradient(64% 34% at 50% 50%, rgba(8,5,4,.68) 0%, rgba(8,5,4,.34) 58%, rgba(8,5,4,0) 84%);
+}
 .reelbox{
   position:absolute;inset:auto;left:50%;top:42%;width:78vw;height:44vh;max-width:420px;
   transform:translate(-50%,-50%);
