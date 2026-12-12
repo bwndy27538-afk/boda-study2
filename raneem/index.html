@@ -1344,6 +1344,7 @@ window.__init3D=function(){
       return ENV;
     }
     var LIVE3D=[], MAX3D=2;
+    window.__live3d=function(){return LIVE3D.length};
     function world(canvasId, camZ, build, opts){
       opts=opts||{};
       var cv=document.getElementById(canvasId); if(!cv)return null;
@@ -2616,4 +2617,4 @@ try{
 
 </script>
 </body>
-  </html>
+      </html>
