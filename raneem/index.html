@@ -1156,7 +1156,6 @@ window.__init3D=function(){
   }
   function visible(el){var b=el.getBoundingClientRect();return b.bottom>-80&&b.top<window.innerHeight+80}
 
-  function fillPhotos(){
     /* videos: each clip is embedded as three base64 parts (v<n>a/b/c.js) and is fetched only when its card is tapped */
     (function(){
       var grid=$('vgrid'); if(!grid)return;
@@ -1249,6 +1248,7 @@ window.__init3D=function(){
         io.observe($('vidSec')||grid);
       }
     })();
+  function fillPhotos(){
     if(IMG_HERO){var h=$('heroPhoto');if(h){h.style.backgroundImage='url("'+IMG_HERO+'")';h.classList.add('has');h.classList.remove('empty');h.textContent=''}}
     if(IMG_SLEEP){var s=$('sleepPhoto');if(s){s.style.backgroundImage='url("'+IMG_SLEEP+'")';s.classList.add('has');s.classList.remove('empty');s.textContent=''}}
     if(IMG_BDAY.length){var bw=$('bdayWrap');if(bw){
