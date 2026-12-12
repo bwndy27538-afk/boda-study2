@@ -268,6 +268,59 @@ footer{text-align:center;font-size:10px;letter-spacing:.3em;color:rgba(189,169,1
 #progress.show{display:block}
 @media (max-width:360px){.mems{grid-template-columns:1fr}.mem{height:130px}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.toy{margin-top:24px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.tbtn{font-family:'Aref Ruqaa',serif;font-size:15.5px;color:#06121b;background:linear-gradient(180deg,#f0c766,#d9a23a);
+  border:0;border-radius:999px;padding:12px 28px;box-shadow:0 16px 34px -16px rgba(232,182,76,.85);cursor:pointer;
+  -webkit-tap-highlight-color:transparent}
+.tbtn.ghost{background:transparent;color:var(--ink);border:1px solid rgba(232,182,76,.45);box-shadow:none}
+.tpanel{margin-top:6px;max-width:430px;text-align:center;font-family:'Aref Ruqaa',serif;font-size:16.5px;
+  line-height:2;color:var(--ink);min-height:58px}
+.vsub{font-size:11px;color:rgba(247,242,232,.38);text-align:center;margin-top:6px}
+.membox{position:relative;width:170px;height:120px;cursor:pointer}
+.membox-body{position:absolute;inset:26px 0 0;border-radius:0 0 14px 14px;background:linear-gradient(180deg,#12303d,#0a1f2b);border:1px solid rgba(232,182,76,.4)}
+.membox-lid{position:absolute;left:-4px;right:-4px;top:14px;height:26px;border-radius:8px;background:linear-gradient(180deg,#e8b64c,#b98d2c);transform-origin:left bottom;transition:transform .5s ease}
+.membox.open .membox-lid{transform:rotate(-24deg) translateY(-6px)}
+.membox-note{position:absolute;left:0;right:0;bottom:34px;text-align:center;font-family:'Aref Ruqaa',serif;font-size:13px;color:rgba(247,242,232,.6);transition:opacity .3s}
+.membox.open .membox-note{opacity:0}
+.bottle{position:relative;width:76px;height:150px;cursor:pointer}
+.bottle-body{position:absolute;inset:34px 0 0;border-radius:26px 26px 16px 16px;background:linear-gradient(180deg,rgba(46,196,182,.28),rgba(46,196,182,.1));border:1px solid rgba(46,196,182,.55)}
+.bottle-neck{position:absolute;left:26px;right:26px;top:12px;height:26px;border-radius:6px;background:rgba(46,196,182,.25);border:1px solid rgba(46,196,182,.5)}
+.bottle-cork{position:absolute;left:29px;right:29px;top:2px;height:12px;border-radius:4px;background:#d9a23a;transition:transform .45s}
+.bottle.open .bottle-cork{transform:translateY(-14px) rotate(16deg)}
+.bottle-paper{position:absolute;left:12px;right:12px;bottom:22px;height:0;border-radius:6px;background:#f7f2e8;transition:height .5s}
+.bottle.open .bottle-paper{height:64px}
+.slot{display:flex;gap:10px;justify-content:center}
+.slot .reel{width:86px;height:78px;border-radius:12px;background:#0a1f2b;border:1px solid rgba(232,182,76,.35);display:flex;align-items:center;justify-content:center;font-family:'Aref Ruqaa',serif;font-size:15px;color:var(--gold);text-align:center;padding:6px}
+.slot.spin .reel{animation:reelspin .35s linear infinite}
+@keyframes reelspin{0%{transform:translateY(-3px)}50%{transform:translateY(3px)}100%{transform:translateY(-3px)}}
+.meter{width:min(320px,80vw);display:flex;flex-direction:column;gap:10px;align-items:center}
+.meter input[type=range]{width:100%;accent-color:#e8b64c}
+.meter-val{font-family:'Aref Ruqaa',serif;font-size:19px;color:var(--gold)}
+.stars{display:flex;gap:12px}
+.star{width:40px;height:40px;cursor:pointer;filter:grayscale(1) brightness(.6);transition:filter .3s,transform .3s}
+.star.on{filter:none;transform:scale(1.12)}
+.jar{position:relative;width:140px;height:170px;cursor:pointer}
+.jar-body{position:absolute;inset:26px 0 0;border-radius:18px 18px 26px 26px;background:linear-gradient(180deg,rgba(232,182,76,.12),rgba(232,182,76,.04));border:1px solid rgba(232,182,76,.4)}
+.jar-neck{position:absolute;left:22px;right:22px;top:10px;height:20px;border-radius:6px;background:rgba(232,182,76,.3);border:1px solid rgba(232,182,76,.5)}
+.jar-paper{position:absolute;width:26px;height:18px;border-radius:3px;background:#f7f2e8;opacity:.85}
+.sos{width:132px;height:132px;border-radius:50%;border:0;cursor:pointer;color:#fff;font-family:'Aref Ruqaa',serif;font-size:16px;background:radial-gradient(circle at 35% 30%,#ff8a9b,#c93b57);box-shadow:0 0 0 8px rgba(201,59,87,.14),0 20px 40px -18px rgba(201,59,87,.9);animation:sosbeat 2.6s ease-in-out infinite}
+@keyframes sosbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+.firsts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;width:min(420px,90vw)}
+.fchip{padding:14px 10px;border-radius:14px;border:1px solid rgba(232,182,76,.3);background:rgba(255,255,255,.02);font-family:'Aref Ruqaa',serif;font-size:14px;color:var(--ink);text-align:center;cursor:pointer}
+.fchip.on{border-color:rgba(232,182,76,.9);background:rgba(232,182,76,.1)}
+.mapwrap{position:relative;width:min(360px,88vw);cursor:pointer}
+.mapwrap svg{width:100%;height:auto;display:block}
+.heartdot{transition:transform 2.4s ease-in-out}
+.mapwrap.go .heartdot{transform:translate(150px,-96px)}
+.gb{width:min(420px,90vw);display:flex;flex-direction:column;gap:10px}
+.gb textarea{min-height:78px;border-radius:14px;border:1px solid rgba(232,182,76,.3);background:rgba(255,255,255,.03);color:var(--ink);font-family:inherit;font-size:14px;padding:12px;resize:vertical}
+.gb-list{display:flex;flex-direction:column;gap:8px}
+.gb-item{padding:10px 12px;border-radius:12px;background:rgba(232,182,76,.07);border:1px solid rgba(232,182,76,.18);font-size:13.5px;color:rgba(247,242,232,.9);line-height:1.9}
+.gb-date{display:block;font-size:10.5px;color:rgba(247,242,232,.4);margin-top:4px;direction:ltr;text-align:right}
+.cd{display:flex;gap:12px;direction:ltr}
+.cd-cell{min-width:66px;padding:12px 6px;border-radius:14px;background:rgba(232,182,76,.07);border:1px solid rgba(232,182,76,.22);text-align:center}
+.cd-num{font-family:'Aref Ruqaa',serif;font-size:22px;color:var(--gold);display:block}
+.cd-lab{font-size:10px;letter-spacing:.16em;color:rgba(247,242,232,.5)}
 </style>
 <style>
 /* ---- extra pieces: photo frames, birthday wall, "we" slots ---- */
@@ -515,7 +568,8 @@ body.otheros .otheronly{display:block}
       <div class="rule"></div>
       <p class="under reveal">الفيديوهات دي بحطها هنا عشان أقدر أشوفك وأسمعك في أي وقت. أول ما تشغلي واحد، الموسيقى بتسكت لوحدها… وبترجع أول ما تقفليه.</p>
       <div class="vgrid" id="vgrid"></div>
-      <div class="vnote">دوسي على أي فيديو… هيتفتح على الشاشة كلها، والموسيقى بتسكت لوحدها</div>
+      <div class="vnote">دوسي على أي فيديو… هيتفتح في درايف، والموسيقى بتسكت لوحدها</div>
+      <div class="vsub">الفيديو بيفتح برة الصفحة في Google Drive عشان يشتغل بصورة على الموبايل</div>
     </section>
 
     <section id="bdaySec">
@@ -610,6 +664,170 @@ body.otheros .otheronly{display:block}
       <div class="typebox" id="typebox"></div>
     </section>
 
+    <section id="boxSec">
+      <div class="chapnum">من قلبي</div>
+      <h2 class="sec">صندوق ذكريات</h2>
+      <div class="rule"></div>
+      <p class="under reveal">دوسي على الصندوق… كل دوسة بتفتح ذكرى من اللي محفوظة عندي.</p>
+      <div class="toy">
+        <div class="membox" id="memBox"><div class="membox-body"></div><div class="membox-lid"></div><div class="membox-note">دوسي عليه</div></div>
+        <div class="tpanel" id="memBoxTxt">لسه مقفول… افتحيه.</div>
+      </div>
+    </section>
+
+    <section id="bottleSec">
+      <div class="chapnum">حاجة جاية من بعيد</div>
+      <h2 class="sec">رسالة في زجاجة</h2>
+      <div class="rule"></div>
+      <p class="under reveal">كتبتها وسيبتها تمشي في البحر لحد ما توصلك.</p>
+      <div class="toy">
+        <div class="bottle" id="bottle"><div class="bottle-neck"></div><div class="bottle-cork"></div><div class="bottle-body"></div><div class="bottle-paper"></div></div>
+        <div class="tpanel" id="bottleTxt">دوسي على الزجاجة تقريها.</div>
+      </div>
+    </section>
+
+    <section id="slotSec">
+      <div class="chapnum">لعبة</div>
+      <h2 class="sec">ماكينة المجاملات</h2>
+      <div class="rule"></div>
+      <p class="under reveal">كل مرة بتلفي فيها بتطلعلك حاجة تانية فيكي.</p>
+      <div class="toy">
+        <div class="slot" id="slot"><div class="reel" id="reel1">؟</div><div class="reel" id="reel2">؟</div><div class="reel" id="reel3">؟</div></div>
+        <button class="tbtn" id="slotBtn">لفيها</button>
+        <div class="tpanel" id="slotOut">دوسي «لفيها» وشوفي.</div>
+      </div>
+    </section>
+
+    <section id="hearSec">
+      <div class="chapnum">كلمة ليكي</div>
+      <h2 class="sec">دوسي تسمعي حاجة</h2>
+      <div class="rule"></div>
+      <p class="under reveal">كلام كتير بقوله في سرّي ومش بقوله… خدي واحدة كل مرة.</p>
+      <div class="toy">
+        <button class="tbtn" id="hearBtn">كلمة جديدة</button>
+        <div class="tpanel" id="hearOut">مستنية أول كلمة.</div>
+      </div>
+    </section>
+
+    <section id="meterSec">
+      <div class="chapnum">لعبة</div>
+      <h2 class="sec">حب-أوميتر</h2>
+      <div class="rule"></div>
+      <p class="under reveal">اسحبي المؤشر لآخره… لو عرفتي توصلي لـ ١٠٠٪.</p>
+      <div class="toy">
+        <div class="meter">
+          <input type="range" id="meterRange" min="0" max="100" value="12">
+          <div class="meter-val" id="meterVal">١٢٪</div>
+        </div>
+        <div class="tpanel" id="meterTxt">المؤشر لسه في الأول… كمّلي.</div>
+      </div>
+    </section>
+
+    <section id="starSec">
+      <div class="chapnum">حاجة صغيرة</div>
+      <h2 class="sec">نجمة باسمك</h2>
+      <div class="rule"></div>
+      <p class="under reveal">في السما نجوم كتير… دوسي على واحدة تبقى بتاعتك.</p>
+      <div class="toy">
+        <div class="stars" id="stars"></div>
+        <div class="tpanel" id="starTxt">اختاري نجمة.</div>
+      </div>
+    </section>
+
+    <section id="jarSec">
+      <div class="chapnum">وعود</div>
+      <h2 class="sec">برطمان الوعود</h2>
+      <div class="rule"></div>
+      <p class="under reveal">كل ورقة جوّه فيها وعد… اسحبي واحدة واقريها.</p>
+      <div class="toy">
+        <div class="jar" id="jar"><div class="jar-neck"></div><div class="jar-body"></div><div class="jar-paper" style="left:22px;top:52px;transform:rotate(-8deg)"></div><div class="jar-paper" style="left:64px;top:70px;transform:rotate(6deg)"></div><div class="jar-paper" style="left:40px;top:104px;transform:rotate(-3deg)"></div></div>
+        <button class="tbtn ghost" id="jarBtn">اسحبي وعد</button>
+        <div class="tpanel" id="jarTxt">البرطمان مليان… لسه.</div>
+      </div>
+    </section>
+
+    <section id="sosSec">
+      <div class="chapnum">لما تحتاجيني</div>
+      <h2 class="sec">لو زعلتي</h2>
+      <div class="rule"></div>
+      <p class="under reveal">الزرار ده موجود على طول. دوسي عليه في أي وقت.</p>
+      <div class="toy">
+        <button class="sos" id="sosBtn">لو زعلتي<br>دوسي هنا</button>
+        <div class="tpanel" id="sosTxt">أنا سايب الزرار ده ليكي ومستني.</div>
+      </div>
+    </section>
+
+    <section id="firstSec">
+      <div class="chapnum">ذكرياتنا</div>
+      <h2 class="sec">أول مرة</h2>
+      <div class="rule"></div>
+      <p class="under reveal">دوسي على أي واحدة… وافتكري معايا.</p>
+      <div class="toy">
+        <div class="firsts" id="firsts"></div>
+        <div class="tpanel" id="firstTxt">اختاري واحدة.</div>
+      </div>
+    </section>
+
+    <section id="mapSec">
+      <div class="chapnum">بعيد عنك</div>
+      <h2 class="sec">من هنا لهناك</h2>
+      <div class="rule"></div>
+      <p class="under reveal">بيني وبينك بحر وصحرا… والقلب بيعرف الطريق لوحده.</p>
+      <div class="toy">
+        <div class="mapwrap" id="mapWrap">
+          <svg viewBox="0 0 300 190" aria-hidden="true">
+            <path d="M20 150 Q80 60 150 96 T280 44" fill="none" stroke="rgba(232,182,76,.35)" stroke-width="1.6" stroke-dasharray="4 6"/>
+            <circle cx="20" cy="150" r="4" fill="#2ec4b6"/>
+            <circle cx="280" cy="44" r="4" fill="#e8b64c"/>
+            <text x="14" y="172" fill="rgba(247,242,232,.5)" font-size="9" font-family="serif">مصر</text>
+            <text x="262" y="66" fill="rgba(247,242,232,.5)" font-size="9" font-family="serif">السعودية</text>
+            <g class="heartdot"><path d="M20 150c-6-5-10-8-10-12 0-3 2-5 5-5 2 0 4 1 5 3 1-2 3-3 5-3 3 0 5 2 5 5 0 4-4 7-10 12z" fill="#e8b64c" transform="translate(-5,-8)"/></g>
+          </svg>
+        </div>
+        <div class="tpanel" id="mapTxt">دوسي على الخريطة.</div>
+      </div>
+    </section>
+
+    <section id="gbSec">
+      <div class="chapnum">بينك وبيني</div>
+      <h2 class="sec">دفتر صغير</h2>
+      <div class="rule"></div>
+      <p class="under reveal">اكتبي فيه أي حاجة. محدش بيشوفه غيرك، ومحفوظ على تليفونك.</p>
+      <div class="toy">
+        <div class="gb">
+          <textarea id="gbIn" placeholder="اكتبي هنا…"></textarea>
+          <button class="tbtn" id="gbSave">سجّلي</button>
+          <div class="gb-list" id="gbList"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cdSec">
+      <div class="chapnum">العد التنازلي</div>
+      <h2 class="sec">فاضل قد إيه على ١٢/١٢</h2>
+      <div class="rule"></div>
+      <p class="under reveal">اليوم اللي بقى لينا… بستنى يجي كل سنة.</p>
+      <div class="toy">
+        <div class="cd">
+          <div class="cd-cell"><span class="cd-num" id="cdD">٠</span><span class="cd-lab">يوم</span></div>
+          <div class="cd-cell"><span class="cd-num" id="cdH">٠</span><span class="cd-lab">ساعة</span></div>
+          <div class="cd-cell"><span class="cd-num" id="cdM">٠</span><span class="cd-lab">دقيقة</span></div>
+          <div class="cd-cell"><span class="cd-num" id="cdS">٠</span><span class="cd-lab">ثانية</span></div>
+        </div>
+        <div class="tpanel" id="cdTxt"></div>
+      </div>
+    </section>
+
+    <section id="lastSec">
+      <div class="chapnum">آخر حاجة</div>
+      <h2 class="sec">رسالة بتتكتب لوحدها</h2>
+      <div class="rule"></div>
+      <p class="under reveal">استنيها تكمل… كتبتها على مهل.</p>
+      <div class="toy">
+        <div class="tpanel" id="lastTxt" style="min-height:120px"></div>
+      </div>
+    </section>
+
     <section id="appSec">
       <div class="chapnum">الفصل الستاشر</div>
       <h2 class="sec">خديها معاكي</h2>
@@ -656,7 +874,7 @@ body.otheros .otheronly{display:block}
     <div class="ioarrow"></div>
   </div>
 </div>
-<div class="vov" id="vov" aria-hidden="true">
+<div class="vov" id="vov" aria-hidden="true" style="display:none">
   <div class="vov-bg" id="vovBg"></div>
   <button class="vov-x" id="vovX" aria-label="قفلي">✕</button>
   <div class="vov-in" id="vovIn"></div>
@@ -957,17 +1175,13 @@ window.__init3D=function(){
       function openOv(i){
         if(ovOpen)return;
         ovOpen=true;
-        ovBg.style.backgroundImage='url("'+poster(i)+'")';
-        ovCap.textContent=CAPS[i]||'';
-        ovIn.innerHTML='';
-        var f=document.createElement('iframe');
-        f.src='https://drive.google.com/file/d/'+ids[i]+'/preview';
-        f.setAttribute('allow','autoplay; fullscreen'); f.setAttribute('allowfullscreen','');
-        ovIn.appendChild(f);
-        ov.classList.add('on'); ov.setAttribute('aria-hidden','false');
-        document.body.classList.add('vovlock');
+        /* the clip opens in Drive's own viewer: their player renders it on phones,
+           an embedded frame shows a black box on Android, so we hand it off */
         try{SONG.pause()}catch(e){}
-        if(!pushed){ try{history.pushState({vov:1},''); pushed=true}catch(e){} }
+        var win=null;
+        try{win=window.open('https://drive.google.com/file/d/'+ids[i]+'/view','_blank','noopener')}catch(e){}
+        if(!win){ try{location.href='https://drive.google.com/file/d/'+ids[i]+'/view'}catch(e){} }
+        ovOpen=false;
       }
       function closeOv(fromPop){
         if(!ovOpen)return;
@@ -1367,6 +1581,231 @@ window.__init3D=function(){
     new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)start()})},{threshold:.35}).observe(box);
   }else start();
 })();
+/* ============================================================
+   toys: memory box, bottle, slot, hear, meter, star, jar, sos,
+         firsts, map, guestbook, countdown, last letter
+   ============================================================ */
+(function(){
+  function typer(el,txt,sp){
+    if(!el)return;
+    el.textContent=''; var i=0; clearInterval(el._t);
+    el._t=setInterval(function(){ el.textContent=txt.slice(0,++i); if(i>=txt.length)clearInterval(el._t) },sp||26);
+  }
+  function pick(a){ return a[Math.floor(Math.random()*a.length)] }
+  function uniq(a,n){ var c=a.slice(),o=[]; while(o.length<n&&c.length){ o.push(c.splice(Math.floor(Math.random()*c.length),1)[0]) } return o }
+
+  /* 1. memory box */
+  var mems=[
+    'أول مرة شوفت اسمك على الشاشة وقعدت أقول الاسم بصوت واطي.',
+    'المرة اللي ضحكتي فيها وقعدت أنا أضحك لوحدي على التليفون.',
+    'أول مرة سمعت صوتك، وحسيت إن الدنيا قربت.',
+    'اليوم اللي قررنا فيه إن ١٢/١٢ يبقى يومنا إحنا.',
+    'كل مرة بتقولي «خلاص» وأنا بضحك وأنا عارف إنك مش زعلانة.',
+    'أول مرة قلتلك إني بحبك وكنت مرتبك أكتر منك.'
+  ];
+  var mb=$('memBox'), mbt=$('memBoxTxt'), mi=0;
+  if(mb) mb.addEventListener('click',function(){
+    mb.classList.add('open');
+    typer(mbt, mems[mi%mems.length], 20); mi++;
+  });
+
+  /* 2. bottle */
+  var bottle=$('bottle'), bottleTxt=$('bottleTxt');
+  var letters=[
+    'لو الزجاجة دي وصلتك، يبقى البحر مش أطول من اللي بينا. أنا هنا، وبستنى اليوم اللي أشوفك فيه.',
+    'كتبت رسالة طويلة وقطّعتها، وسيبت جملة واحدة: إنتي أحسن حاجة حصلتلي.',
+    'الرسالة دي مش عشان أقول كلام حلو، عشان أقول إني بفكر فيكي في أوقات مش متوقعة.'
+  ];
+  if(bottle) bottle.addEventListener('click',function(){
+    bottle.classList.add('open');
+    typer(bottleTxt, pick(letters), 22);
+  });
+
+  /* 3. slot machine */
+  var w1=['ضحكتك','عيونك','صوتك','قلبك','طيبتك'], w2=['بتنوّر','بتطيّر','بتدفّي','بتظبّط','بتغيّر'], w3=['يومي','الدنيا','قلبي','الصبح','كل حاجة'];
+  var slot=$('slot'), slotBtn=$('slotBtn'), slotOut=$('slotOut');
+  var r1=$('reel1'), r2=$('reel2'), r3=$('reel3');
+  if(slotBtn) slotBtn.addEventListener('click',function(){
+    slot.classList.add('spin'); slotOut.textContent='بتلف…';
+    var iv=setInterval(function(){ r1.textContent=pick(w1); r2.textContent=pick(w2); r3.textContent=pick(w3) },90);
+    setTimeout(function(){
+      clearInterval(iv); slot.classList.remove('spin');
+      var a=pick(w1),b=pick(w2),c=pick(w3);
+      r1.textContent=a; r2.textContent=b; r3.textContent=c;
+      slotOut.textContent='«'+a+' '+b+' '+c+'» — وأقدر أقول أحلى من كده كمان.';
+    },1250);
+  });
+
+  /* 4. tap to hear */
+  var hearOut=$('hearOut'), hearBtn=$('hearBtn');
+  var words=[
+    'إنتي مش حاجة بحلم بيها، إنتي الحاجة اللي اتحققت وأنا مش مستوعب.',
+    'لو رجع بيا الزمن، هختار نفس الاسم ونفس اليوم.',
+    'أنا مبسوط إنك إنتي اللي بتضحكي الضحكة دي، مش حد تاني.',
+    'كل يوم بعد ما نتكلم بحس إن في حاجة ناقصة، وده لأنك مش جنبي.',
+    'أنا بحبك في الحلو، وبحاول أكون محترم في الوحش.',
+    'لو الدنيا طلبت مني حاجة واحدة، هطلب إنك تفضلي مبسوطة.'
+  ];
+  if(hearBtn) hearBtn.addEventListener('click',function(){ typer(hearOut, pick(words), 24) });
+
+  /* 5. love-o-meter */
+  var mr=$('meterRange'), mv=$('meterVal'), mt=$('meterTxt');
+  if(mr){
+    function meterUpd(){
+      var v=+mr.value;
+      mv.textContent=ar2(v)+'٪';
+      if(v<30) mt.textContent='المؤشر لسه في الأول… كمّلي.';
+      else if(v<70) mt.textContent='شكلنا داخلين على حاجة كبيرة.';
+      else if(v<100) mt.textContent='قرّبتي… شدّي لآخر المؤشر.';
+      else mt.textContent='المؤشر كسر… لأني مش عارف أوقف عند رقم.';
+    }
+    mr.addEventListener('input',meterUpd); meterUpd();
+  }
+
+  /* 6. star */
+  var starsEl=$('stars'), starTxt=$('starTxt');
+  var starLines=['النجمة دي اسمها رنيم، وأنا أول واحد سجّلها.','لو بصيتي للسما بالليل، واحدة منهم بس بتعرف ضحكتك.','النجمة دي هتفضل في مكانها مهما بعدنا.','كل نجمة في السما عايزة تبقي اسمها حاجة حلوة زيك.','النجمة دي مش صغيرة، إنتي بس بعيدة.'];
+  if(starsEl){
+    for(var si=0;si<5;si++){
+      (function(i){
+        var sp=document.createElementNS('http://www.w3.org/2000/svg','svg');
+        sp.setAttribute('viewBox','0 0 24 24'); sp.setAttribute('class','star');
+        var pa=document.createElementNS('http://www.w3.org/2000/svg','path');
+        pa.setAttribute('d','M12 2l2.9 6.3 6.9.8-5 4.7 1.3 6.8L12 17.4 5.9 20.6 7.2 13.8l-5-4.7 6.9-.8z');
+        pa.setAttribute('fill','#e8b64c'); sp.appendChild(pa);
+        sp.addEventListener('click',function(){
+          var all=starsEl.querySelectorAll('.star');
+          for(var k=0;k<all.length;k++) all[k].classList.remove('on');
+          sp.classList.add('on'); typer(starTxt, starLines[i], 24);
+        });
+        starsEl.appendChild(sp);
+      })(si);
+    }
+  }
+
+  /* 7. promise jar */
+  var jarBtn=$('jarBtn'), jarTxt=$('jarTxt');
+  var promises=[
+    'أوعدك مسمعش صوتي عليكي، ولا أخلّي زعلك يكمل لبكرة.',
+    'أوعدك أقولك الحقيقة حتى لو كانت وحشة.',
+    'أوعدك مش أسيبك وإنتي محتاجة حد يسمعك.',
+    'أوعدك أفضل أختارك كل يوم، مش بس أول يوم.',
+    'أوعدك مخلّيش المسافة تكون حجة.',
+    'أوعدك أفتكر ١٢/١٢ حتى لو الدنيا زحمتني.'
+  ];
+  var jp=[];
+  if(jarBtn) jarBtn.addEventListener('click',function(){
+    if(!jp.length) jp=uniq(promises,promises.length);
+    typer(jarTxt, jp.pop(), 22);
+  });
+
+  /* 8. emergency button */
+  var sosBtn=$('sosBtn'), sosTxt=$('sosTxt'), sosN=0;
+  var sosLines=[
+    'أنا هنا. خدي نفس، وأنا مستني تحكيلي.',
+    'مش لازم تعملي حساب أي حاجة دلوقتي. أنا معاكي.',
+    'لو مش قادرة تتكلمي، اقعدي ساكتة وأنا هفضل موجود.',
+    'زعلك مش بيبعّدني، هو بيقرّبني.',
+    'أنا آسف لو كنت السبب. وأنا موجود لو مش أنا السبب.'
+  ];
+  if(sosBtn) sosBtn.addEventListener('click',function(){
+    typer(sosTxt, sosLines[sosN%sosLines.length], 24); sosN++;
+  });
+
+  /* 9. firsts */
+  var firstsEl=$('firsts'), firstTxt=$('firstTxt');
+  var firsts=[
+    ['أول كلام','أول مرة كتبتلك وكنت بمسح الرسالة عشر مرات قبل ما أبعتها.'],
+    ['أول صوت','أول مرة سمعت صوتك، وقعدت أعيده في دماغي بعد ما قفلنا.'],
+    ['أول ضحكة','أول ضحكة ضحكتيها من قلبي، عرفت إن الوش ده هيفضل في دماغي.'],
+    ['أول يومنا','يوم ما قلنا ١٢/١٢ يومنا إحنا، والدنيا بقى ليها تاريخ.'],
+    ['أول غياب','أول مرة غبتي فيها، حسيت إن اليوم أطول من اللازم.'],
+    ['أول مرة قلت','أول مرة قلتلك بحبك، وكنت بترعش وأنا بكتبها.']
+  ];
+  if(firstsEl){
+    firsts.forEach(function(f,i){
+      var c=document.createElement('div'); c.className='fchip'; c.textContent=f[0];
+      c.addEventListener('click',function(){
+        var all=firstsEl.querySelectorAll('.fchip');
+        for(var k=0;k<all.length;k++) all[k].classList.remove('on');
+        c.classList.add('on'); typer(firstTxt, f[1], 22);
+      });
+      firstsEl.appendChild(c);
+    });
+  }
+
+  /* 10. map */
+  var mapWrap=$('mapWrap'), mapTxt=$('mapTxt'), mapN=0;
+  var mapLines=[
+    'القلب بيقطع المسافة دي كل يوم، ومش بيشتكي.',
+    'بحسبها بالساعات: من هنا لهناك بحر وصحرا، وبينا كلام كتير.',
+    'لو المسافة كانت بتقيس الحب، كانت كسرت من زمان.'
+  ];
+  if(mapWrap) mapWrap.addEventListener('click',function(){
+    mapWrap.classList.toggle('go');
+    typer(mapTxt, mapLines[mapN%mapLines.length], 22); mapN++;
+  });
+
+  /* 11. guestbook */
+  var GBK='boda_gb_v1', gbIn=$('gbIn'), gbSave=$('gbSave'), gbList=$('gbList');
+  function gbRender(){
+    if(!gbList)return;
+    var a=[]; try{a=JSON.parse(localStorage.getItem(GBK)||'[]')}catch(e){}
+    gbList.innerHTML='';
+    a.slice().reverse().forEach(function(x){
+      var d=document.createElement('div'); d.className='gb-item'; d.textContent=x.t;
+      var sp=document.createElement('span'); sp.className='gb-date'; sp.textContent=x.d;
+      d.appendChild(sp); gbList.appendChild(d);
+    });
+  }
+  if(gbSave){
+    gbRender();
+    gbSave.addEventListener('click',function(){
+      var v=(gbIn.value||'').trim(); if(!v)return;
+      var a=[]; try{a=JSON.parse(localStorage.getItem(GBK)||'[]')}catch(e){}
+      a.push({t:v,d:new Date().toLocaleDateString('ar-EG')});
+      try{localStorage.setItem(GBK,JSON.stringify(a.slice(-40)))}catch(e){}
+      gbIn.value=''; gbRender();
+    });
+  }
+
+  /* 12. countdown to the next 12/12 */
+  var cdD=$('cdD');
+  if(cdD){
+    var cdTxt=$('cdTxt');
+    function next1212(){
+      var now=new Date(), y=now.getFullYear(), t=new Date(y,11,12,0,0,0,0);
+      if(t<=now) t=new Date(y+1,11,12,0,0,0,0);
+      return t;
+    }
+    function tickCd(){
+      var now=new Date(), d=next1212()-now; if(d<0)d=0;
+      var s=Math.floor(d/1000);
+      cdD.textContent=ar2(Math.floor(s/86400));
+      $('cdH').textContent=ar2(Math.floor(s%86400/3600));
+      $('cdM').textContent=ar2(Math.floor(s%3600/60));
+      $('cdS').textContent=ar2(s%60);
+      if(cdTxt && !cdTxt.textContent){
+        var isToday=(now.getMonth()===11&&now.getDate()===12);
+        cdTxt.textContent=isToday?'النهاردة ١٢/١٢… كل سنة وأنتي اليوم ده كله.':'بعد كده يبدأ العد من الأول، وأنا هفضل أعدّ معاكي.';
+      }
+    }
+    tickCd(); setInterval(tickCd,1000);
+  }
+
+  /* 13. last letter, typed when it comes into view */
+  var lastTxt=$('lastTxt');
+  var lastLetter='رنيم… لو وصلتي لحد هنا يبقى قريتي كل حاجة كتبتها. أنا مش شاطر في الكلام زي ما إنتي فاكرة، بس أنا شاطر إني أفكر فيكي كل يوم. إنتي اللي خليتي الأيام العادية تبقى ليها طعم، واللي خلاني أستنى بكرة. كل حاجة في الصفحة دي عملتها عشان لما تفتحيها تحسي إن في حد بيفكر فيكي بجدول. وأنا مش هطلب منك حاجة، غير إنك تفضلي مبسوطة، وإنك تفتكري إن في واحد اسمه عبد الرحمن بيعتبرك أحسن حاجة حصلتله.';
+  if(lastTxt && 'IntersectionObserver' in window){
+    var ioLast=new IntersectionObserver(function(es){
+      for(var i=0;i<es.length;i++){
+        if(es[i].isIntersecting){ ioLast.disconnect(); typer(lastTxt, lastLetter, 34); return }
+      }
+    },{rootMargin:'-60px 0px'});
+    ioLast.observe(lastTxt);
+  }
+})();
+
 </script>
 </body>
 </html>
