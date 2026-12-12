@@ -1,0 +1,51 @@
+/* ============================================================
+   v4 — fit and finish: small screens, tall screens, desktop
+   ============================================================ */
+
+/* keep the player clear of the bottom bar and the home indicator */
+.dock{padding-bottom:calc(6px + env(safe-area-inset-bottom))}
+.cap{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+.fin{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+
+/* short phones */
+@media (max-height:700px){
+  .ttl-name{font-size:64px}
+  .ln{font-size:23px}
+  .dia .ln{font-size:23px}
+  .dia .ln:nth-child(3){font-size:20px}
+  .dt{font-size:72px}
+  .lt{font-size:24px}
+  .lt.sm{font-size:19px}
+  .vcap{font-size:20px;margin-top:18px}
+  .fin-name{font-size:38px}
+}
+@media (max-height:600px){
+  .ttl-name{font-size:54px}
+  .ln{font-size:20px;line-height:1.7}
+  .dia{gap:18px}
+  .dt{font-size:60px}
+  .letter{gap:20px}
+  .lt{font-size:21px}
+}
+
+/* narrow phones */
+@media (max-width:360px){
+  .ttl-name{font-size:64px}
+  .ln{font-size:22px}
+  .dia{padding:0 24px}
+  .lt{font-size:24px}
+  .dt{font-size:74px}
+}
+
+/* desktop: keep the film in a phone-shaped window so the framing holds */
+@media (min-width:760px){
+  .stage{left:50%;transform:translateX(-50%);width:min(440px,100vw);
+    box-shadow:0 0 120px rgba(0,0,0,.9)}
+  .fx{left:50%;transform:translateX(-50%);width:min(440px,100vw)}
+  .dock{left:50%;transform:translateX(-50%);width:min(440px,100vw)}
+  .ttl-name{font-size:72px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .grain,.dust i,.flick,.gt-lamp,.ldr-reel,.dk-disc{animation:none}
+}
