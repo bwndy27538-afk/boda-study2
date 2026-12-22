@@ -255,7 +255,7 @@ section{position:relative;padding:48px 0}
 
 /* ---------- circle ---------- */
 #circle{padding-top:26px;text-align:center}
-.circle-stage{position:relative;width:min(320px,84vw);margin:4px auto 0;aspect-ratio:1/1;perspective:900px}
+.circle-stage{position:relative;width:min(336px,86vw);margin:4px auto 0;aspect-ratio:1/1;perspective:900px}
 .circle-halo{
   position:absolute;inset:-8%;border-radius:50%;
   background:radial-gradient(circle at 50% 45%, rgba(255,214,196,.95), rgba(255,236,226,.55) 55%, rgba(255,240,232,0) 72%);
@@ -263,16 +263,16 @@ section{position:relative;padding:48px 0}
 }
 .words-ring{position:absolute;inset:0;animation:spinWords 34s linear infinite;will-change:transform}
 .words-ring i{position:absolute;left:50%;top:50%;width:0;height:0;display:block}
-.words-ring i b{position:absolute;display:block;white-space:nowrap;font-size:11.4px;font-weight:700;color:#a9713f;
+.words-ring i b{position:absolute;display:block;white-space:nowrap;font-size:11px;font-weight:700;color:#a9713f;
   text-shadow:0 1px 0 rgba(255,255,255,.9);transform:translate(-50%,-50%) translateY(-47%)}
 @keyframes spinWords{to{transform:rotate(360deg)}}
 .photo-orb{
-  position:absolute;left:50%;top:50%;width:53%;aspect-ratio:1/1;transform:translate(-50%,-50%);
+  position:absolute;left:50%;top:50%;width:60%;aspect-ratio:1/1;transform:translate(-50%,-50%);
   border-radius:50%;overflow:hidden;
   box-shadow:0 0 0 5px #fff, 0 0 0 7px rgba(239,211,154,.85), 0 26px 50px -18px rgba(190,110,100,.75), inset 0 0 40px rgba(255,180,150,.25);
   animation:orbFloat 6s ease-in-out infinite;
 }
-.photo-orb img{width:100%;height:100%;object-fit:cover;object-position:64% 44%;transform:scale(1.14);filter:saturate(1.04) contrast(1.03)}
+.photo-orb img{width:100%;height:100%;object-fit:cover;object-position:62% 40%;transform:scale(1.12);filter:saturate(1.04) contrast(1.03)}
 @keyframes orbFloat{0%,100%{transform:translate(-50%,-50%) translateY(0)}50%{transform:translate(-50%,-50%) translateY(-8px)}}
 .orb-spark{position:absolute;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle,#fff,#ffd9a8);opacity:.9;animation:spark 3.6s ease-in-out infinite}
 @keyframes spark{0%,100%{transform:scale(.6);opacity:.3}50%{transform:scale(1.15);opacity:1}}
@@ -933,7 +933,7 @@ $('#gateForm').addEventListener('submit', e => {
   if (!ring) return;
   const words = ['مااما', 'روح قلبي', 'حبيبتي', 'عمري', 'يقلبي', 'أميرتي', 'كل حياتي', 'ونصي التاني'];
   const place = () => {
-    const R = ring.clientWidth * 0.455;
+    const R = ring.clientWidth * 0.44;
     ring.querySelectorAll('b').forEach(b => { b.style.transform = 'translate(-50%,-50%) translateY(-' + R.toFixed(1) + 'px)'; });
   };
   words.forEach((w, i) => {
@@ -1347,10 +1347,11 @@ const NOTES = [
 /* ================= finale: refuse button ================= */
 const noBtn = $('#noBtn'), taunt = $('#noTaunt'), zone = $('#answerZone');
 const TAUNTS = ['مش هتوصليها 😌', 'الزرار بيهرب منك', 'جرّبي تاني، ببطء', 'ده مش زرار، ده قلبي', 'خلاص بقى، استسلمي 🤍', 'الزرار قال إنه موافق'];
-let dodges = 0, tauntTimer = 0;
+let dodges = 0, tauntTimer = 0, lastDodge = 0;
 function dodge() {
   if (dodges >= 6) return;
   dodges++;
+  lastDodge = Date.now();
   const zr = zone.getBoundingClientRect();
   const bw = noBtn.offsetWidth, bh = noBtn.offsetHeight;
   const x = rand(6, Math.max(10, zr.width - bw - 6));
@@ -1386,6 +1387,7 @@ noBtn.addEventListener('click', e => { e.preventDefault(); dodge(); });
 })();
 
 $('#yesBtn').addEventListener('click', () => {
+  if (Date.now() - lastDodge < 700) return;
   const zag = $('#zagh');
   try { zag.currentTime = 0; zag.volume = .95; zag.play().catch(() => {}); } catch (e) {}
   const r = $('#yesBtn').getBoundingClientRect();
