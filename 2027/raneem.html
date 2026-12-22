@@ -20,10 +20,10 @@
 <style>
 :root{color-scheme:light;--ink:#6b1f48;--hot:#ff4d8d;--blush:#ffe3ee;--peach:#ffe9d6;--lilac:#eee3ff;--w:#fff}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
-body{font-family:Tajawal,sans-serif;color:var(--ink);background:linear-gradient(160deg,var(--blush),var(--peach),var(--lilac));min-height:100vh;overflow-x:hidden;text-align:center}
+body{font-family:Tajawal,sans-serif;color:var(--ink);background:linear-gradient(160deg,var(--blush),var(--peach),var(--lilac));min-height:100vh;min-height:100dvh;overflow-x:hidden;text-align:center}
 h1,h2,.big{font-family:Lalezar,Tajawal,sans-serif;font-weight:400;line-height:1.35}
 h1{font-size:clamp(2.6rem,13vw,4.5rem)}h2{font-size:2rem}
-.s{display:none;position:relative;z-index:1;min-height:100vh;padding:calc(30px + env(safe-area-inset-top)) 18px calc(40px + env(safe-area-inset-bottom));flex-direction:column;align-items:center;justify-content:center;gap:20px}
+.s{display:none;position:relative;z-index:1;min-height:100vh;min-height:100dvh;padding:calc(30px + env(safe-area-inset-top)) 18px calc(40px + env(safe-area-inset-bottom));flex-direction:column;align-items:center;justify-content:center;gap:20px}
 .s.on{display:flex;animation:in 1s cubic-bezier(.2,.9,.2,1)}
 @keyframes in{from{opacity:0;transform:perspective(900px) rotateX(35deg) translateZ(-300px)}}
 button{font:800 1.15rem Tajawal,sans-serif;border:0;border-radius:40px;padding:14px 30px;background:var(--hot);color:#fff;box-shadow:0 6px 0 #c92e68;cursor:pointer}
@@ -82,8 +82,8 @@ body{overflow-x:clip}
 .ch{padding:70px 18px;display:flex;flex-direction:column;align-items:center;gap:22px;position:relative}
 .white{background:#fff;color:#32103a}.mix{background:linear-gradient(135deg,#ff6a88,#8e54e9,#24c6dc)}
 .rv{opacity:0;transform:perspective(800px) rotateX(70deg) translateY(80px);transition:1.1s}.rv.v{opacity:1;transform:none}
-#gal{width:100%;height:100vh;display:block}
-#tun{height:520vh}#tun>div{position:sticky;top:0;height:100vh;overflow:hidden;perspective:600px}
+#gal{width:100%;height:100vh;height:100dvh;display:block}
+#tun{height:520vh}#tun>div{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;perspective:600px}
 #tun p{position:absolute;inset:40% 16px auto;font:2.4rem/1.5 Lalezar;transform-style:preserve-3d}
 .scr{position:relative;width:280px;height:340px;border-radius:24px;overflow:hidden;box-shadow:0 30px 60px #0005}
 .scr img,.scr canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.scr canvas{touch-action:none}
@@ -140,6 +140,21 @@ body{max-width:100%;width:100%}
 .s>*{max-width:100%}
 img,canvas,video,svg{max-width:100%;height:auto}
 button,a{touch-action:manipulation}
+
+/* ---- containment: nothing may be wider than the screen ---- */
+html,body{overflow-x:hidden;max-width:100%}
+.s{overflow-x:clip}
+.sol{width:min(320px,84vw);height:min(320px,84vw)}
+.orbit{width:min(300px,82vw);height:min(300px,82vw)}
+.bloom{width:min(300px,82vw);height:min(300px,82vw)}
+.wh{width:min(270px,74vw);height:min(270px,74vw)}
+.scr{width:min(280px,78vw)}
+.ring3{width:min(160px,44vw);height:min(220px,60vw)}
+.box,.base,.lid{max-width:min(200px,52vw)}
+.bar{max-width:min(240px,70vw)}
+#nt.o{width:min(calc(100vw - 20px),400px)}
+#nt{max-width:calc(100vw - 20px)}
+.lan{max-width:40vw}
 </style></head><body>
 
 <section class="s on"><div class="heart">💖</div><h2>استني يقلبي… بحضرلك حاجة 🥺</h2><div class="bar"><i id="load"></i></div><div class="big" id="pct">0%</div></section>
@@ -198,19 +213,14 @@ function note(f,at,d,type='sine',v=.12){const o=ac.createOscillator(),g=ac.creat
 const songEl=new Audio('rsong3.mp3');songEl.loop=true;songEl.preload='auto';songEl.setAttribute('playsinline','');
 const zaghEl=new Audio('rzagh%20(3).mp3');zaghEl.preload='auto';zaghEl.setAttribute('playsinline','');
 let music=null;
-function play(){try{songEl.volume=.6;const p=songEl.play();if(p&&p.then)p.then(syncSongBtn).catch(function(){syncSongBtn()});else syncSongBtn()}catch(e){syncSongBtn()}}
+function play(){try{songEl.volume=.6;const p=songEl.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
 
-var songBtn=document.createElement('button');
-songBtn.id='songBtn';songBtn.type='button';songBtn.textContent='♪ شغّلي الأغنية';
-songBtn.style.cssText='position:fixed;left:10px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:70;display:none;'
- +'font:800 15px Tajawal,sans-serif;color:#fff;border:0;border-radius:999px;padding:11px 18px;'
- +'background:linear-gradient(160deg,#ff7fb1,#e6297a);box-shadow:0 12px 26px -12px rgba(230,41,122,.9);';
-songBtn.onclick=function(e){e.stopPropagation();e.preventDefault();play();};
-function syncSongBtn(){try{var show=songEl.paused&&zaghEl.paused;songBtn.style.display=show?'block':'none'}catch(e){}}
-songEl.addEventListener('play',syncSongBtn);songEl.addEventListener('pause',syncSongBtn);
-songEl.addEventListener('ended',syncSongBtn);zaghEl.addEventListener('play',syncSongBtn);
-zaghEl.addEventListener('ended',syncSongBtn);zaghEl.addEventListener('pause',syncSongBtn);
-document.body.appendChild(songBtn);syncSongBtn();
+
+
+function trySong(){try{if(songEl.paused&&zaghEl.paused&&songEl.currentTime===0){songEl.play().catch(function(){})}}catch(e){}}
+addEventListener('pointerdown',trySong,{passive:true});
+addEventListener('touchend',trySong,{passive:true});
+document.addEventListener('visibilitychange',function(){if(!document.hidden)trySong()});
 function pauseSong(){try{songEl.pause()}catch(e){}}
 function resumeSong(){try{const p=songEl.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
 $('inp').oninput=e=>{const v=e.target.value;[...$('pw').querySelectorAll('span')].forEach(x=>x.remove());[...v].forEach((c,i)=>{const s=document.createElement('span');s.textContent=c;if(i<v.length-1)s.style.animation='none';$('pw').prepend(s);$('pw').insertBefore(s,$('inp'))});if(v){const h=document.createElement('span');h.textContent='♡';$('pw').insertBefore(h,$('inp'))}};
@@ -287,7 +297,7 @@ const WH=[['🍦','ايس كريم على حسابي'],['🎬','سينما وا�
 WH.forEach(([e],i)=>{const x=document.createElement('span');x.textContent=e;x.style.transform=`rotate(${i*60+30}deg) translateY(-85px)`;$('wh').append(x)});
 let rot=0;$('spn').onclick=()=>{$('spn').disabled=true;$('whm').textContent='…';const k=Math.random()*6|0;rot+=1800+((330-k*60-rot%360)+360)%360;$('wh').style.transform=`rotate(${rot}deg)`;setTimeout(()=>{$('whm').textContent=WH[k][0]+' '+WH[k][1];$('spn').disabled=false;rain(WH[k][0]+'✨',20)},4100)};
 $('fly').onclick=()=>{const v=$('wish').value.trim();if(!v)return;const d=document.createElement('div');d.className='lan';d.textContent=v;document.body.append(d);$('wish').value='';setTimeout(()=>{d.remove();$('wm').textContent='وصلت للسما… وانا هحاول احققهالك 🤍'},7000)};
-let lt=0;addEventListener('pointermove',e=>{if(e.timeStamp-lt<70)return;lt=e.timeStamp;const h=document.createElement('span');h.className='tr';h.textContent=['💗','✨','🌸'][Math.random()*3|0];h.style.cssText=`left:${e.clientX-8}px;top:${e.clientY-20}px`;document.body.append(h);setTimeout(()=>h.remove(),900)});
+let lt=0;addEventListener('pointermove',e=>{if(e.pointerType&&e.pointerType!=='mouse')return;if(e.timeStamp-lt<70)return;lt=e.timeStamp;const h=document.createElement('span');h.className='tr';h.textContent=['💗','✨','🌸'][Math.random()*3|0];h.style.cssText=`left:${e.clientX-8}px;top:${e.clientY-20}px`;document.body.append(h);setTimeout(()=>h.remove(),900)});
 
 $('dk').onpointermove=$('dk').onpointerdown=e=>{const r=$('dk').getBoundingClientRect();$('dk').style.setProperty('--x',e.clientX-r.left+'px');$('dk').style.setProperty('--y',e.clientY-r.top+'px')};
 const BW=['حنينة','جدعة','قمر','دمك خفيف','قلبك ابيض','ست البنات','ضحكتك دوا','امي الصغيرة','صاحبتي','حبيبتي','عمري','كل حاجة'];let pk=0;
