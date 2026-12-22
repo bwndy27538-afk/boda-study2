@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bwndy27538-afk.github.io/boda-study2/work/sitemap.xml
