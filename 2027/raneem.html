@@ -213,16 +213,12 @@ function note(f,at,d,type='sine',v=.12){const o=ac.createOscillator(),g=ac.creat
 const songEl=new Audio('rsong3.mp3');songEl.loop=true;songEl.preload='auto';songEl.setAttribute('playsinline','');
 const zaghEl=new Audio('rzagh%20(3).mp3');zaghEl.preload='auto';zaghEl.setAttribute('playsinline','');
 let music=null;
-function play(){try{songEl.volume=.6;const p=songEl.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
+let songStarted=false;function play(){songStarted=true;try{songEl.currentTime=0;songEl.volume=.6;const p=songEl.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
 
 
 
-function trySong(){try{if(songEl.paused&&zaghEl.paused&&songEl.currentTime===0){songEl.play().catch(function(){})}}catch(e){}}
-addEventListener('pointerdown',trySong,{passive:true});
-addEventListener('touchend',trySong,{passive:true});
-document.addEventListener('visibilitychange',function(){if(!document.hidden)trySong()});
 function pauseSong(){try{songEl.pause()}catch(e){}}
-function resumeSong(){try{const p=songEl.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
+function resumeSong(){if(!songStarted)return;try{const p=songEl.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
 $('inp').oninput=e=>{const v=e.target.value;[...$('pw').querySelectorAll('span')].forEach(x=>x.remove());[...v].forEach((c,i)=>{const s=document.createElement('span');s.textContent=c;if(i<v.length-1)s.style.animation='none';$('pw').prepend(s);$('pw').insertBefore(s,$('inp'))});if(v){const h=document.createElement('span');h.textContent='♡';$('pw').insertBefore(h,$('inp'))}};
 function login(){if($('inp').value.trim().toLowerCase()!='love'){$('err').textContent='غلط يقلبي 🥺 تلميحة: love';return}ac=new(window.AudioContext||window.webkitAudioContext)();rain('💖✨🌸',40);next()}
 $('go').onclick=login;$('inp').onkeydown=e=>{if(e.key=='Enter')login()};
@@ -245,7 +241,7 @@ H.onpointerup=H.onpointerleave=H.onpointercancel=stop;H.oncontextmenu=e=>e.preve
 $('box').onclick=$('box').onkeydown=()=>{$('box').classList.add('open');$('btns').classList.remove('hide');$('m4').textContent='ها يقلبي؟ 🥺'};
 let n=0;const no=$('no'),N=['لا دي مش موجودة 😂','حاولي تاني 🙂','الزرار زعل 🥺','طب فكري كويس','مفيش غير موافقة ❤'];
 no.onpointerenter=no.onpointerdown=no.onclick=e=>{e.preventDefault();no.style.cssText=`position:fixed;z-index:8;left:${5+Math.random()*65}%;top:${10+Math.random()*75}%`;no.textContent=N[n++%5];$('yes').style.transform=`scale(${1+Math.min(n,6)*.08})`};
-function zagh(){pauseSong();try{zaghEl.currentTime=0;zaghEl.onended=function(){resumeSong()};var go=function(){try{var p=zaghEl.play();if(p&&p.catch)p.catch(function(){})}catch(e){}};if(zaghEl.readyState>=2){go()}else{zaghEl.addEventListener('canplay',go,{once:true});setTimeout(go,400)}setTimeout(function(){if(zaghEl.paused&&zaghEl.currentTime===0)resumeSong()},2200)}catch(e){setTimeout(resumeSong,7000)}} $('yes').onclick=()=>{zagh();no.remove();$('btns').innerHTML='<button id="again">زغرطي تاني 🎉</button>';$('again').onclick=()=>{zagh();rain('🎊💍❤🎉',60)};$('ask').textContent='لولولولييييي 🎉💍';$('m4').textContent='بقيتي بتاعتي رسمي يا ماامي ❤ بحبك لآخر العمر';rain('🎊💍❤🎉🌸',90)};
+function zagh(){pauseSong();try{zaghEl.onended=function(){resumeSong()};zaghEl.onerror=function(){resumeSong()};zaghEl.currentTime=0;var go=function(){try{var p=zaghEl.play();if(p&&p.catch)p.catch(function(){resumeSong()})}catch(e){resumeSong()}};if(zaghEl.readyState>=2){go()}else{zaghEl.addEventListener('canplay',go,{once:true});try{zaghEl.load()}catch(e){}}}catch(e){resumeSong()}} $('yes').onclick=()=>{zagh();no.remove();$('btns').innerHTML='<button id="again">زغرطي تاني 🎉</button>';$('again').onclick=()=>{zagh();rain('🎊💍❤🎉',60)};$('ask').textContent='لولولولييييي 🎉💍';$('m4').textContent='بقيتي بتاعتي رسمي يا ماامي ❤ بحبك لآخر العمر';rain('🎊💍❤🎉🌸',90)};
 
 const L=document.querySelector('.long');
 const io=new IntersectionObserver(a=>a.forEach(e=>e.isIntersecting&&e.target.classList.add('v')),{threshold:.2});L.querySelectorAll('.rv').forEach(e=>io.observe(e));
