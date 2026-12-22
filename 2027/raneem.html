@@ -1,5 +1,5 @@
 <!doctype html><html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>عبد الرحمن ورنيم 🥺❤ | لأحلى مامي</title>
 <meta name="description" content="هدية من عبد الرحمن لرنيم — لأحلى مامي 🥺❤">
 <meta property="og:type" content="website">
@@ -126,6 +126,24 @@ body{overflow-x:clip}
 @keyframes petal{from{opacity:0;scale:0}}
 .beat{font-size:120px;background:none;box-shadow:none;touch-action:none;user-select:none;-webkit-user-select:none}.beat.go{animation:beat .85s infinite}@keyframes beat{15%,45%{scale:1.3}30%{scale:1}}
 .names{font:800 1.05rem Tajawal,sans-serif;letter-spacing:1px;color:#a3245c;margin-bottom:2px}.names span{opacity:.7}
+
+/* ---- phone fit: no sideways pan, no rubber band ---- */
+html{overflow-x:hidden;overscroll-behavior:none;max-width:100%}
+body{
+  overflow-x:hidden;overscroll-behavior:none;-webkit-overflow-scrolling:touch;
+  touch-action:pan-y;max-width:100%;width:100%;min-height:100dvh;
+  -webkit-user-select:none;user-select:none;
+}
+.s{
+  width:100%;max-width:100%;overflow:hidden;
+  min-height:100svh;min-height:100dvh;
+  padding-left:max(16px,env(safe-area-inset-left));
+  padding-right:max(16px,env(safe-area-inset-right));
+  padding-bottom:max(28px,env(safe-area-inset-bottom));
+}
+.s>*{max-width:100%}
+img,canvas,video,svg{max-width:100%;height:auto}
+button,a{touch-action:manipulation}
 </style></head><body>
 
 <section class="s on"><div class="heart">💖</div><h2>استني يقلبي… بحضرلك حاجة 🥺</h2><div class="bar"><i id="load"></i></div><div class="big" id="pct">0%</div></section>
