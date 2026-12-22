@@ -39,7 +39,7 @@ button:active{transform:translateY(4px);box-shadow:0 2px 0 #c92e68}
 @keyframes pop{from{transform:scale(3) rotate(40deg);opacity:0}}
 .search{background:#fff;border-radius:40px;padding:18px;font-weight:800;font-size:1.15rem;width:min(100%,420px);box-shadow:0 10px 30px #d9598c40;min-height:66px}
 .orbit{position:relative;width:300px;height:300px}
-.orbit img{position:absolute;inset:55px;width:190px;height:190px;border-radius:50%;object-fit:cover;border:6px solid #fff;box-shadow:0 0 45px var(--hot)}
+.orbit img{position:absolute;inset:55px;width:190px;height:190px;border-radius:50%;object-fit:cover;object-position:74% 40%;border:6px solid #fff;box-shadow:0 0 45px var(--hot)}
 .orbit svg{position:absolute;inset:0;animation:turn 14s linear infinite;font:800 17px Tajawal;fill:var(--ink)}
 @keyframes turn{to{transform:rotate(360deg)}}
 .arena{position:relative;width:min(100%,420px);height:340px;background:#ffffff90;border-radius:28px;overflow:hidden}
@@ -78,6 +78,7 @@ body{overflow-x:clip}
 .s:nth-of-type(10){background:#fff}
 .s:last-of-type{background:radial-gradient(circle,#6d0f3f,#12030d 70%);color:#fff}
 .glass{color:var(--ink)}
+.gp{display:block;width:104px;height:104px;border-radius:50%;object-fit:cover;object-position:74% 40%;border:4px solid #fff;box-shadow:0 0 30px #ff4d8d80;margin:0 auto 10px}
 .s.long.on{display:block;padding:0;background:#07040f;color:#fff}
 .ch{padding:70px 18px;display:flex;flex-direction:column;align-items:center;gap:22px;position:relative}
 .white{background:#fff;color:#32103a}.mix{background:linear-gradient(135deg,#ff6a88,#8e54e9,#24c6dc)}
@@ -103,7 +104,7 @@ body{overflow-x:clip}
 .meter{font:5rem Lalezar;text-shadow:0 0 30px #ff4d8d}
 #sig{background:#fff;border:3px dashed #ff4d8d;border-radius:18px;touch-action:none}
 
-.cnt{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:min(100%,360px);perspective:600px;direction:rtl}
+.cnt{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:min(100%,360px);perspective:600px;direction:rtl}.cnt.one{grid-template-columns:1fr}.cnt.one b{font-size:3rem}
 .cnt div{background:linear-gradient(#ff4d8d,#8e54e9);color:#fff;border-radius:18px;padding:12px 4px;box-shadow:0 10px 25px #ff4d8d66}.cnt b{display:block;font:2.6rem Lalezar;transition:.3s}.cnt .t b{animation:tick .5s}
 @keyframes tick{from{transform:rotateX(-90deg)}}
 .sol{position:relative;width:320px;height:320px;transform:rotateX(62deg);transform-style:preserve-3d;margin:-40px 0}
@@ -157,11 +158,11 @@ html,body{overflow-x:hidden;max-width:100%}
 
 <section class="s on"><div class="heart">💖</div><h2>استني يقلبي… بحضرلك حاجة 🥺</h2><div class="bar"><i id="load"></i></div><div class="big" id="pct">0%</div></section>
 
-<section class="s"><div class="glass"><div class="names">عبد الرحمن <span>🤍</span> نور</div><h1>هاااي مااما🥺</h1><p class="big">حطي الباسورد يقلبي</p><label id="pw"><span style="opacity:.4;animation:none">♡♡♡♡</span><input id="inp" autocomplete="off" autocapitalize="off" aria-label="الباسورد"></label><button id="go">افتحيلي قلبك 💗</button><p id="err" role="status"></p></div></section>
+<section class="s"><div class="glass"><img class="gp" src="noor-me.jpg" alt="نور"><div class="names">عبد الرحمن <span>🤍</span> نور</div><h1>هاااي مااما🥺</h1><p class="big">حطي الباسورد يقلبي</p><label id="pw"><span style="opacity:.4;animation:none">♡♡♡♡</span><input id="inp" autocomplete="off" autocapitalize="off" aria-label="الباسورد"></label><button id="go">افتحيلي قلبك 💗</button><p id="err" role="status"></p></div></section>
 
 <section class="s"><div style="font:3rem Pacifico">Love 2027</div><div class="search" id="q"></div><button id="find" class="hide">🔍 بحث</button></section>
 
-<section class="s"><h1>هي ماامي روح قلبي 🥺❤</h1><div class="orbit"><svg viewBox="0 0 300 300" direction="rtl"><path id="o" fill="none" d="M150 18a132 132 0 1 1-.1 0"/><text><textPath href="#o" startOffset="50%" text-anchor="middle">روح قلبي ♥ أحلى حاجة في حياتي ♥ مامتي الصغيرة ♥ بحبك مووت ♥</textPath></text></svg><img class="me" src="rh1%20(3).jpg" alt="عبد الرحمن ونور"></div><p class="big">نتيجة البحث: مفيش غيرك يقلبي. دورت في الدنيا كلها وطلعتي انتي 🥹</p><button class="nx">تعالي نلعب 🎀</button></section>
+<section class="s"><h1>هي ماامي روح قلبي 🥺❤</h1><div class="orbit"><svg viewBox="0 0 300 300" direction="rtl"><path id="o" fill="none" d="M150 18a132 132 0 1 1-.1 0"/><text><textPath href="#o" startOffset="50%" text-anchor="middle">روح قلبي ♥ أحلى حاجة في حياتي ♥ مامتي الصغيرة ♥ بحبك مووت ♥</textPath></text></svg><img class="me" src="noor-me.jpg" alt="عبد الرحمن ونور"></div><p class="big">نتيجة البحث: مفيش غيرك يقلبي. دورت في الدنيا كلها وطلعتي انتي 🥹</p><button class="nx">تعالي نلعب 🎀</button></section>
 
 <section class="s long">
 <div style="position:relative"><canvas id="gal"></canvas><h2 style="position:absolute;top:30px;inset-inline:0">بصي النجوم بتقول ايه ✨</h2><p style="position:absolute;bottom:40px;inset-inline:0">دوسي على السما… وبعدين انزلي تحت 👇</p></div>
@@ -277,9 +278,7 @@ const pos=e=>{const r=$('sig').getBoundingClientRect();return[(e.clientX-r.left)
 $('sig').onpointerdown=e=>{dn=1;sg.beginPath();sg.moveTo(...pos(e))};$('sig').onpointermove=e=>{if(dn){sg.lineTo(...pos(e));sg.stroke();inked=1}};$('sig').onpointerup=$('sig').onpointercancel=()=>dn=0;
 $('sign').onclick=()=>{if(!inked){$('sign').textContent='امضي الاول يا هانم 🙂';return}$('sign').textContent='العقد اتوثق، مفيش رجوع 🔒❤';rain('📜💍',30)};
 
-const since=new Date(2026,6,27),U=['سنين','شهور','ايام','ساعات','دقايق','ثواني'];
-U.forEach(u=>{const d=document.createElement('div');d.innerHTML=`<b>0</b>${u}`;$('cnt').append(d)});
-function count(){const n=new Date();let m=(n.getFullYear()-since.getFullYear())*12+n.getMonth()-since.getMonth();const at=k=>{const d=new Date(since);d.setMonth(d.getMonth()+k);return d};if(at(m)>n)m--;const t=Math.max(0,Math.floor((n-at(m))/1000));[m/12|0,m%12,t/86400|0,t/3600%24|0,t/60%60|0,t%60].forEach((v,i)=>{const c=$('cnt').children[i],b=c.firstChild;if(b.textContent!=v){b.textContent=v;c.classList.remove('t');void c.offsetWidth;c.classList.add('t')}})}count();setInterval(count,1000);
+$('cnt').classList.add('one');$('cnt').innerHTML='<div><b>يومين</b></div>';
 $('sun').src=img;$('sim').src='rh2%20(3).jpg';
 ['🌹','🧸','🍫','💍'].forEach((e,i)=>{const o=document.createElement('i'),w=170+i*48;o.style.cssText=`width:${w}px;height:${w}px;left:${160-w/2}px;top:${160-w/2}px;animation-duration:${6+i*3}s`;o.innerHTML=`<span>${e}</span>`;$('sol').append(o)});
 const WH=[['🍦','ايس كريم على حسابي'],['🎬','سينما وانتي تختاري الفيلم'],['🌊','تمشية على البحر'],['🍕','عشا واخر حتة ليكي'],['🎁','هدية مفاجأة'],['☕','قعدة ورغي لحد الفجر']];
