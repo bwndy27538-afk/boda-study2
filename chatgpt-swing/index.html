@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#070b18">
+<title>ليل المدينة — Swing Run 3D</title>
+<style>
+  :root{color-scheme:dark;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#070b18;touch-action:none}
+  canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+  #hud{position:absolute;inset:0;pointer-events:none;color:#eef7ff;text-shadow:0 2px 12px #000;}
+  .topbar{position:absolute;top:max(12px,env(safe-area-inset-top));left:14px;right:14px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;direction:ltr}
+  .brand{direction:rtl;background:linear-gradient(135deg,#101d35dd,#0c1021bb);border:1px solid #7edcff55;border-radius:14px;padding:8px 12px;backdrop-filter:blur(8px);}
+  .brand strong{font-size:14px;letter-spacing:.2px}.brand small{display:block;color:#8db4cb;font-size:10px;margin-top:1px}
+  .stats{display:flex;gap:8px;direction:rtl}
+  .stat{min-width:70px;text-align:center;background:#071323c9;border:1px solid #8adfff40;border-radius:12px;padding:7px 9px;backdrop-filter:blur(8px)}
+  .stat b{display:block;font-size:17px;line-height:1.1;font-variant-numeric:tabular-nums}.stat span{font-size:9px;color:#9ebbd0}
+  #message{position:absolute;top:76px;left:50%;transform:translateX(-50%);background:#071323b8;border:1px solid #8be5ff55;border-radius:99px;padding:7px 13px;font-size:12px;white-space:nowrap;opacity:0;transition:opacity .2s}
+  #message.show{opacity:1}
+  #controls{position:absolute;inset:0;pointer-events:none}
+  #stickBase{position:absolute;left:max(18px,env(safe-area-inset-left));bottom:max(22px,env(safe-area-inset-bottom));width:126px;height:126px;border-radius:50%;background:#14253d88;border:1px solid #b4e8ff55;box-shadow:inset 0 0 22px #8bdcff18;pointer-events:auto;touch-action:none}
+  #stick{position:absolute;width:54px;height:54px;left:35px;top:35px;border-radius:50%;background:linear-gradient(145deg,#b2f1ffdd,#3f9fc9dd);border:1px solid #fff9;box-shadow:0 4px 18px #0008;pointer-events:none}
+  .rightControls{position:absolute;right:max(18px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;align-items:center;pointer-events:auto}
+  .gameBtn{border:1px solid #a4edff88;color:#f0fbff;border-radius:50%;width:78px;height:78px;background:radial-gradient(circle at 35% 25%,#246b91ee,#112846ee 72%);box-shadow:0 8px 22px #0008,inset 0 1px 9px #a5eeff44;font-weight:800;font-size:13px;touch-action:none;user-select:none}
+  .gameBtn span{display:block;font-size:9px;font-weight:500;color:#b9d8e8;margin-top:3px}
+  #jumpBtn{width:60px;height:60px;background:radial-gradient(circle at 35% 25%,#795bb2ee,#26234bee 72%);font-size:12px}
+  #centerReticle{position:absolute;left:50%;top:50%;width:8px;height:8px;border:1px solid #a8eaffaa;border-radius:50%;transform:translate(-50%,-50%);opacity:.55}
+  #startScreen{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;padding:20px;background:radial-gradient(ellipse at 50% 45%,#122a45a8,#050914eF 72%);color:#f2f9ff;text-align:center}
+  #startCard{width:min(420px,94vw);padding:26px 22px 22px;border-radius:24px;border:1px solid #8fe4ff55;background:linear-gradient(150deg,#152b45ee,#080f20f2);box-shadow:0 20px 70px #000a}
+  #startCard .eyebrow{font-size:11px;color:#76dfff;letter-spacing:2px}
+  #startCard h1{font-size:clamp(27px,7vw,40px);margin:8px 0 5px}
+  #startCard p{color:#b8ccdc;font-size:13px;line-height:1.8;margin:7px 0}
+  #startCard .tips{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0;text-align:right}
+  #startCard .tip{border:1px solid #8acde633;border-radius:12px;padding:9px;font-size:11px;color:#d3e6f4;background:#0b1728aa}
+  #startCard .tip b{display:block;color:#8fe6ff;font-size:12px;margin-bottom:3px}
+  #startBtn{width:100%;padding:14px;border:0;border-radius:13px;background:linear-gradient(90deg,#20a9cf,#4bc9db);color:#041421;font-weight:900;font-size:16px;box-shadow:0 7px 24px #1cbce455}
+  #startCard .sub{font-size:10px;color:#7d9db1;margin-top:12px}
+  #rotateHint{display:none;position:absolute;left:50%;top:12px;transform:translateX(-50%);font-size:10px;color:#a6c8d9;background:#06101dcc;border:1px solid #6db8d855;border-radius:20px;padding:5px 10px}
+  @media (orientation:portrait) and (max-width:650px){#rotateHint{display:block}.brand{padding:7px 9px}.stat{min-width:56px;padding:6px 7px}.stat b{font-size:15px}.stat span{font-size:8px}#stickBase{width:112px;height:112px}#stick{left:30px;top:30px}.gameBtn{width:72px;height:72px}}
+  @media (max-height:430px){#stickBase{width:94px;height:94px}#stick{width:42px;height:42px;left:25px;top:25px}.rightControls{gap:6px;bottom:10px}.gameBtn{width:62px;height:62px}#jumpBtn{width:48px;height:48px}.topbar{top:6px}.stat{padding:4px 7px}}
+</style>
+</head>
+<body>
+<canvas id="glcanvas" aria-label="لعبة تأرجح ثلاثية الأبعاد"></canvas>
+<div id="hud">
+  <div class="topbar">
+    <div class="brand"><strong>ليل المدينة</strong><small>SWING RUN · 3D</small></div>
+    <div class="stats">
+      <div class="stat"><b id="speed">0</b><span>كم/س</span></div>
+      <div class="stat"><b id="distance">0</b><span>متر</span></div>
+    </div>
+  </div>
+  <div id="message">اضغط زر التعلّق لالتقاط أقرب نقطة</div>
+  <div id="centerReticle"></div>
+  <div id="rotateHint">اللعب بالعرض يعطي مجال رؤية أوسع</div>
+  <div id="controls">
+    <div id="stickBase"><div id="stick"></div></div>
+    <div class="rightControls">
+      <button class="gameBtn" id="hookBtn">تعلّق<span>إفلات / التقاط</span></button>
+      <button class="gameBtn" id="jumpBtn">قفزة<span>اندفاع</span></button>
+    </div>
+  </div>
+</div>
+<div id="startScreen">
+  <div id="startCard">
+    <div class="eyebrow">WEBGL · ONE FILE · NO DOWNLOADS</div>
+    <h1>ليل المدينة</h1>
+    <p>اندفع بين ناطحات السحاب، التقط نقاط التعلّق، واترك الحبل في اللحظة المناسبة لتحافظ على سرعتك.</p>
+    <div class="tips">
+      <div class="tip"><b>العصا اليسرى</b>يمين / شمال + توجيه الحركة للأمام</div>
+      <div class="tip"><b>زر تعلّق</b>اضغط لالتقاط أقرب نقطة أو للإفلات</div>
+      <div class="tip"><b>زر قفزة</b>اقفز أو خذ دفعة في الهواء</div>
+      <div class="tip"><b>كمبيوتر</b>WASD أو الأسهم · Space للتعلّق · Shift للقفز</div>
+    </div>
+    <button id="startBtn">ابدأ التأرجح</button>
+    <div class="sub">أفضل تجربة على الهاتف بالوضع الأفقي · يعمل دون مكتبات أو ملفات خارجية</div>
+  </div>
+</div>
+<script>
+(()=>{
+'use strict';
+const canvas=document.getElementById('glcanvas');
+const startScreen=document.getElementById('startScreen');
+const startBtn=document.getElementById('startBtn');
+const speedEl=document.getElementById('speed');
+const distanceEl=document.getElementById('distance');
+const messageEl=document.getElementById('message');
+const hookBtn=document.getElementById('hookBtn');
+const jumpBtn=document.getElementById('jumpBtn');
+const stickBase=document.getElementById('stickBase');
+const stick=document.getElementById('stick');
+let gl;
+try{gl=canvas.getContext('webgl',{alpha:false,antialias:false,powerPreference:'high-performance',depth:true,stencil:false,preserveDrawingBuffer:false})||canvas.getContext('experimental-webgl');}catch(e){}
+if(!gl){document.getElementById('startCard').innerHTML='<h1>المتصفح لا يدعم WebGL</h1><p>جرّب فتح الملف في Chrome أو متصفح حديث مع تفعيل تسريع الرسوميات.</p>';return;}
+
+const VSHADER=`
+attribute vec3 aPosition; attribute vec3 aNormal; attribute vec3 aColor;
+uniform mat4 uVP; uniform mat4 uModel; uniform vec3 uCamera;
+varying vec3 vColor; varying float vDistance; varying float vLight;
+void main(){
+ vec4 world=uModel*vec4(aPosition,1.0); gl_Position=uVP*world;
+ vec3 n=normalize(mat3(uModel)*aNormal);
+ vLight=0.48+0.52*max(dot(n,normalize(vec3(-0.35,0.82,0.28))),0.0);
+ vColor=aColor; vDistance=distance(world.xyz,uCamera);
+}`;
+const FSHADER=`
+precision mediump float;
+uniform vec3 uTint; uniform vec3 uFogColor; uniform float uUseTint;
+varying vec3 vColor; varying float vDistance; varying float vLight;
+void main(){
+ vec3 base=mix(vColor,uTint,uUseTint);
+ float fog=smoothstep(85.0,245.0,vDistance);
+ vec3 lit=base*(0.48+0.52*vLight);
+ gl_FragColor=vec4(mix(lit,uFogColor,fog*0.92),1.0);
+}`;
+function compile(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s;}
+const program=gl.createProgram();gl.attachShader(program,compile(gl.VERTEX_SHADER,VSHADER));gl.attachShader(program,compile(gl.FRAGMENT_SHADER,FSHADER));gl.linkProgram(program);
+if(!gl.getProgramParameter(program,gl.LINK_STATUS)){document.getElementById('startCard').innerHTML='<h1>تعذر تشغيل الرسوميات</h1><p>'+gl.getProgramInfoLog(program)+'</p>';return;}
+gl.useProgram(program);
+const loc={p:gl.getAttribLocation(program,'aPosition'),n:gl.getAttribLocation(program,'aNormal'),c:gl.getAttribLocation(program,'aColor'),vp:gl.getUniformLocation(program,'uVP'),model:gl.getUniformLocation(program,'uModel'),cam:gl.getUniformLocation(program,'uCamera'),tint:gl.getUniformLocation(program,'uTint'),fog:gl.getUniformLocation(program,'uFogColor'),useTint:gl.getUniformLocation(program,'uUseTint')};
+
+function mat4(){return new Float32Array(16)}
+function identity(){const m=mat4();m[0]=m[5]=m[10]=m[15]=1;return m;}
+function multiply(a,b){const o=mat4();for(let c=0;c<4;c++)for(let r=0;r<4;r++)o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];return o;}
+function perspective(fovy,aspect,near,far){const f=1/Math.tan(fovy/2),nf=1/(near-far),m=mat4();m[0]=f/aspect;m[5]=f;m[10]=(far+near)*nf;m[11]=-1;m[14]=2*far*near*nf;return m;}
+function lookAt(eye,center,up){let zx=eye[0]-center[0],zy=eye[1]-center[1],zz=eye[2]-center[2];let l=Math.hypot(zx,zy,zz)||1;zx/=l;zy/=l;zz/=l;let xx=up[1]*zz-up[2]*zy,xy=up[2]*zx-up[0]*zz,xz=up[0]*zy-up[1]*zx;l=Math.hypot(xx,xy,xz)||1;xx/=l;xy/=l;xz/=l;const yx=zy*xz-zz*xy,yy=zz*xx-zx*xz,yz=zx*xy-zy*xx;const m=identity();m[0]=xx;m[1]=yx;m[2]=zx;m[4]=xy;m[5]=yy;m[6]=zy;m[8]=xz;m[9]=yz;m[10]=zz;m[12]=-(xx*eye[0]+xy*eye[1]+xz*eye[2]);m[13]=-(yx*eye[0]+yy*eye[1]+yz*eye[2]);m[14]=-(zx*eye[0]+zy*eye[1]+zz*eye[2]);return m;}
+function translate(x,y,z){const m=identity();m[12]=x;m[13]=y;m[14]=z;return m;}
+function scale(x,y,z){const m=identity();m[0]=x;m[5]=y;m[10]=z;return m;}
+function rotY(a){const m=identity(),c=Math.cos(a),s=Math.sin(a);m[0]=c;m[2]=-s;m[8]=s;m[10]=c;return m;}
+function rotX(a){const m=identity(),c=Math.cos(a),s=Math.sin(a);m[5]=c;m[6]=s;m[9]=-s;m[10]=c;return m;}
+function rotZ(a){const m=identity(),c=Math.cos(a),s=Math.sin(a);m[0]=c;m[1]=s;m[4]=-s;m[5]=c;return m;}
+function modelAt(pos,scl,yaw=0,rx=0,rz=0){return multiply(translate(pos[0],pos[1],pos[2]),multiply(rotY(yaw),multiply(rotX(rx),multiply(rotZ(rz),scale(scl[0],scl[1],scl[2])))));}
+
+const world=[];const anchors=[];
+function pushVertex(p,n,c){world.push(p[0],p[1],p[2],n[0],n[1],n[2],c[0],c[1],c[2]);}
+function face(a,b,c,d,n,col){pushVertex(a,n,col);pushVertex(b,n,col);pushVertex(c,n,col);pushVertex(a,n,col);pushVertex(c,n,col);pushVertex(d,n,col);}
+function addBox(cx,cy,cz,sx,sy,sz,color){
+ const x=sx/2,y=sy/2,z=sz/2;
+ const v=[[-x,-y,z],[x,-y,z],[x,y,z],[-x,y,z],[x,-y,-z],[-x,-y,-z],[-x,y,-z],[x,y,-z]];
+ const c=color;
+ face([cx+v[0][0],cy+v[0][1],cz+v[0][2]],[cx+v[1][0],cy+v[1][1],cz+v[1][2]],[cx+v[2][0],cy+v[2][1],cz+v[2][2]],[cx+v[3][0],cy+v[3][1],cz+v[3][2]],[0,0,1],c);
+ face([cx+v[4][0],cy+v[4][1],cz+v[4][2]],[cx+v[5][0],cy+v[5][1],cz+v[5][2]],[cx+v[6][0],cy+v[6][1],cz+v[6][2]],[cx+v[7][0],cy+v[7][1],cz+v[7][2]],[0,0,-1],[c[0]*.73,c[1]*.76,c[2]*.84]);
+ face([cx+x,cy-y,cz+z],[cx+x,cy-y,cz-z],[cx+x,cy+y,cz-z],[cx+x,cy+y,cz+z],[1,0,0],[c[0]*.78,c[1]*.82,c[2]*.9]);
+ face([cx-x,cy-y,cz-z],[cx-x,cy-y,cz+z],[cx-x,cy+y,cz+z],[cx-x,cy+y,cz-z],[-1,0,0],[c[0]*.67,c[1]*.72,c[2]*.82]);
+ face([cx-x,cy+y,cz+z],[cx+x,cy+y,cz+z],[cx+x,cy+y,cz-z],[cx-x,cy+y,cz-z],[0,1,0],[c[0]*1.12,c[1]*1.12,c[2]*1.12]);
+ face([cx-x,cy-y,cz-z],[cx+x,cy-y,cz-z],[cx+x,cy-y,cz+z],[cx-x,cy-y,cz+z],[0,-1,0],[c[0]*.5,c[1]*.5,c[2]*.58]);
+}
+function rand(seed){let x=Math.sin(seed*127.1+311.7)*43758.5453;return x-Math.floor(x);}
+// الطريق والأرصفة
+addBox(0,-.43,-1530,15,.65,3100,[.055,.075,.12]);
+addBox(-8.5,-.32,-1530,2.1,.42,3100,[.19,.22,.27]);
+addBox(8.5,-.32,-1530,2.1,.42,3100,[.19,.22,.27]);
+addBox(-7.35,-.12,-1530,.24,.22,3100,[.38,.42,.48]);
+addBox(7.35,-.12,-1530,.24,.22,3100,[.38,.42,.48]);
+for(let i=0;i<155;i++){
+ const z=8-i*20;
+ addBox(0,-.085,z-8,.12,.035,7,[.52,.47,.22]);
+ if(i%2===0){addBox(-3.7,-.08,z-8,.08,.025,5,[.18,.2,.25]);addBox(3.7,-.08,z-8,.08,.025,5,[.18,.2,.25]);}
+}
+// مبانٍ متباينة مع واجهات مضيئة ونقاط تعلّق
+for(let i=0;i<154;i++){
+ const z=-i*20+3;
+ for(let side=-1;side<=1;side+=2){
+  const seed=i*4+(side===1?1:0),w=10+rand(seed+1)*6,d=16+rand(seed+2)*4,h=17+rand(seed+3)*25;
+  const inner=-side*9.6,cx=side*(9.6+w/2),cz=z+(rand(seed+4)-.5)*3;
+  const palette=[[.12,.17,.25],[.15,.2,.29],[.19,.22,.31],[.11,.16,.22],[.2,.2,.27]];const base=palette[Math.floor(rand(seed+5)*palette.length)];
+  addBox(cx,h/2,cz,w,h,d,base);
+  addBox(cx,h+.3,cz,w+.35,.5,d+.35,[.22,.28,.37]);
+  // تجاويف وتفاصيل أعلى المبنى
+  if(i%3===0)addBox(cx,h+1.15,cz,w*.36,1.8,d*.34,[.13,.2,.29]);
+  if(i%4===1)addBox(cx-w*.28,h+.9,cz-d*.2,w*.17,1.2,d*.18,[.26,.29,.36]);
+  const faceX=side<0?cx+w/2+.09:cx-w/2-.09;
+  const cols=Math.max(2,Math.floor(d/2.8));const rows=Math.max(2,Math.floor((h-4)/4.2));
+  for(let r=0;r<rows;r++)for(let q=0;q<cols;q++){
+   const lit=rand(seed+10+r*17+q*9)>.28;
+   const wc=lit?(rand(seed+r*11+q*31)>.55?[.95,.64,.31]:[.28,.66,.83]):[.075,.13,.2];
+   const wy=2.8+r*4.0,wz=cz-d/2+2+q*2.65;
+   addBox(faceX,wy,wz,.13,1.35,1.12,wc);
+  }
+  // نوافذ قليلة على الواجهة المواجهة للكاميرا لعمق بصري
+  for(let q=0;q<Math.floor(w/2.9);q++)for(let r=0;r<Math.min(5,rows);r++){
+   if(rand(seed+200+q*5+r)>.36){const front=cz+d/2+.08;addBox(cx-w/2+1.8+q*2.8,2.8+r*4.0,front,1.25,1.3,.12,[.16,.36,.48]);}
+  }
+  const ay=Math.max(12,Math.min(h-2,h*(.72+rand(seed+33)*.15)));
+  anchors.push({pos:[inner,ay,cz],side});
+  addBox(inner,ay,cz,.42,.42,.42,[.12,.8,1]);
+ }
+}
+// أعمدة الإنارة على الرصيف
+for(let i=0;i<76;i++){
+ const z=-i*40-5;
+ for(const side of [-1,1]){
+  const x=side*7.55;
+  addBox(x,3.0,z,.16,6,.16,[.12,.19,.27]);
+  addBox(x-side*.85,5.8,z,.16,.16,1.8,[.13,.2,.28]);
+  addBox(x-side*1.55,5.55,z,.58,.28,.55,[.42,.73,.88]);
+  addBox(x-side*1.55,5.34,z,.42,.12,.4,[.95,.72,.38]);
+ }
+}
+// أفق بعيد وكتل مبانٍ بعيدة
+for(let i=0;i<75;i++){
+ const z=-i*43-20;
+ for(const side of [-1,1]){
+  const h=18+rand(i*8+(side>0?3:5))*40,w=12+rand(i*9+2)*8,x=side*(33+rand(i+side)*8);
+  addBox(x,h/2,z,w,h,31,[.065,.09,.16]);
+  if(i%3===0)addBox(x,h+1,z,w*.75,2,25,[.1,.15,.22]);
+ }
+}
+const worldBuffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,worldBuffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(world),gl.STATIC_DRAW);const worldCount=world.length/9;
+function makeCube(){const arr=[];const old=world.length;world.length=0;addBox(0,0,0,1,1,1,[1,1,1]);arr.push(...world);world.length=old;return new Float32Array(arr);}
+const cubeBuffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,cubeBuffer);gl.bufferData(gl.ARRAY_BUFFER,makeCube(),gl.STATIC_DRAW);const cubeCount=36;
+const ropeBuffer=gl.createBuffer();
+
+function bindBuffer(buffer){gl.bindBuffer(gl.ARRAY_BUFFER,buffer);const stride=36;gl.enableVertexAttribArray(loc.p);gl.vertexAttribPointer(loc.p,3,gl.FLOAT,false,stride,0);gl.enableVertexAttribArray(loc.n);gl.vertexAttribPointer(loc.n,3,gl.FLOAT,false,stride,12);gl.enableVertexAttribArray(loc.c);gl.vertexAttribPointer(loc.c,3,gl.FLOAT,false,stride,24);}
+const fog=[.018,.031,.073];
+gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.enable(gl.CULL_FACE);gl.cullFace(gl.BACK);gl.clearColor(fog[0],fog[1],fog[2],1);
+
+const player={p:[0,5.4,3],v:[0,-.3,-8],anchor:null,rope:0,onGround:false};
+let camera=[0,10,17],cameraTarget=[0,5,-4],started=false,lastTime=0,distanceTravelled=0,hookCooldown=0,toastTimer=0;
+const input={x:0,y:0,keys:Object.create(null)};
+function showMessage(text,duration=1.6){messageEl.textContent=text;messageEl.classList.add('show');toastTimer=duration;}
+function attach(){
+ if(player.anchor){player.anchor=null;showMessage('تم الإفلات — احتفظ بالسرعة!',1.4);return;}
+ let best=null,bestScore=1e9;
+ for(const a of anchors){const dx=a.pos[0]-player.p[0],dy=a.pos[1]-player.p[1],dz=a.pos[2]-player.p[2];const dist=Math.hypot(dx,dy,dz);if(dist>32||dz>7)continue;const score=dist+(dz>0?dz*1.8:0)+Math.abs(dx)*.03;if(score<bestScore){bestScore=score;best=a;}}
+ if(best){player.anchor=best;const dx=player.p[0]-best.pos[0],dy=player.p[1]-best.pos[1],dz=player.p[2]-best.pos[2];player.rope=Math.max(7.5,Math.hypot(dx,dy,dz)*.96);showMessage('اتعلّقت! وجّه جسمك لبناء السرعة',1.4);}
+ else showMessage('مفيش نقطة قريبة — قرّب من المباني',1.4);
+}
+function jump(){if(player.onGround){player.v[1]=10.5;player.onGround=false;showMessage('قفزة!',.7);}else{player.v[1]+=3.5;player.v[2]-=2.2;showMessage('دفعة هواء!',.7);}}
+
+// عصا التحكم باللمس
+let stickPointer=null;
+function updateStick(e){const r=stickBase.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let dx=e.clientX-cx,dy=e.clientY-cy;const max=r.width*.34,len=Math.hypot(dx,dy);if(len>max){dx=dx/len*max;dy=dy/len*max;}input.x=dx/max;input.y=-dy/max;stick.style.transform=`translate(${dx}px,${dy}px)`;}
+function resetStick(){stickPointer=null;input.x=0;input.y=0;stick.style.transform='translate(0px,0px)';}
+stickBase.addEventListener('pointerdown',e=>{e.preventDefault();stickPointer=e.pointerId;stickBase.setPointerCapture(e.pointerId);updateStick(e);});
+stickBase.addEventListener('pointermove',e=>{if(e.pointerId===stickPointer){e.preventDefault();updateStick(e);}});
+stickBase.addEventListener('pointerup',e=>{if(e.pointerId===stickPointer)resetStick();});
+stickBase.addEventListener('pointercancel',resetStick);
+hookBtn.addEventListener('pointerdown',e=>{e.preventDefault();attach();});
+jumpBtn.addEventListener('pointerdown',e=>{e.preventDefault();jump();});
+window.addEventListener('keydown',e=>{input.keys[e.code]=true;if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();if(e.code==='Space'&&!e.repeat)attach();if(e.code==='ShiftLeft'&&!e.repeat)jump();if(e.code==='Enter'&&!started)begin();});
+window.addEventListener('keyup',e=>{input.keys[e.code]=false;});
+
+function resize(){const dpr=Math.min(window.devicePixelRatio||1,1.35);const w=Math.max(1,Math.floor(innerWidth*dpr)),h=Math.max(1,Math.floor(innerHeight*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h);}}
+window.addEventListener('resize',resize,{passive:true});resize();
+function drawPart(pos,scl,color,yaw,rx,rz){gl.uniformMatrix4fv(loc.model,false,modelAt(pos,scl,yaw||0,rx||0,rz||0));gl.uniform3fv(loc.tint,color);gl.uniform1f(loc.useTint,1);gl.drawArrays(gl.TRIANGLES,0,cubeCount);}
+function drawRope(a,b){const verts=new Float32Array([a[0],a[1],a[2],0,1,0,.14,.83,1,b[0],b[1],b[2],0,1,0,.14,.83,1]);gl.bindBuffer(gl.ARRAY_BUFFER,ropeBuffer);gl.bufferData(gl.ARRAY_BUFFER,verts,gl.DYNAMIC_DRAW);bindBuffer(ropeBuffer);gl.uniformMatrix4fv(loc.model,false,identity());gl.uniform3fv(loc.tint,[1,1,1]);gl.uniform1f(loc.useTint,0);gl.lineWidth(2);gl.drawArrays(gl.LINES,0,2);}
+function render(){
+ resize();gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ const p=player.p;
+ const desiredCam=[p[0]*.62,p[1]+5.6,p[2]+12.8];for(let i=0;i<3;i++)camera[i]+=(desiredCam[i]-camera[i])*.095;
+ const desiredTarget=[p[0]*.25,p[1]+1.4,p[2]-5.5];for(let i=0;i<3;i++)cameraTarget[i]+=(desiredTarget[i]-cameraTarget[i])*.11;
+ const view=lookAt(camera,cameraTarget,[0,1,0]);const proj=perspective(1.08,canvas.width/canvas.height,.1,500);const vp=multiply(proj,view);
+ gl.useProgram(program);gl.uniformMatrix4fv(loc.vp,false,vp);gl.uniform3fv(loc.cam,camera);gl.uniform3fv(loc.fog,fog);
+ bindBuffer(worldBuffer);gl.uniformMatrix4fv(loc.model,false,identity());gl.uniform3fv(loc.tint,[1,1,1]);gl.uniform1f(loc.useTint,0);gl.drawArrays(gl.TRIANGLES,0,worldCount);
+ bindBuffer(cubeBuffer);const yaw=Math.atan2(player.v[0],-Math.max(1,Math.abs(player.v[2])));const lean=Math.max(-.35,Math.min(.35,player.v[0]*-.025));
+ // الشخصية: بدلة زرقاء مضيئة مع تفاصيل تركوازية
+ drawPart([p[0],p[1]+.05,p[2]],[.72,1.05,.42],[.055,.36,.62],yaw,0,lean);
+ drawPart([p[0],p[1]+.78,p[2]],[.48,.48,.46],[.82,.88,.91],yaw,0,0);
+ drawPart([p[0]-.22,p[1]-.72,p[2]],[.25,.82,.29],[.07,.19,.32],yaw,0,lean*.6);
+ drawPart([p[0]+.22,p[1]-.72,p[2]],[.25,.82,.29],[.07,.19,.32],yaw,0,-lean*.6);
+ const armPose=player.anchor?-.7:-.22;
+ drawPart([p[0]-.52,p[1]+.28,p[2]],[.22,.86,.24],[.12,.68,.82],yaw,0,armPose);
+ drawPart([p[0]+.52,p[1]+.28,p[2]],[.22,.86,.24],[.12,.68,.82],yaw,0,-armPose);
+ if(player.anchor)drawRope([p[0],p[1]+.4,p[2]],player.anchor.pos);
+ // نقطة التعلّق الأقرب تلمع عند توفرها
+ let nearest=null,nd=1e9;for(const a of anchors){const d=Math.hypot(a.pos[0]-p[0],a.pos[1]-p[1],a.pos[2]-p[2]);if(d<nd){nd=d;nearest=a;}}
+ if(nearest&&nd<32&&!player.anchor){const pulse=1+Math.sin(performance.now()*.006)*.17;drawPart(nearest.pos,[.32*pulse,.32*pulse,.32*pulse],[.12,.85,1],0,0,0);}
+}
+function update(dt){
+ const keys=input.keys;let ix=input.x,iy=input.y;
+ if(keys.KeyA||keys.ArrowLeft)ix=-1;if(keys.KeyD||keys.ArrowRight)ix=1;if(keys.KeyW||keys.ArrowUp)iy=1;if(keys.KeyS||keys.ArrowDown)iy=-1;
+ ix=Math.max(-1,Math.min(1,ix));iy=Math.max(-1,Math.min(1,iy));
+ let ax=ix*(player.anchor?17:24),az=-iy*22;
+ if(!player.anchor){if(player.v[2]>-7.5)az-=9;}
+ else az-=3.2;
+ player.v[0]+=ax*dt;player.v[1]+=-19.2*dt;player.v[2]+=az*dt;
+ // مقاومة هواء خفيفة حتى لا تصبح السرعة منفلتة
+ player.v[0]*=Math.pow(.986,dt*60);player.v[2]*=Math.pow(.998,dt*60);
+ for(let i=0;i<3;i++)player.p[i]+=player.v[i]*dt;
+ if(player.anchor){
+  const a=player.anchor.pos,dx=player.p[0]-a[0],dy=player.p[1]-a[1],dz=player.p[2]-a[2],len=Math.hypot(dx,dy,dz)||1;
+  if(len>player.rope){const nx=dx/len,ny=dy/len,nz=dz/len;player.p[0]=a[0]+nx*player.rope;player.p[1]=a[1]+ny*player.rope;player.p[2]=a[2]+nz*player.rope;const outward=player.v[0]*nx+player.v[1]*ny+player.v[2]*nz;if(outward>0){player.v[0]-=outward*nx;player.v[1]-=outward*ny;player.v[2]-=outward*nz;}}
+  if(Math.hypot(player.p[0]-a[0],player.p[1]-a[1],player.p[2]-a[2])>player.rope+1.3)player.anchor=null;
+ }
+ // حدود الشارع وملامسة الأرض
+ if(player.p[0]<-7.8){player.p[0]=-7.8;player.v[0]=Math.abs(player.v[0])*.35;}
+ if(player.p[0]>7.8){player.p[0]=7.8;player.v[0]=-Math.abs(player.v[0])*.35;}
+ player.onGround=false;
+ if(player.p[1]<1.15){player.p[1]=1.15;if(player.v[1]<0)player.v[1]=0;player.onGround=true;if(player.anchor)player.anchor=null;}
+ if(player.p[1]<-18){player.p=[0,7,player.p[2]];player.v=[0,0,-8];player.anchor=null;showMessage('ارجع للمسار — حاول تمسك الحبل بدري',2);}
+ distanceTravelled=Math.max(distanceTravelled,-player.p[2]);
+ if(player.p[2]<-2950){player.p[2]=0;camera=[0,10,17];cameraTarget=[0,5,-4];player.anchor=null;showMessage('لفة جديدة في المدينة!',2);}
+ speedEl.textContent=Math.round(Math.hypot(player.v[0],player.v[1],player.v[2])*3.6);
+ distanceEl.textContent=Math.floor(distanceTravelled);
+ if(toastTimer>0){toastTimer-=dt;if(toastTimer<=0)messageEl.classList.remove('show');}
+}
+function begin(){if(started)return;started=true;startScreen.style.display='none';showMessage('ابدأ بالتقاط نقطة التعلّق المضيئة',2.5);lastTime=performance.now();requestAnimationFrame(loop);}
+function loop(now){if(!started)return;let dt=Math.min(.033,Math.max(.001,(now-lastTime)/1000));lastTime=now;update(dt);render();requestAnimationFrame(loop);}
+startBtn.addEventListener('click',begin);
+// الضغط على الشاشة في شاشة البداية يبدأ اللعب، مع استثناء زر البدء الذي يتعامل معه الحدث نفسه.
+startScreen.addEventListener('pointerdown',e=>{if(e.target===startScreen)begin();});
+showMessage('');
+})();
+</script>
+</body>
+</html>
