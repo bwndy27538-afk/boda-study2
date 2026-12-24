@@ -743,16 +743,16 @@ function makeCar(colorHex) {
     { z: 0.62, w: 1.86, yb: 0.24, yt: 0.80 },
     { z: -0.15, w: 1.88, yb: 0.26, yt: 0.84 },
     { z: -0.95, w: 1.84, yb: 0.26, yt: 0.86 },
-    { z: -1.62, w: 1.74, yb: 0.28, yt: 0.84 },
-    { z: -2.12, w: 1.52, yb: 0.32, yt: 0.78 }
+    { z: -1.62, w: 1.70, yb: 0.28, yt: 0.82 },
+    { z: -2.12, w: 1.42, yb: 0.34, yt: 0.74 }
   ], paint);
   g.add(body);
 
   // greenhouse: raked screen, cabin that narrows toward the roof
   const cabin = loft([
     { z: 0.74, w: 1.56, yb: 0.80, yt: 0.86 },
-    { z: 0.20, w: 1.46, yb: 0.84, yt: 1.18 },
-    { z: -0.50, w: 1.30, yb: 0.86, yt: 1.22 },
+    { z: 0.20, w: 1.44, yb: 0.84, yt: 1.15 },
+    { z: -0.50, w: 1.28, yb: 0.86, yt: 1.19 },
     { z: -1.02, w: 1.24, yb: 0.86, yt: 1.12 },
     { z: -1.44, w: 1.16, yb: 0.84, yt: 0.88 }
   ], glass);
@@ -763,7 +763,7 @@ function makeCar(colorHex) {
   g.add(interior);
 
   const roof = new THREE.Mesh(new THREE.BoxGeometry(1.28, 0.05, 0.78), paint);
-  roof.position.set(0, 1.23, -0.16);
+  roof.position.set(0, 1.20, -0.16);
   g.add(roof);
 
   // wheel arches and side skirts
@@ -783,7 +783,12 @@ function makeCar(colorHex) {
   splitter.position.set(0, 0.24, 1.98);
   g.add(splitter);
 
-  const diffuser = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.14, 0.34), dark);
+  for (let i = -1; i <= 1; i++) {
+    const fin = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.2, 0.4), dark);
+    fin.position.set(i * 0.34, 0.26, -2.02);
+    g.add(fin);
+  }
+  const diffuser = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.14, 0.34), dark);
   diffuser.position.set(0, 0.28, -2.05);
   g.add(diffuser);
 
