@@ -259,6 +259,7 @@
   var wasOn = false, ducked = false;
 
   function duck() {
+    if (ducked) return;
     var s = songEl();
     if (!s) return;
     wasOn = !s.paused && !s.ended;
