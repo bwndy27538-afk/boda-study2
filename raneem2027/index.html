@@ -340,7 +340,7 @@ section>p.reveal{transition-delay:.14s}section>div.reveal,section>ul.reveal{tran
 </head>
 <body>
 <canvas id="snow"></canvas>
-<audio id="song" src="song.mp3" loop preload="auto"></audio>
+<audio id="song" src="love.mp3" loop preload="auto"></audio>
 <audio id="zag" src="zaghareet.mp3" preload="auto"></audio>
 
 <div class="scr" id="load">
@@ -361,14 +361,14 @@ section>p.reveal{transition-delay:.14s}section>div.reveal,section>ul.reveal{tran
 </div>
 
 <main class="hide" id="main">
-<section id="hero"><i class="lan"></i><h1>كل سنة وإنتي طيبة يا رنوم</h1><p>كريسماس سعيد يا ستي. قعدت أعملك دي بإيدي،<br>فانزلي براحتك ومتجريش.</p></section>
+<section id="hero"><i class="lan"></i><h1>كل سنة وإنتي طيبة يا مامي</h1><p>كريسماس سعيد يا ستي. قعدت أعملك دي بإيدي،<br>فانزلي براحتك ومتجريش.</p></section>
 
 <section class="night"><h2>حظك النهارده</h2><p>برجك مش مهم، أنا اللي بقرا الطالع</p><div class="gls"><p id="lk">🔮</p><button class="btn" id="lkb">اقري حظي</button></div></section>
 <section class="l"><h2>كتبتلك كلمتين</h2>
 <button id="env" aria-label="افتحي الجواب"><span class="seal">ع</span></button>
 <p id="hint">دوسي على الختم، مش هيعضك</p>
 <div id="letter" class="hide">
-<p>رنوم،</p>
+<p>مامي،</p>
 <p>بصي، أنا مش شاطر في الكلام الكبير. بس السنة بتخلص، ولما عدّيت الحلو اللي فيها لقيته كله إنتي.</p>
 <p>من ٢٧/٧ وأنا بشوف أي حاجة أقول لازم أحكيها لرنيم. ولو متعصب، بفتكرك فأهدى.</p>
 <p>معاكي مبمثلش. ببقى أنا، بهبلي وكله.</p>
@@ -655,7 +655,7 @@ C[k].className.baseVal='on';k++;const path='M'+P.slice(0,k).join(' L');if(k<P.le
 on(v,'pointerdown',e=>{d=true;v.setPointerCapture(e.pointerId);hit(e)});on(v,'pointermove',hit);on(v,'pointerup',()=>d=false);on(v,'pointercancel',()=>d=false)})();
 const WHY=['ضحكتك لما بتحاولي تمسكيها','صوتك وإنتي لسه صاحية','إنك بتفتكري التفاصيل','قمصتك (بس متتعوديش)','طيبتك اللي بتداريها','رغيك، والله بحبه','إنك بتقلقي عليا','عينيكي، ومش هعرف أشرح','إنك مستحملاني','إنك إنتي. خلصت'];let wi=0;
 on($('more1'),'click',()=>{if(wi>=WHY.length)return;$('why').append(el('li','',WHY[wi++]));if(wi===WHY.length){$('more1').textContent='ومخلصوش أصلًا ❤';burst(18)}});
-(()=>{const W='ألو… رنوم؟ مفيش حاجة، أنا بس كنت قاعد وافتكرتك. كلتي؟ طب اشربي مية. وعلى فكرة وحشتيني، ومتقوليش وإنت كمان بسرعة كده، قوليها بضمير.'.split(' ');
+(()=>{const W='ألو… مامي؟ مفيش حاجة، أنا بس كنت قاعد وافتكرتك. كلتي؟ طب اشربي مية. وعلى فكرة وحشتيني، ومتقوليش وإنت كمان بسرعة كده، قوليها بضمير.'.split(' ');
 for(let i=0;i<32;i++){const b=el('i');b.style.height=8+Math.abs(Math.sin(i*1.7))*30+'px';$('wave').append(b)}let n=0,t;
 const stop=()=>{clearInterval(t);t=0;$('vp').textContent='▶'};
 on($('vp'),'click',()=>{if(t)return stop();if(n>=W.length){n=0;$('sub').textContent=''}$('vp').textContent='❚❚';t=setInterval(()=>{$('sub').textContent+=(n?' ':'')+W[n++];[...$('wave').children].forEach((b,i)=>b.classList.toggle('on',i<n/W.length*32));if(n>=W.length)stop()},330)})})();
