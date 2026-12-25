@@ -230,7 +230,7 @@ video{width:100%;max-height:70vh;border-radius:12px;background:#000;box-shadow:0
 
 <section class="l"><h2>كروت الذكريات</h2><p>اقلبيه… ورا كل كارت حاجة</p><div id="mem"></div></section>
 
-<section><h2>جرّة الرسايل</h2><p>دوسي على الجرة واطلعي رسالة</p><div id="jar">🏺</div><div id="msgbox"><p id="msg">دوسي عليّا…</p></div></section>
+<section><h2>جرّة الرسايل</h2><p>دوسي على الجرة واطلعي رسالة</p><button id="jar" aria-label="جرّة الرسايل">🏺</button><div id="msgbox"><p id="msg">دوسي عليّا…</p></div></section>
 
 <section class="l"><h2>امسحي الكارت</h2><p>امسحي بإيدك على المستطيل وشوفي اللي تحته</p><div class="scratch"><div class="under" id="under">إنتي أحلى حاجة حصلتلي في ٢٠٢٦، و٢٠٢٧ هتبقى أحلى وأحلى ❤</div><canvas id="scratch" width="340" height="190"></canvas></div></section>
 
@@ -345,7 +345,7 @@ tree.append(o);t.remove();used.add(p)})}
 /* توزيع الصور: كل صورة مرة واحدة بس، ومكانها الأنسب */
 function take(n){const out=[];for(const p of photos){if(out.length>=n)break;if(!used.has(p)){used.add(p);out.push(p)}}return out}
 let slides=[];
-function addSlide(p){const d=el('div','slide');d.append(img(p,true));on(d,'click',()=>open(p.full));$('reel').append(d);slides.push(d)}
+function addSlide(p){const d=el('div','slide');const im=img(p,true);im.loading='eager';d.append(im);on(d,'click',()=>open(p.full));$('reel').append(d);slides.push(d)}
 function syncReel(){const r=$('reel');if(!r)return;const mid=r.scrollLeft+r.clientWidth/2;
 slides.forEach(s=>{const d=(s.offsetLeft+s.offsetWidth/2)-mid;s.classList.toggle('side',Math.abs(d)>50);s.classList.toggle('l',d<0)});
 let best=0,bd=1e9;slides.forEach((s,i)=>{const d=Math.abs((s.offsetLeft+s.offsetWidth/2)-mid);if(d<bd){bd=d;best=i}});
