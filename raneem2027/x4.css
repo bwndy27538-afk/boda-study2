@@ -100,3 +100,6 @@
 .nbpg .nheart{display:block;width:34px;height:30px;margin:8px 0 0 auto}
 .nbpg .nul{display:block;width:64px;height:8px;margin:2px 0 0 auto}
 .nbctl .nbb{position:static;inset:auto;backface-visibility:visible}
+
+/* إصلاح: .vn بتاعة الصفحة الأصلية */
+.vdeck .vn{background:none;box-shadow:none;border:0;border-radius:0}
