@@ -1,4 +1,4 @@
-/* إضافات رنيم ٢٠٢٧ — كروت الوعود + الدفتر 3D */
+/* إضافات رنيم ٢٠٢٧ — كروت الوعود + الدفتر 3D + فويس + خزنة + حبة حب + مزاج */
 (function () {
   'use strict';
   var W = window, D = document;
@@ -76,8 +76,8 @@
       if (Math.abs(dx) > 6) moved = true;
       var base = c.classList.contains('on') ? 180 : 0;
       var a = base + dx * 0.85;
-      if (a < -25) a = -25;
-      if (a > 205) a = 205;
+      if (a < -20) a = -20;
+      if (a > 200) a = 200;
       fin.style.transform = 'rotateY(' + a.toFixed(1) + 'deg)';
     });
     function end() {
@@ -158,14 +158,14 @@
     st.append(book);
 
     var ctl = el('div', 'nbctl');
-    var bPrev = el('button', 'nbb', 'قبله');
+    var bPrev = el('button', 'nbtn', 'قبله');
     var num = el('span', 'nbnum', '');
-    var bNext = el('button', 'nbb', 'بعده');
+    var bNext = el('button', 'nbtn', 'بعده');
     bPrev.type = bNext.type = 'button';
     bPrev.disabled = bNext.disabled = true;
     ctl.append(bPrev, num, bNext);
 
-    var hint = el('p', 'nbhint', 'دوسي على الصفحة أو اسحبيها بصباعك');
+    var hint = el('p', 'nbhint', 'دوسي على الدفتر يفتح');
     host.append(st, ctl, hint);
 
     var i = 0, busy = false, opened = false;
@@ -254,17 +254,227 @@
     on(book, 'pointercancel', function () { down = false; });
   }
 
+  /* ============ ٣) كلمة بصوتي ============ */
+  function songEl() { return D.getElementById('song'); }
+  var wasOn = false, ducked = false;
+
+  function duck() {
+    var s = songEl();
+    if (!s) return;
+    wasOn = !s.paused && !s.ended;
+    try { want = false; } catch (e) {}
+    s.pause();
+    ducked = true;
+  }
+  function unduck() {
+    if (!ducked) return;
+    ducked = false;
+    try { want = true; } catch (e) {}
+    var s = songEl();
+    if (s && wasOn) { var p = s.play(); if (p && p.catch) p.catch(function () {}); }
+  }
+
+  function buildVox(host) {
+    host.innerHTML = '';
+    var box = el('div', 'vox');
+    var btn = el('button', 'voxb', '<span class="voxp">▶</span>');
+    btn.type = 'button';
+    btn.setAttribute('aria-label', 'شغّلي الرسالة الصوتية');
+    var wave = el('div', 'voxw');
+    for (var i = 0; i < 20; i++) {
+      var b = el('i');
+      b.style.setProperty('--h', (0.25 + Math.random() * 0.75).toFixed(2));
+      b.style.setProperty('--i', i);
+      wave.append(b);
+    }
+    var meta = el('div', 'voxm');
+    var lab = el('b', '', 'رسالة صوتية مني ليكي');
+    var tm = el('span', 'voxt', '٠:٠٠');
+    meta.append(lab, tm);
+    var note = el('p', 'voxn', 'دوسي على الزرار، والمزيكا هتستنى لما أخلص كلامي');
+    box.append(btn, wave, meta, note);
+
+    var a = el('audio');
+    a.preload = 'none';
+    a.setAttribute('playsinline', '');
+    a.setAttribute('webkit-playsinline', '');
+    var s1 = el('source'); s1.src = 'voice.m4a'; s1.type = 'audio/mp4';
+    var s2 = el('source'); s2.src = 'voice.mp3'; s2.type = 'audio/mpeg';
+    a.append(s1, s2);
+    box.append(a);
+    host.append(box);
+
+    var fmt = function (t) {
+      if (!isFinite(t) || t < 0) t = 0;
+      var m = Math.floor(t / 60), s = Math.floor(t % 60);
+      return ar(m) + ':' + (s < 10 ? '٠' + ar(s) : ar(s));
+    };
+
+    function setState(playing) {
+      box.classList.toggle('on', playing);
+      btn.querySelector('.voxp').textContent = playing ? '❚❚' : '▶';
+      btn.setAttribute('aria-label', playing ? 'وقّفي الرسالة' : 'شغّلي الرسالة الصوتية');
+      note.textContent = playing
+        ? 'المزيكا واقفة لحد ما الكلام يخلص'
+        : 'دوسي على الزرار، والمزيكا هتستنى لما أخلص كلامي';
+    }
+
+    on(btn, 'click', function () {
+      if (a.paused) {
+        var p = a.play();
+        if (p && p.then) p.then(function () { duck(); setState(true); }).catch(function () { setState(false); });
+        else { duck(); setState(true); }
+      } else {
+        a.pause();
+      }
+    });
+    on(a, 'play', function () { duck(); setState(true); });
+    on(a, 'timeupdate', function () { tm.textContent = fmt(a.currentTime) + ' / ' + fmt(a.duration); });
+    on(a, 'loadedmetadata', function () { tm.textContent = '٠:٠٠ / ' + fmt(a.duration); });
+    on(a, 'ended', function () { setState(false); tm.textContent = '٠:٠٠ / ' + fmt(a.duration); unduck(); });
+    on(a, 'pause', function () { setState(false); unduck(); });
+    on(a, 'error', function () { note.textContent = 'الصوت مش راضي يشتغل هنا. جرّبي تفتحي الصفحة على السفاري تاني.'; });
+  }
+
+  /* ============ ٤) الخزنة ============ */
+  function buildSafe(host) {
+    host.innerHTML = '';
+    var CODE = [2, 7, 7];
+    var cur = [0, 0, 0], tries = 0;
+
+    var wrap = el('div', 'sfwrap');
+    var box = el('div', 'sf');
+    var inside = el('div', 'sfin',
+      '<span class="sfh">❤</span>' +
+      '<p class="sfm">فتحتيها. مفيش جواها حاجة غالية، بس فيها حاجة أهم: أنا مش بحتفظ بحاجة عنك، بقولها على طول.</p>');
+    var door = el('div', 'sfdoor');
+    var dials = el('div', 'sfdials');
+    var nums = [];
+
+    for (var i = 0; i < 3; i++) {
+      (function (k) {
+        var d = el('div', 'sfd');
+        var up = el('button', 'sfu', '▲');
+        var nb = el('b', '', ar(0));
+        var dn = el('button', 'sfd2', '▼');
+        up.type = dn.type = 'button';
+        up.setAttribute('aria-label', 'زوّدي الرقم');
+        dn.setAttribute('aria-label', 'قلّلي الرقم');
+        function bump(v) {
+          cur[k] = (cur[k] + v + 10) % 10;
+          nb.textContent = ar(cur[k]);
+          check();
+        }
+        on(up, 'click', function () { bump(1); });
+        on(dn, 'click', function () { bump(-1); });
+        d.append(up, nb, dn);
+        dials.append(d);
+        nums.push(nb);
+      })(i);
+    }
+
+    var hint = el('p', 'sfhint', 'الرمز تلات أرقام: يوم ٢٧ / ٧ من غير الشرطة');
+    var msg = el('p', 'sfmsg', '');
+    door.append(el('span', 'sfbolt'), dials, hint, msg);
+    box.append(inside, door);
+    wrap.append(box);
+    host.append(wrap);
+
+    function check() {
+      var ok = cur[0] === CODE[0] && cur[1] === CODE[1] && cur[2] === CODE[2];
+      if (ok) {
+        box.classList.add('open');
+        msg.textContent = '';
+        hint.textContent = 'فتحتيها يا حبيبتي ❤';
+        try { if (typeof burst === 'function') burst(26); } catch (e) {}
+      } else {
+        tries++;
+        if (tries > 3 && !box.classList.contains('open')) {
+          var right = 0;
+          for (var i = 0; i < 3; i++) if (cur[i] === CODE[i]) right++;
+          msg.textContent = right ? 'قربتي: ' + ar(right) + ' أرقام صح' : 'لأ مش دي… فاكرة أول يوم؟';
+        }
+      }
+    }
+  }
+
+  /* ============ ٥) حبّة حبّ ============ */
+  function buildPlant(host) {
+    host.innerHTML = '';
+    var wrap = el('div', 'pltw');
+    var pl = el('div', 'plt');
+    pl.innerHTML =
+      '<div class="pltg"><div class="pltstem"><i class="pltlf a"></i><i class="pltlf b"></i>' +
+      '<span class="pltbud"><i></i><i></i><i></i><i></i><b>❤</b></span></div></div>' +
+      '<div class="pltsoil"></div><div class="pltpot"></div>';
+    var bar = el('div', 'pltbar', '<i></i>');
+    var btn = el('button', 'btn pltb', 'اسقيها 💧');
+    var msg = el('p', 'pltm', 'حبّة صغيرة محتاجة ٥ مرات سقي، وبعدين هتشوفي هي بتحب مين');
+    wrap.append(pl, bar, btn, msg);
+    host.append(wrap);
+
+    var n = 0;
+    on(btn, 'click', function () {
+      if (n >= 5) { msg.textContent = 'خلاص كبرت. خليها في نور وافتكريها كل يوم.'; return; }
+      n++;
+      pl.className = 'plt g' + n;
+      bar.querySelector('i').style.width = (n * 20) + '%';
+      if (n === 1) msg.textContent = 'أول شربة… لسه صغيرة.';
+      else if (n === 2) msg.textContent = 'طلعت ورقة. شايفة؟';
+      else if (n === 3) msg.textContent = 'بقت طويلة. كمان شربتين.';
+      else if (n === 4) msg.textContent = 'في برعم ظهر… واحدة كمان.';
+      else if (n === 5) {
+        msg.textContent = 'طلعت وردة، وجواها اسمك. زي كل حاجة بزرعها في دماغي عنك.';
+        try { if (typeof burst === 'function') burst(18); } catch (e) {}
+      }
+    });
+  }
+
+  /* ============ ٦) مزاجك ============ */
+  var MOODS = [
+    ['مبسوطة', 'فرحك بيفرق معايا أكتر مما إنتي متخيلة. خليكي كده، وأنا هحاول أبقى سبب فيه كل يوم.'],
+    ['تعبانة', 'ارتاحي النهارده. مش مطلوب منك حاجة غير إنك تنامي بدري، وأنا هعمل الباقي.'],
+    ['زعلانة', 'قوليلي مين زعّلك وأنا هظبطه. ولو أنا، يبقى أنا أول واحد يقعد جنبك لحد ما ترضي.'],
+    ['مش عارفة', 'مش لازم تعرفي إنتي حاسة بإيه. اقعدي جنبي وخلاص، وأنا هعدّي اليوم معاكي.']
+  ];
+
+  function buildMood(host) {
+    host.innerHTML = '';
+    var wrap = el('div', 'mdw');
+    var row = el('div', 'mdrow');
+    var card = el('div', 'mdc');
+    var tx = el('p', 'mdtx', 'اختاري إنتي حاسة بإيه، وأنا هقولك حاجة على مقاس اليوم.');
+    card.append(tx);
+    var btns = [];
+    MOODS.forEach(function (m, i) {
+      var b = el('button', 'mdb', m[0]);
+      b.type = 'button';
+      on(b, 'click', function () {
+        btns.forEach(function (x) { x.classList.remove('on'); });
+        b.classList.add('on');
+        tx.textContent = m[1];
+        card.classList.remove('pop');
+        void card.offsetWidth;
+        card.classList.add('pop');
+      });
+      btns.push(b);
+      row.append(b);
+    });
+    wrap.append(row, card);
+    host.append(wrap);
+  }
+
   /* ============ تشغيل ============ */
   function boot() {
-    var v = D.getElementById('vows3d'), nb = D.getElementById('nb3d');
-    if (v) {
-      var vh = D.getElementById('vhost');
-      when(v, function () { buildVows(vh); });
-    }
-    if (nb) {
-      var nh = D.getElementById('nbhost');
-      when(nb, function () { buildBook(nh); });
-    }
+    var v = D.getElementById('vows3d'), nb = D.getElementById('nb3d'),
+        vx = D.getElementById('vox'), sf = D.getElementById('safe3d'),
+        pl = D.getElementById('plant3d'), md = D.getElementById('mood3d');
+    if (v) when(v, function () { buildVows(D.getElementById('vhost')); });
+    if (nb) when(nb, function () { buildBook(D.getElementById('nbhost')); });
+    if (vx) when(vx, function () { buildVox(D.getElementById('voxhost')); });
+    if (sf) when(sf, function () { buildSafe(D.getElementById('sfhost')); });
+    if (pl) when(pl, function () { buildPlant(D.getElementById('plthost')); });
+    if (md) when(md, function () { buildMood(D.getElementById('mdhost')); });
   }
   if (D.readyState === 'loading') on(D, 'DOMContentLoaded', boot); else boot();
 })();
