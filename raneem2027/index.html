@@ -337,6 +337,7 @@ section>p.reveal{transition-delay:.14s}section>div.reveal,section>ul.reveal{tran
 #fk b:after{rotate:-48deg}
 @media(prefers-reduced-motion:reduce){#mbx.on .h,.sky button{animation:none}}
 </style>
+<link rel="stylesheet" href="x4.css">
 </head>
 <body>
 <canvas id="snow"></canvas>
@@ -421,6 +422,8 @@ section>p.reveal{transition-delay:.14s}section>div.reveal,section>ul.reveal{tran
 <section class="l"><h2>فاضل على ٢٠٢٧</h2><p>عايز أول ثانية فيها تبقى معاكي</p><div id="cd"></div><p>متناميش قبلها</p></section>
 
 <section><h2>إحنا من الأول</h2><p>فاكرة؟ أنا فاكر</p><div id="tl"></div></section>
+<section id="vows3d"><h2>وعود مكتوبة</h2><p>دوسي على الكارت أو اسحبيه بصباعك، وكله عليا</p><div id="vhost"></div></section>
+<section id="nb3d"><h2>دفتر مني ليكي</h2><p>افتحيه بصباعك، واقلبي الصفحات واحدة واحدة</p><div id="nbhost"><p class="nbhint">ثانية، بجيب الدفتر…</p></div></section>
 <section class="l"><h2>امضي بصباعك</h2><p>خلي صباعك على البصمة لحد ما الدايرة تكمل</p><p>«نفضل سوا، ولو زعلنا نتصالح قبل ما ننام»</p><button id="fp" aria-label="ابصمي على الوعد"><svg viewBox="0 0 100 100"><path d="M30 74q-6-12-4-28a24 24 0 0 1 48 0v10M38 80q-5-14-3-34a15 15 0 0 1 30 0q0 18 5 27M48 83q-6-18-4-37a6 6 0 0 1 12 0q0 22 8 34M50 48q0 20 7 36"/></svg></button><p id="fpt"></p></section>
 <div id="more"></div>
 
@@ -700,5 +703,7 @@ const G=[...document.querySelectorAll('main section')].map(s=>s.appendChild(el('
 on(window,'scroll',()=>{if(q)return;q=true;requestAnimationFrame(()=>{q=false;for(const g of G){const r=g.parentNode.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)g.style.transform=`translate3d(0,${(r.top*-.12).toFixed(1)}px,0)`}})},{passive:true});
 })();
 </script>
+<script src="x2.js"></script>
 </body>
 </html>
+
