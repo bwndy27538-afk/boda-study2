@@ -337,7 +337,7 @@ section>p.reveal{transition-delay:.14s}section>div.reveal,section>ul.reveal{tran
 #fk b:after{rotate:-48deg}
 @media(prefers-reduced-motion:reduce){#mbx.on .h,.sky button{animation:none}}
 </style>
-<link rel="stylesheet" href="x4.css">
+<link rel="stylesheet" href="x4.css?v=2">
 </head>
 <body>
 <canvas id="snow"></canvas>
@@ -707,7 +707,7 @@ const G=[...document.querySelectorAll('main section')].map(s=>s.appendChild(el('
 on(window,'scroll',()=>{if(q)return;q=true;requestAnimationFrame(()=>{q=false;for(const g of G){const r=g.parentNode.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)g.style.transform=`translate3d(0,${(r.top*-.12).toFixed(1)}px,0)`}})},{passive:true});
 })();
 </script>
-<script src="x2.js"></script>
+<script src="x2.js?v=2"></script>
 </body>
 </html>
 
