@@ -1,0 +1,204 @@
+name: build city apk
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/build-city-apk.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the city game APK
+        run: |
+          set -euo pipefail
+          ROOT="$(pwd)"
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          BT="$(ls -d "$SDK"/build-tools/* 2>/dev/null | sort -V | tail -1 || true)"
+          PLAT="$(ls -d "$SDK"/platforms/android-* 2>/dev/null | sort -V | tail -1 || true)"
+          if [ -z "${BT:-}" ] || [ -z "${PLAT:-}" ]; then
+            yes | "$SDK"/cmdline-tools/latest/bin/sdkmanager --sdk_root="$SDK" "build-tools;34.0.0" "platforms;android-34" >/dev/null
+            BT="$(ls -d "$SDK"/build-tools/* | sort -V | tail -1)"
+            PLAT="$(ls -d "$SDK"/platforms/android-* | sort -V | tail -1)"
+          fi
+          echo "build-tools: $BT"
+          echo "platform: $PLAT"
+          AJ="$PLAT/android.jar"
+
+          APP="$ROOT/.apkbuild"
+          rm -rf "$APP"
+          mkdir -p "$APP/src/com/abdulrahman/city" "$APP/res/drawable-nodpi" "$APP/gen" "$APP/classes" "$APP/dex"
+          cat > "$APP/icon.b64" <<'B64END'
+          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
+          B64END
+          base64 -d "$APP/icon.b64" > "$APP/res/drawable-nodpi/ic_launcher.png"
+          ls -la "$APP/res/drawable-nodpi/ic_launcher.png"
+
+          cat > "$APP/AndroidManifest.xml" <<'XMLEND'
+          <?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.abdulrahman.city">
+              <uses-permission android:name="android.permission.INTERNET" />
+              <application android:label="ليل المدينة" android:icon="@drawable/ic_launcher" android:hardwareAccelerated="true" android:theme="@android:style/Theme.NoTitleBar.Fullscreen">
+                  <activity android:name=".MainActivity" android:exported="true" android:screenOrientation="sensorLandscape" android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|uiMode">
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN" />
+                          <category android:name="android.intent.category.LAUNCHER" />
+                      </intent-filter>
+                  </activity>
+              </application>
+          </manifest>
+          XMLEND
+
+          cat > "$APP/src/com/abdulrahman/city/MainActivity.java" <<'JAVAEND'
+          package com.abdulrahman.city;
+
+          import android.app.Activity;
+          import android.content.ActivityNotFoundException;
+          import android.content.Intent;
+          import android.graphics.Color;
+          import android.net.Uri;
+          import android.os.Bundle;
+          import android.webkit.DownloadListener;
+          import android.webkit.WebChromeClient;
+          import android.webkit.WebResourceRequest;
+          import android.webkit.WebSettings;
+          import android.webkit.WebView;
+          import android.webkit.WebViewClient;
+          import android.widget.FrameLayout;
+          import android.widget.Toast;
+
+          public class MainActivity extends Activity {
+
+          private static final String HOME = "https://bwndy27538-afk.github.io/boda-study2/arena-open2/";
+          private static final String HOST = "bwndy27538-afk.github.io";
+          private static final String BG = "#070b12";
+
+          private WebView web;
+
+          @Override
+          protected void onCreate(Bundle saved) {
+          super.onCreate(saved);
+
+          FrameLayout root = new FrameLayout(this);
+          root.setBackgroundColor(Color.parseColor(BG));
+
+          web = new WebView(this);
+          WebSettings ws = web.getSettings();
+          ws.setJavaScriptEnabled(true);
+          ws.setDomStorageEnabled(true);
+          ws.setMediaPlaybackRequiresUserGesture(false);
+          ws.setAllowFileAccess(false);
+          ws.setUseWideViewPort(true);
+          ws.setLoadWithOverviewMode(true);
+          web.setBackgroundColor(Color.parseColor(BG));
+          web.setWebChromeClient(new WebChromeClient());
+
+          web.setWebViewClient(new WebViewClient() {
+          @Override
+          public boolean shouldOverrideUrlLoading(WebView view, String url) {
+          return handle(Uri.parse(url));
+          }
+
+          @Override
+          public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+          return handle(request.getUrl());
+          }
+          });
+
+          web.setDownloadListener(new DownloadListener() {
+          @Override
+          public void onDownloadStart(String url, String userAgent, String contentDisposition,
+          String mimeType, long contentLength) {
+          open(Uri.parse(url));
+          }
+          });
+
+          root.addView(web, new FrameLayout.LayoutParams(
+          FrameLayout.LayoutParams.MATCH_PARENT,
+          FrameLayout.LayoutParams.MATCH_PARENT));
+          setContentView(root);
+
+          if (saved == null || web.restoreState(saved) == null) {
+          web.loadUrl(HOME);
+          }
+          }
+
+          private boolean handle(Uri uri) {
+          if (uri == null) {
+          return false;
+          }
+          String scheme = uri.getScheme() == null ? "" : uri.getScheme().toLowerCase();
+          if (("http".equals(scheme) || "https".equals(scheme)) && HOST.equalsIgnoreCase(uri.getHost())) {
+          return false;
+          }
+          if ("about".equals(scheme) || "data".equals(scheme) || "javascript".equals(scheme)) {
+          return false;
+          }
+          open(uri);
+          return true;
+          }
+
+          private void open(Uri uri) {
+          try {
+          Intent intent = new Intent(Intent.ACTION_VIEW, uri);
+          intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+          startActivity(intent);
+          } catch (ActivityNotFoundException e) {
+          Toast.makeText(this, "No app can open this link", Toast.LENGTH_SHORT).show();
+          }
+          }
+
+          @Override
+          @SuppressWarnings("deprecation")
+          public void onBackPressed() {
+          if (web != null && web.canGoBack()) {
+          web.goBack();
+          } else {
+          super.onBackPressed();
+          }
+          }
+
+          @Override
+          protected void onSaveInstanceState(Bundle out) {
+          super.onSaveInstanceState(out);
+          if (web != null) {
+          web.saveState(out);
+          }
+          }
+
+          @Override
+          protected void onDestroy() {
+          if (web != null) {
+          web.loadUrl("about:blank");
+          web.destroy();
+          web = null;
+          }
+          super.onDestroy();
+          }
+          }
+          JAVAEND
+
+          cd "$APP"
+          "$BT/aapt2" compile --dir res -o res.zip
+          "$BT/aapt2" link -o base.apk -I "$AJ" --manifest AndroidManifest.xml -R res.zip --java gen --min-sdk-version 23 --target-sdk-version 34 --version-code 1 --version-name 1.0 --auto-add-overlay
+          javac -source 8 -target 8 -nowarn -bootclasspath "$AJ" -classpath gen -d classes src/com/abdulrahman/city/MainActivity.java gen/com/abdulrahman/city/R.java
+          "$BT/d8" --lib "$AJ" --min-api 23 --release --output dex classes/com/abdulrahman/city/*.class
+          cp base.apk unsigned.apk
+          (cd dex && zip -q -X ../unsigned.apk classes.dex)
+          "$BT/zipalign" -f -p 4 unsigned.apk aligned.apk
+          KS="$APP/city-release.keystore"
+          PASS="$(head -c 24 /dev/urandom | base64 | tr -dc 'A-Za-z0-9')"
+          keytool -genkeypair -keystore "$KS" -alias city -keyalg RSA -keysize 2048 -validity 12000 -storepass "$PASS" -keypass "$PASS" -dname "CN=City, OU=Mobile, O=City, L=Cairo, C=EG"
+          "$BT/apksigner" sign --ks "$KS" --ks-key-alias city --ks-pass "pass:$PASS" --key-pass "pass:$PASS" --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true --out "$ROOT/arena-open2/app.apk" aligned.apk
+          "$BT/apksigner" verify --print-certs "$ROOT/arena-open2/app.apk" | head -3
+          ls -la "$ROOT/arena-open2/app.apk"
+
+      - name: Commit the APK
+        run: |
+          git config user.name "city app"
+          git config user.email "city-app@users.noreply.github.com"
+          git add arena-open2/app.apk
+          git commit -m "Add the open city Android app (APK)" || echo "nothing to commit"
+          git push
