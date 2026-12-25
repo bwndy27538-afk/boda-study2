@@ -556,7 +556,7 @@ on($('jar'),'click',()=>{const m=$('msg');m.classList.remove('in');void m.offset
 ['تفاصيلك','فاكرة نفسك مش مكشوفة؟ أنا مركز.'],
 ['إحنا','أنا وإنتي. كفاية كده.'],
 ['اللي جاي','ولسه هنصور كتير، اجهزي.']]
-.forEach(([a,b],i)=>{const d=el('div','vid',`<h2>${a}</h2><video src="v${i+1}.mp4#t=0.1" controls playsinline preload="metadata"></video><p>${b}</p>`),v=d.querySelector('video');
+.forEach(([a,b],i)=>{const d=el('div','vid',`<h2>${a}</h2><video src="clip${i+1}.mp4#t=0.1" controls playsinline preload="metadata"></video><p>${b}</p>`),v=d.querySelector('video');
 vids.push(v);on(v,'play',()=>{vids.forEach(o=>o!==v&&o.pause());zag.pause();sync()});on(v,'pause',sync);on(v,'ended',sync);document.querySelectorAll('.vs')[i].append(d)});
 
 /* الألعاب */
