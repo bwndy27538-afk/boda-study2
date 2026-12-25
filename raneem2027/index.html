@@ -121,6 +121,57 @@ video{width:100%;max-height:70vh;border-radius:12px;background:#000;box-shadow:0
 @media(prefers-reduced-motion:reduce){.lan,.orn,.ring,section:before{animation:none}}
 #yes,#no{display:inline-block;width:140px;height:60px;padding:0;margin:0 6px;font-size:22px;font-weight:700;line-height:56px;white-space:nowrap;vertical-align:middle}
 #no{color:#fff8e6}
+/* ==== إضافات النسخة الكبيرة ==== */
+#reel{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px 46px;perspective:1000px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+#reel::-webkit-scrollbar{display:none}
+.slide{flex:0 0 72%;scroll-snap-align:center;transition:transform .45s ease,filter .45s ease,opacity .45s;transform-style:preserve-3d;cursor:pointer}
+.slide img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:20px;border:3px solid var(--g);box-shadow:0 24px 46px #000b,0 0 0 1px #d9ad5555 inset;display:block}
+.slide.side{transform:rotateY(22deg) scale(.84);filter:brightness(.6) saturate(.85);opacity:.85}
+.slide.side.l{transform:rotateY(-22deg) scale(.84)}
+#dots{display:flex;gap:7px;justify-content:center;margin-top:6px}
+#dots i{width:7px;height:7px;border-radius:50%;background:#d9ad5555;transition:.3s}
+#dots i.on{background:var(--g);box-shadow:0 0 10px var(--g);scale:1.5}
+#wall{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;max-width:470px;margin:auto}
+.wp{width:46%;padding:8px 8px 30px;background:linear-gradient(#fffdf6,#f3e7c9);box-shadow:0 14px 26px #0008;rotate:var(--r);transition:rotate .35s,scale .35s,box-shadow .35s;position:relative;cursor:pointer}
+.wp:before{content:"";position:absolute;top:-9px;left:50%;translate:-50%;width:52px;height:18px;background:#f5ecd2aa;box-shadow:0 2px 6px #0003;rotate:-3deg}
+.wp img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.wp:active{rotate:0deg;scale:1.07;z-index:3;box-shadow:0 24px 40px #000c}
+#mem{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:440px;margin:auto;perspective:900px}
+.mc{position:relative;aspect-ratio:3/4;transform-style:preserve-3d;transition:transform .7s;cursor:pointer}
+.mc.on{transform:rotateY(180deg)}
+.mc>div{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;overflow:hidden;border:2px solid var(--g);box-shadow:0 12px 24px #0008}
+.mc .fr{background:linear-gradient(150deg,#233372,#0b1433);display:grid;place-content:center;font-size:34px;gap:8px;color:var(--g)}
+.mc .fr small{font-size:14px;color:#f6ecd6aa}
+.mc .bk{transform:rotateY(180deg);background:#0b1433}
+.mc .bk img{width:100%;height:100%;object-fit:cover}
+.mc .bk p{position:absolute;inset:auto 0 0;margin:0;padding:10px 8px;background:linear-gradient(transparent,#0b1433f2);font-size:14px;color:#ffe7a6}
+#jar{font-size:86px;margin:14px auto;display:block;filter:drop-shadow(0 14px 22px #000a);transition:transform .3s;animation:sw 3s ease-in-out infinite alternate}
+#jar:active{transform:scale(1.15) rotate(-6deg)}
+#msgbox{min-height:96px;max-width:400px;margin:auto;display:grid;place-items:center;padding:16px;border:1px dashed var(--g);border-radius:16px;background:#0005}
+#msgbox p{font-size:19px;color:#ffe7a6}
+#msgbox p.in{animation:pop .6s both}
+.scratch{position:relative;width:min(100%,340px);height:190px;margin:14px auto;border-radius:16px;overflow:hidden;border:2px solid var(--g);box-shadow:0 16px 30px #0008;background:#0e1740}
+.scratch .under{position:absolute;inset:0;display:grid;place-items:center;padding:18px;color:#ffe7a6;font-size:19px;line-height:1.7;background:radial-gradient(circle at 50% 40%,#233372,#0b1433)}
+#scratch{position:absolute;inset:0;width:100%;height:100%;touch-action:none;z-index:2}
+#quiz{max-width:420px;margin:auto}
+.qz{margin:16px 0;padding:16px;border:1px solid #d9ad5566;border-radius:16px;background:#0005}
+.qz h3{font-size:17px;color:#ffe7a6;margin-bottom:10px}
+.qz button{display:block;width:100%;margin:6px 0;padding:10px;border-radius:30px;border:1px solid #d9ad5566;background:#1d2b63;font-size:16px;transition:.25s}
+.qz button.ok{background:#15503c;border-color:#4fd6a0}
+.qz button.no{background:#5c0d1b;border-color:#e8556d}
+#cd{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+#cd div{min-width:74px;padding:12px 4px;border:1px solid var(--g);border-radius:14px;background:#0006;box-shadow:0 0 22px #d9ad5533}
+#cd b{display:block;font-size:26px;color:#ffe7a6}
+#cd span{font-size:13px;opacity:.8}
+#tl{max-width:420px;margin:auto;text-align:start;position:relative;padding-inline-start:26px}
+#tl:before{content:"";position:absolute;inset-block:0;inset-inline-start:8px;width:2px;background:linear-gradient(var(--g),transparent)}
+.tl{position:relative;margin:22px 0;padding:12px 16px;border-radius:14px;background:#0005;border:1px solid #d9ad5544;opacity:0;translate:0 22px;transition:.8s}
+.tl.on{opacity:1;translate:0 0}
+.tl:before{content:"";position:absolute;inset-inline-start:-24px;top:18px;width:12px;height:12px;border-radius:50%;background:var(--g);box-shadow:0 0 12px var(--g)}
+.tl b{color:#ffe7a6;display:block;margin-bottom:4px}
+.reveal{opacity:0;translate:0 30px;transition:opacity .9s,translate .9s}
+.reveal.on{opacity:1;translate:0 0}
+
 </style>
 </head>
 <body>
@@ -173,7 +224,18 @@ video{width:100%;max-height:70vh;border-radius:12px;background:#000;box-shadow:0
 
 <section class="l"><h2>خمس حكايات</h2><div id="vids"></div></section>
 
-<section><h2>ألبوم رنيم</h2><div id="grid"></div></section>
+<section class="l"><h2>شريط الذكريات</h2><p>اسحبي بصباعك… كل صورة ليها حكاية</p><div id="reel"></div><div id="dots"></div></section>
+
+<section><h2>حائط الصور</h2><p>دوسي على أي صورة تكبر</p><div id="wall"></div></section>
+
+<section class="l"><h2>كروت الذكريات</h2><p>اقلبيه… ورا كل كارت حاجة</p><div id="mem"></div></section>
+
+<section><h2>جرّة الرسايل</h2><p>دوسي على الجرة واطلعي رسالة</p><div id="jar">🏺</div><div id="msgbox"><p id="msg">دوسي عليّا…</p></div></section>
+
+<section class="l"><h2>امسحي الكارت</h2><p>امسحي بإيدك على المستطيل وشوفي اللي تحته</p><div class="scratch"><div class="under" id="under">إنتي أحلى حاجة حصلتلي في ٢٠٢٦، و٢٠٢٧ هتبقى أحلى وأحلى ❤</div><canvas id="scratch" width="340" height="190"></canvas></div></section>
+
+<section><h2>امتحان الحب</h2><p>جاوبي على الأسئلة وشوفي النتيجة</p><div id="quiz"></div><p id="qres"></p></section>
+
 
 <section class="l"><h2>العبي شوية</h2>
 <p>امسكي ١٠ قلوب: <b id="sc">٠</b></p><button class="btn" id="play">يلا</button><div id="arena"></div>
@@ -183,6 +245,9 @@ video{width:100%;max-height:70vh;border-radius:12px;background:#000;box-shadow:0
 
 <section class="l"><h2>بقالنا مع بعض</h2><p>من يوم الاتنين، ٢٧ يوليو ٢٠٢٦</p><div id="cnt"></div><p>ولسه العداد في أوله</p></section>
 
+<section class="l"><h2>باقي على ٢٠٢٧</h2><p>العداد بيعدّ للثانية اللي هتبدأ فيها السنة معانا</p><div id="cd"></div><p>وكل سنة وإنتي معايا</p></section>
+
+<section><h2>حكايتنا في سطور</h2><p>انزلي على مهلك… كل حاجة ليها وقتها</p><div id="tl"></div></section>
 <div id="more"></div>
 
 <section id="end"><p>آخر حاجة… ودي أهم واحدة</p>
@@ -275,17 +340,31 @@ on(t,'pointerup',e=>{s=null;if(!g)return;g.remove();g=null;
 const r=tree.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*100,y=(e.clientY-40-r.top)/r.height*100;
 if(y<5||y>88||Math.abs(x-50)>y*.45+6)return;
 const o=el('button','orn');o.style.cssText=`left:${x}%;top:${y-4}%;animation-delay:-${Math.random()*3}s`;o.append(img(p));on(o,'click',()=>open(p.full));
-tree.append(o);t.remove();used.add(p);scatter()})}
+tree.append(o);t.remove();used.add(p)})}
 
-/* البولارويد: كل صورة مرة واحدة، ومفيش اتنين جنب بعض */
-const lines=['ضحكتك دي لوحدها عيد','الصورة دي ليها مكان عندي','وإنتي كده… قلبي بيروق','حلوة من غير أي مجهود','لسه بيننا صور كتير جاية','كل ما أشوفك أبتسم','دي رنيم بتاعتي'];
-function scatter(){document.querySelectorAll('.pol,.ln').forEach(e=>e.remove());
-const rest=photos.filter(p=>!used.has(p));
-const spots=[...document.querySelectorAll('#hero,#letter p,.b,.vid,.cp,#cnt')];
-rest.forEach((p,i)=>{const b=el('button','pol'+(i%2?' r':''));b.append(img(p));on(b,'click',()=>open(p.full));
-if(i<spots.length){const a=spots[i];a.id==='hero'||a.id==='cnt'?a.parentNode.append(b):a.after(b)}
-else $('more').append(el('section','ln',`<p>${lines[i%lines.length]}</p>`)),$('more').lastChild.append(b)})}
-function build(){photos.forEach(p=>{const t=img(p);$('tray').append(t);drag(t,p);const a=img(p);on(a,'click',()=>open(p.full));$('grid').append(a)});scatter()}
+/* توزيع الصور: كل صورة مرة واحدة بس، ومكانها الأنسب */
+function take(n){const out=[];for(const p of photos){if(out.length>=n)break;if(!used.has(p)){used.add(p);out.push(p)}}return out}
+let slides=[];
+function addSlide(p){const d=el('div','slide');d.append(img(p,true));on(d,'click',()=>open(p.full));$('reel').append(d);slides.push(d)}
+function syncReel(){const r=$('reel');if(!r)return;const mid=r.scrollLeft+r.clientWidth/2;
+slides.forEach(s=>{const d=(s.offsetLeft+s.offsetWidth/2)-mid;s.classList.toggle('side',Math.abs(d)>50);s.classList.toggle('l',d<0)});
+let best=0,bd=1e9;slides.forEach((s,i)=>{const d=Math.abs((s.offsetLeft+s.offsetWidth/2)-mid);if(d<bd){bd=d;best=i}});
+[...$('dots').children].forEach((d,i)=>d.classList.toggle('on',i===best))}
+function addWall(p,i){const b=el('button','wp');b.style.setProperty('--r',((i%2?1:-1)*(2+i*1.3))+'deg');b.append(img(p));on(b,'click',()=>open(p.full));$('wall').append(b)}
+const CARD=[['ذكرى','أول مرة قلتلك إني بحبك'],['ضحكة','اليوم اللي ضحكتي فيه لحد ما دمعتك نزلت'],['صورة','الصورة اللي مش عارف أبطّل أبصلها'],['وعد','الوعد اللي جواه كل اللي جاي']];
+function addCard(p,i){const c=el('button','mc',`<div class="fr">${CARD[i][0]}<small>اقلبيني</small></div><div class="bk"></div>`);
+const bk=c.querySelector('.bk');bk.append(img(p,true));bk.append(el('p','',CARD[i][1]));on(c,'click',()=>c.classList.toggle('on'));$('mem').append(c)}
+function build(){
+take(1);
+take(8).forEach(p=>{const t=img(p);$('tray').append(t);drag(t,p)});
+take(8).forEach(addSlide);
+take(6).forEach(addWall);
+take(4).forEach(addCard);
+slides.forEach(()=>$('dots').append(el('i')));
+syncReel();
+const MSGS=['إنتي السبب إني بقيت بحب الصبح.','لو الدنيا كلها بقت صعبة، إنتي الحتة السهلة.','بحبك مش عشان حاجة، بحبك وخلاص.','كل مرة بتكلميني بحس إن اليوم لسه بدأ.','ضحكتك دي أحلى صوت في السنة كلها.','لو رجع بيا الزمن هختارك تاني، وأسرع.','وأنا اللي كنت فاكر إني مش هحب حد بالشكل ده.'];
+on($('jar'),'click',()=>{const m=$('msg');m.classList.remove('in');void m.offsetWidth;m.textContent=MSGS[Math.floor(Math.random()*MSGS.length)];m.classList.add('in');burst(14)});
+}
 
 /* الفيديوهات */
 [['أول الحكاية','اتفرجي وافتكري إن كل حاجة حلوة بدأت بخطوة صغيرة.'],
@@ -334,6 +413,47 @@ on($('yes'),'click',()=>{yes=true;no.remove();vids.forEach(v=>v.pause());
 song.pause();zag.currentTime=0;play(zag);sync();
 $('tease').innerHTML='<h2>أخيراًااا! 🎉💍</h2>قلتيها يا رنيم. من النهارده وأنا أسعد واحد في مصر.<br>بحبك، وكل سنة وإحنا سوا.';
 burst(60);let k=0;const t=setInterval(()=>{burst(30);if(++k>4)clearInterval(t)},900);$('yes').textContent='موافقة ❤'});
+/* كارت الخربشة */
+(function(){const cv=$('scratch');if(!cv)return;const cx=cv.getContext('2d'),w=cv.width,h=cv.height;
+const g=cx.createLinearGradient(0,0,w,h);g.addColorStop(0,'#f7dc96');g.addColorStop(.5,'#b8872f');g.addColorStop(1,'#f7dc96');
+cx.fillStyle=g;cx.fillRect(0,0,w,h);cx.fillStyle='#3a2400';cx.font='bold 20px serif';cx.textAlign='center';cx.fillText('امسحي هنا ✨',w/2,h/2+7);
+let down=false,done=false;
+const draw=e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*w/r.width,y=(e.clientY-r.top)*h/r.height;
+cx.globalCompositeOperation='destination-out';cx.beginPath();cx.arc(x,y,26,0,7);cx.fill();
+if(!done){const d=cx.getImageData(0,0,w,h).data;let c=0;for(let i=3;i<d.length;i+=600)if(d[i]<40)c++;
+if(c>200){done=true;burst(26)}}};
+on(cv,'pointerdown',e=>{down=true;cv.setPointerCapture(e.pointerId);draw(e)});
+on(cv,'pointermove',e=>{if(down)draw(e)});
+on(cv,'pointerup',()=>down=false);on(cv,'pointercancel',()=>down=false)})();
+
+/* امتحان الحب */
+const QZ=[['أول مرة اتكلمنا كانت في شهر إيه؟',['يوليو','مارس','أكتوبر'],0],
+['أول حاجة عجبتني فيكي إيه؟',['ضحكتك','صوتك','كل حاجة'],2],
+['لو خيروني بين الدنيا وإنتي؟',['الدنيا','إنتي','مش سؤال أصلاً'],1],
+['بعد ٢٠٢٧ إحنا فين؟',['سوا','سوا برضه','لسه سوا'],2]];
+let qs=0,qt=QZ.length;
+QZ.forEach(([q,opts,ok])=>{const d=el('div','qz',`<h3>${q}</h3>`);
+opts.forEach((o,i)=>{const b=el('button','',o);on(b,'click',()=>{if(d.dataset.done)return;d.dataset.done='1';
+if(i===ok){b.classList.add('ok');qs++;burst(10)}else{b.classList.add('no');d.querySelectorAll('button')[ok].classList.add('ok')}
+const res=$('qres');const all=[...document.querySelectorAll('.qz')].every(x=>x.dataset.done);
+res.innerHTML=all?`<b>${ar(qs)} من ${ar(qt)}</b><br>${qs===qt?'كاملة يا قمر ❤':'مفيش حد كامل غيري في حبك 😌'}`:`${ar(qs)} من ${ar(qt)} لحد دلوقتي`});
+d.append(b)});$('quiz').append(d)});
+
+/* باقي على ٢٠٢٧ */
+function cdTick(){const t=new Date(2027,0,1,0,0,0)-Date.now();
+if(t<=0){$('cd').innerHTML='<div><b>٢٠٢٧</b><span>وصلت</span></div>';return}
+const s=Math.floor(t/1000);
+$('cd').innerHTML=[[Math.floor(s/86400),'يوم'],[Math.floor(s/3600)%24,'ساعة'],[Math.floor(s/60)%60,'دقيقة'],[s%60,'ثانية']].map(([n,l])=>`<div><b>${ar(n)}</b><span>${l}</span></div>`).join('')}
+cdTick();setInterval(cdTick,1000);
+
+/* حكايتنا في سطور */
+const TL=[['٢٧ يوليو ٢٠٢٦','أول مرة نتكلم، وأنا مكنتش أعرف إن اليوم ده هيغيّر حاجة'],['بعدها بأسبوعين','أول مرة حسيت إن الكلام معاكي مختلف عن أي حد'],['يوم ما قلتلك','أول مرة قلت «بحبك» وقلبي كان بيخبط'],['١٢/١٢','اليوم اللي عملتلك فيه أول صفحة'],['الكريسماس','أول عيد بجد وأنا معاكي'],['٢٠٢٧','ولسه الحكاية في أولها']];
+TL.forEach(([t,d])=>$('tl').append(el('div','tl',`<b>${t}</b>${d}`)));
+
+/* ظهور ناعم للأقسام */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.tl,section>h2,section>p').forEach(e=>{e.classList.add('reveal');io.observe(e)});
+
 </script>
 </body>
 </html>
