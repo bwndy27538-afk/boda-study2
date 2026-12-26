@@ -5,7 +5,7 @@
  * should not be modified by hand.
  */
 
-package com.boda.test1;
+package com.boda.studio;
 
 public final class R {
   public static final class drawable {
