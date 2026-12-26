@@ -111,6 +111,19 @@ public class MainActivity extends Activity {
         public void toastMsg(String m) { toast(m); }
 
         @JavascriptInterface
+        public void bgStart() {
+            try {
+                Intent i = new Intent(MainActivity.this, MediaService.class);
+                if (Build.VERSION.SDK_INT >= 26) startForegroundService(i); else startService(i);
+            } catch (Exception e) {}
+        }
+
+        @JavascriptInterface
+        public void bgStop() {
+            try { stopService(new Intent(MainActivity.this, MediaService.class)); } catch (Exception e) {}
+        }
+
+        @JavascriptInterface
         public void openUrl(String u) {
             try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(u))); } catch (Exception e) { toast("مش قادر أفتح اللينك"); }
         }
