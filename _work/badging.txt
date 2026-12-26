@@ -1,1 +1,1 @@
-package: name='com.boda.reader' versionCode='1' versionName='1.0' platformBuildVersionName='DEV' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='DEV' minSdkVersion:'23' 
+package: name='com.boda.raneem20271' versionCode='1' versionName='1.0' platformBuildVersionName='DEV' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='DEV' minSdkVersion:'23' 

@@ -1,4 +1,4 @@
-package com.boda.reader;
+package com.boda.raneem20271;
 
 import android.app.Activity;
 import android.content.ActivityNotFoundException;

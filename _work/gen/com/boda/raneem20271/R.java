@@ -5,7 +5,7 @@
  * should not be modified by hand.
  */
 
-package com.boda.reader;
+package com.boda.raneem20271;
 
 public final class R {
   public static final class drawable {
