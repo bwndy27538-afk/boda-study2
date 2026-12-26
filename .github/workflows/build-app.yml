@@ -197,7 +197,11 @@ jobs:
           git config user.email "studio@users.noreply.github.com"
           git add -A
           git commit -m "app $BID" || echo "nothing to commit"
-          git push
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main >/dev/null 2>&1 || true
+            if git push origin HEAD:main; then break; fi
+            sleep 4
+          done
           if [ "${{ inputs.target }}" != "builder" ]; then
             SIZE=$(stat -c%s "$OUT")
             curl -sS -X POST "https://boda-builder.boda-host.workers.dev/api/result" -H 'content-type: application/json' \
