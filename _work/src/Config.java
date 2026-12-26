@@ -1,4 +1,4 @@
-package com.boda.raneem20271;
+package com.boda.secured;
 public class Config {
   public static final String MODE="bundle";
   public static final String HOME="file:///android_asset/www/index.html";

@@ -1,4 +1,4 @@
-package com.boda.raneem20271;
+package com.boda.secured;
 
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
