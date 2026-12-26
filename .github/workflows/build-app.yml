@@ -1,0 +1,206 @@
+name: build app
+run-name: build-${{ inputs.build_id }}
+on:
+  workflow_dispatch:
+    inputs:
+      build_id:
+        required: true
+      job_token:
+        required: true
+      target:
+        required: false
+        default: user
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare
+        env:
+          BID: ${{ inputs.build_id }}
+          TOK: ${{ inputs.job_token }}
+          TARGET: ${{ inputs.target }}
+        run: |
+          set -euo pipefail
+          ROOT="$(pwd)"
+          W="$ROOT/_work"
+          rm -rf "$W"; mkdir -p "$W/src" "$W/res/drawable-nodpi" "$W/assets" "$W/gen" "$W/classes" "$W/dex"
+          API="https://boda-builder.boda-host.workers.dev"
+          if [ "$TARGET" = "builder" ]; then
+            echo "mode=builder" >> "$GITHUB_ENV"
+            PKG="com.boda.studio"
+            LABEL="𝐵𝑜𝑑𝑎"
+            SRC="app/builder"
+            MAN="app/builder/AndroidManifest.xml"
+            ICON="app/icon.png"
+          else
+            curl -sS --fail "$API/api/job?id=$BID&t=$TOK" -o "$W/job.json"
+            python3 - "$W/job.json" "$W" <<'PY'
+          import json,sys,base64,os,zipfile,io,re
+          job=json.load(open(sys.argv[1])); W=sys.argv[2]
+          open(os.path.join(W,'job.meta'),'w').write(json.dumps({k:job.get(k) for k in ('mode','name','pkg','version','bg')}))
+          if job.get('icon'):
+              open(os.path.join(W,'icon.png'),'wb').write(base64.b64decode(job['icon']))
+          mode=job['mode']
+          if mode in ('html','zip','pdf'):
+              data=base64.b64decode(job.get('source') or '')
+              if mode=='html':
+                  os.makedirs(os.path.join(W,'assets','www'),exist_ok=True)
+                  open(os.path.join(W,'assets','www','index.html'),'wb').write(data)
+              elif mode=='zip':
+                  os.makedirs(os.path.join(W,'assets','www'),exist_ok=True)
+                  z=zipfile.ZipFile(io.BytesIO(data))
+                  for n in z.namelist():
+                      if n.endswith('/'): continue
+                      safe=n.lstrip('/').replace('..','_')
+                      p=os.path.join(W,'assets','www',safe)
+                      os.makedirs(os.path.dirname(p),exist_ok=True)
+                      open(p,'wb').write(z.read(n))
+              else:
+                  open(os.path.join(W,'assets','doc.pdf'),'wb').write(data)
+          print('prepared', mode)
+          PY
+            PKG=$(python3 -c "import json;print(json.load(open('$W/job.meta'))['pkg'])")
+            LABEL=$(python3 -c "import json;print(json.load(open('$W/job.meta'))['name'])")
+            SRC="app/template"
+            MAN="app/template/AndroidManifest.xml"
+            ICON="$W/icon.png"
+          fi
+          echo "mode=$([ "$TARGET" = builder ] && echo builder || echo user)" >> "$GITHUB_ENV"
+          echo "pkg=$PKG" >> "$GITHUB_ENV"
+          echo "label=$LABEL" >> "$GITHUB_ENV"
+          echo "src=$SRC" >> "$GITHUB_ENV"
+          echo "man=$MAN" >> "$GITHUB_ENV"
+          echo "icon=$ICON" >> "$GITHUB_ENV"
+
+      - name: Build
+        env:
+          BID: ${{ inputs.build_id }}
+          TOK: ${{ inputs.job_token }}
+        run: |
+          set -euo pipefail
+          ROOT="$(pwd)"; W="$ROOT/_work"; API="https://boda-builder.boda-host.workers.dev"
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          BT="$(ls -d "$SDK"/build-tools/* 2>/dev/null | sort -V | tail -1 || true)"
+          PLAT="$(ls -d "$SDK"/platforms/android-* 2>/dev/null | sort -V | tail -1 || true)"
+          if [ -z "${BT:-}" ] || [ -z "${PLAT:-}" ]; then
+            yes | "$SDK"/cmdline-tools/latest/bin/sdkmanager --sdk_root="$SDK" "build-tools;34.0.0" "platforms;android-34" >/dev/null
+            BT="$(ls -d "$SDK"/build-tools/* | sort -V | tail -1)"
+            PLAT="$(ls -d "$SDK"/platforms/android-* | sort -V | tail -1)"
+          fi
+          AJ="$PLAT/android.jar"
+          PKGPATH="$(echo "$pkg" | tr '.' '/')"
+          mkdir -p "$W/src/$PKGPATH"
+          cp "$src"/*.java "$W/src/$PKGPATH/"
+          sed -i "s/package __PKG__;/package $pkg;/" "$W/src/$PKGPATH/UserActivity.java" 2>/dev/null || true
+          if [ -f "$W/src/$PKGPATH/UserActivity.java" ]; then mv "$W/src/$PKGPATH/UserActivity.java" "$W/src/$PKGPATH/MainActivity.java"; fi
+          python3 - "$W" "$pkg" "$label" <<'PY'
+          import json,sys,os
+          W,pkg,label=sys.argv[1],sys.argv[2],sys.argv[3]
+          meta={}
+          if os.path.exists(os.path.join(W,'job.meta')): meta=json.load(open(os.path.join(W,'job.meta')))
+          mode=meta.get('mode','builder')
+          if mode=='url': cfg_mode='url'; home=meta.get('url','')
+          elif mode=='pdf': cfg_mode='pdf'; home=''
+          elif mode=='builder': cfg_mode='url'; home=''
+          else: cfg_mode='bundle'; home='file:///android_asset/www/index.html'
+          ver=meta.get('version','1.0') or '1.0'
+          bg=meta.get('bg') or '#08060f'
+          host=''
+          if mode=='url': host=meta.get('url','')
+          if mode=='builder': host=''
+          open(os.path.join(W,'src','Config.java'),'w').write('package %s;\npublic class Config {\n  public static final String MODE="%s";\n  public static final String HOME="%s";\n  public static final String HOST="%s";\n  public static final String BG="%s";\n}\n'%(pkg,cfg_mode,home.replace('"',''),host, bg))
+          open(os.path.join(W,'build.json'),'w').write(json.dumps({'pkg':pkg,'label':label,'mode':mode,'version':ver,'home':home}))
+          PY
+          # for url mode the job carries the target url; fetch again if needed
+          if [ "$(python3 -c "import json;print(json.load(open('$W/build.json'))['mode'])")" = "url" ]; then
+            URLV=$(curl -sS "$API/api/job?id=$BID&t=$TOK" | python3 -c "import json,sys;print(json.load(sys.stdin).get('source',''))")
+            python3 - "$W" "$URLV" <<'PY'
+          import json,sys,os,urllib.parse
+          W,u=sys.argv[1],sys.argv[2]
+          b=json.load(open(os.path.join(W,'build.json'))); b['home']=u
+          json.dump(b,open(os.path.join(W,'build.json'),'w'))
+          host=urllib.parse.urlparse(u).netloc if u else ''
+          cfg=open(os.path.join(W,'src','Config.java')).read()
+          cfg=cfg.replace('HOME=""','HOME="%s"'%u).replace('HOST=""','HOST="%s"'%host)
+          open(os.path.join(W,'src','Config.java'),'w').write(cfg)
+          PY
+          fi
+          # manifest
+          if [ "$mode" = "builder" ]; then cp "$man" "$W/AndroidManifest.xml"; else
+            python3 - "$W" "$pkg" "$label" <<'PY'
+          import json,sys,os
+          W,pkg,label=sys.argv[1],sys.argv[2],sys.argv[3]
+          b=json.load(open(os.path.join(W,'build.json')))
+          xml='''<?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="%s" android:versionCode="1" android:versionName="%s">
+            <uses-sdk android:minSdkVersion="23" android:targetSdkVersion="34"/>
+            <uses-permission android:name="android.permission.INTERNET"/>
+            <application android:label="%s" android:icon="@drawable/ic_launcher" android:usesCleartextTraffic="true" android:hardwareAccelerated="true">
+              <activity android:name=".MainActivity" android:exported="true" android:configChanges="orientation|screenSize|keyboardHidden" android:theme="@android:style/Theme.NoTitleBar">
+                <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+              </activity>
+            </application>
+          </manifest>
+          '''%(pkg,b.get('version','1.0'),label)
+          open(os.path.join(W,'AndroidManifest.xml'),'w').write(xml)
+          PY
+          fi
+          # icon
+          if [ -f "$icon" ] && [ -s "$icon" ]; then
+            /opt/instinct/media/bin/convert "$icon" -resize 512x512 -background none -gravity center -extent 512x512 "$W/res/drawable-nodpi/ic_launcher.png" 2>/dev/null || cp "$icon" "$W/res/drawable-nodpi/ic_launcher.png"
+          else
+            /opt/instinct/media/bin/convert -size 512x512 gradient:'#8b5cf6-#22d3ee' -gravity center -pointsize 240 -fill white -annotate 0 "${label:0:1}" "$W/res/drawable-nodpi/ic_launcher.png" 2>/dev/null || true
+          fi
+          if [ ! -s "$W/res/drawable-nodpi/ic_launcher.png" ]; then
+            python3 - "$W" <<'PY'
+          import sys,os,base64
+          W=sys.argv[1]
+          png=base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==')
+          open(os.path.join(W,'res','drawable-nodpi','ic_launcher.png'),'wb').write(png)
+          PY
+          fi
+          cd "$W"
+          "$BT/aapt2" compile --dir res -o res.zip
+          "$BT/aapt2" link -o base.apk -I "$AJ" --manifest AndroidManifest.xml -R res.zip --java gen --min-sdk-version 23 --target-sdk-version 34 --version-code 1 --version-name "$(python3 -c "import json;print(json.load(open('build.json'))['version'])")" -A assets --auto-add-overlay
+          javac -source 8 -target 8 -nowarn -bootclasspath "$AJ" -classpath gen -d classes $(find src -name '*.java') gen/$pkg/R.java 2>&1 | tail -20
+          "$BT/d8" --lib "$AJ" --min-api 23 --release --output dex $(find classes -name '*.class')
+          cp base.apk unsigned.apk
+          (cd dex && zip -q -X ../unsigned.apk classes.dex)
+          "$BT/zipalign" -f -p 4 unsigned.apk aligned.apk
+          curl -sS "$API/api/keystore?id=$BID&t=$TOK" -o ks.json
+          python3 -c "import json,base64;d=json.load(open('ks.json'));open('release.jks','wb').write(base64.b64decode(d['b64']));open('ks.pass','w').write(d['pass']);open('ks.alias','w').write(d['alias'])"
+          PASS="$(cat ks.pass)"; ALIAS="$(cat ks.alias)"
+          "$BT/apksigner" sign --ks release.jks --ks-key-alias "$ALIAS" --ks-pass "pass:$PASS" --key-pass "pass:$PASS" --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true --out final.apk aligned.apk
+          "$BT/apksigner" verify --print-certs final.apk | head -3
+          "$BT/aapt2" dump badging final.apk | head -5
+          SIZE=$(stat -c%s final.apk)
+          SHA=$(sha256sum final.apk | cut -d' ' -f1)
+          BADGING=$("$BT/aapt2" dump badging final.apk | head -2 | tr '\n' ' ')
+          echo "SIZE=$SIZE" >> "$GITHUB_ENV"; echo "SHA=$SHA" >> "$GITHUB_ENV"
+          if [ "$mode" = "builder" ]; then OUT="studio/app.apk"; else OUT="builds/$BID/app.apk"; fi
+          mkdir -p "$ROOT/$(dirname "$OUT")"
+          cp final.apk "$ROOT/$OUT"
+          echo "OUT=$OUT" >> "$GITHUB_ENV"
+          echo "$BADGING" > "$ROOT/_work/badging.txt"
+          cp _work 2>/dev/null || true
+          echo "badging: $BADGING"
+
+      - name: Publish
+        env:
+          BID: ${{ inputs.build_id }}
+          TOK: ${{ inputs.job_token }}
+        run: |
+          set -euo pipefail
+          git config user.name "boda studio"
+          git config user.email "studio@users.noreply.github.com"
+          git add -A
+          git commit -m "app $BID" || echo "nothing to commit"
+          git push
+          if [ "${{ inputs.target }}" != "builder" ]; then
+            SIZE=$(stat -c%s "$OUT")
+            curl -sS -X POST "https://boda-builder.boda-host.workers.dev/api/result" -H 'content-type: application/json' \
+              -d "{\"id\":\"$BID\",\"token\":\"$TOK\",\"state\":\"done\",\"apkUrl\":\"https://bwndy27538-afk.github.io/boda-study2/$OUT\",\"size\":$SIZE}"
+          fi
